@@ -100,7 +100,7 @@ export const Projects = () => {
             style={{ backgroundImage: "url('/projects/Home-Page.png')" }}
             whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
           />
-          <h3> Mata</h3>
+          <h3>EcoVision</h3>
           <p>
             A mobile app that uses AI to verify and reward users for sustainable
             activities, making environmental responsibility fun and engaging.
