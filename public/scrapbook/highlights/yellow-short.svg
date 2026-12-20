@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 137 42" width="137" height="42" preserveAspectRatio="none">
+<defs>
+<filter id="felt" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.006 0.42" numOctaves="2" seed="11" result="streakNoise"/>
+<feColorMatrix in="streakNoise" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="streakGray"/>
+<feComponentTransfer in="streakGray" result="streakLayer"><feFuncR type="linear" slope="0.22" intercept="0.868"/><feFuncG type="linear" slope="0.22" intercept="0.868"/><feFuncB type="linear" slope="0.22" intercept="0.868"/></feComponentTransfer>
+<feBlend in="SourceGraphic" in2="streakLayer" mode="multiply" result="streaked"/>
+<feComposite in="streaked" in2="SourceGraphic" operator="in"/>
+</filter>
+<linearGradient id="pooling" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6dc4a" stop-opacity="1"/><stop offset="0.15" stop-color="#f6dc4a" stop-opacity="0.92"/><stop offset="1" stop-color="#f6dc4a" stop-opacity="0.78"/></linearGradient>
+</defs>
+<g opacity="0.62">
+<g filter="url(#felt)"><path d="M5 1.13 L9 0.69 L13 0.47 L17 0.44 L21 0.46 L25 0.4 L29 0.3 L33 0.26 L37 0.33 L41 0.45 L45 0.47 L49 0.34 L53 0.18 L57 0.15 L61 0.33 L65 0.64 L69 0.9 L73 1.05 L77 1.15 L81 1.29 L85 1.48 L89 1.62 L93 1.57 L97 1.37 L101 1.15 L105 1.12 L109 1.28 L113 1.54 L117 1.77 L121 1.93 L125 2.14 L120 28.89 L116 28.71 L112 28.55 L108 28.32 L104 28.06 L100 27.86 L96 27.78 L92 27.79 L88 27.76 L84 27.56 L80 27.18 L76 26.74 L72 26.39 L68 26.19 L64 26.11 L60 26.04 L56 25.94 L52 25.86 L48 25.89 L44 26.05 L40 26.25 L36 26.36 L32 26.31 L28 26.15 L24 26.03 L20 26.08 L16 26.29 L12 26.58 L8 26.84 L4 27.05 L0 27.28 Z" fill="url(#pooling)"/></g>
+<path d="M5 1.13 L9 0.69 L13 0.47 L17 0.44 L21 0.46 L25 0.4 L29 0.3 L33 0.26 L37 0.33 L41 0.45 L45 0.47 L49 0.34 L53 0.18 L57 0.15 L61 0.33 L65 0.64 L69 0.9 L73 1.05 L77 1.15 L81 1.29 L85 1.48 L89 1.62 L93 1.57 L97 1.37 L101 1.15 L105 1.12 L109 1.28 L113 1.54 L117 1.77 L121 1.93 L125 2.14" fill="none" stroke="#cab43d" stroke-width="1.4" stroke-opacity="0.35" stroke-linecap="round"/>
+<path d="M0 27.28 L4 27.05 L8 26.84 L12 26.58 L16 26.29 L20 26.08 L24 26.03 L28 26.15 L32 26.31 L36 26.36 L40 26.25 L44 26.05 L48 25.89 L52 25.86 L56 25.94 L60 26.04 L64 26.11 L68 26.19 L72 26.39 L76 26.74 L80 27.18 L84 27.56 L88 27.76 L92 27.79 L96 27.78 L100 27.86 L104 28.06 L108 28.32 L112 28.55 L116 28.71 L120 28.89" fill="none" stroke="#cab43d" stroke-width="1.4" stroke-opacity="0.35" stroke-linecap="round"/>
+</g>
+</svg>

@@ -1,0 +1,126 @@
+/* The notebook on a narrow screen: one page, centred, with turn buttons under it.
+   Distances (--layout-mobile-*) come from LAYOUT in constants.js. */
+
+.notebook-mobile {
+  justify-content: flex-start;
+  align-items: center;
+  padding: var(--layout-mobile-padding-top) var(--layout-mobile-side-padding) var(--layout-mobile-padding-bottom);
+  overflow-x: hidden; /* the sliding page never adds a horizontal scrollbar */
+  touch-action: pan-y; /* horizontal swipes anywhere on the screen turn the page */
+}
+
+/* As wide as the screen allows, but never so tall that the page runs off the bottom. */
+.notebook-mobile-column {
+  width: min(
+    100%,
+    var(--layout-mobile-page-max-width),
+    calc((100dvh - var(--layout-mobile-vertical-chrome)) * var(--page-width-units) / var(--page-height-units))
+  );
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-mobile-controls-gap);
+}
+
+.notebook-mobile-page-frame {
+  position: relative; /* the contact letter covers it */
+  user-select: none;
+}
+
+.notebook-mobile-page > .page {
+  box-shadow: var(--cover-contact-shadow);
+}
+
+/* A new page slides in from the side it came from. */
+.notebook-mobile-page-enter-forward {
+  animation: notebook-mobile-slide-in-from-right var(--layout-mobile-page-turn-duration) ease-out;
+}
+.notebook-mobile-page-enter-backward {
+  animation: notebook-mobile-slide-in-from-left var(--layout-mobile-page-turn-duration) ease-out;
+}
+@keyframes notebook-mobile-slide-in-from-right {
+  from { transform: translateX(var(--layout-mobile-page-slide-distance)); opacity: 0; }
+}
+@keyframes notebook-mobile-slide-in-from-left {
+  from { transform: translateX(calc(-1 * var(--layout-mobile-page-slide-distance))); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .notebook-mobile-page-enter-forward,
+  .notebook-mobile-page-enter-backward { animation: none; }
+}
+
+.notebook-mobile-controls {
+  display: flex;
+  justify-content: space-between;
+}
+
+.notebook-mobile-arrow {
+  width: var(--layout-mobile-arrow-width);
+  height: var(--layout-mobile-arrow-height);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  cursor: pointer;
+  opacity: 0.75;
+}
+.notebook-mobile-arrow svg { width: 100%; height: 100%; }
+.notebook-mobile-arrow:disabled { opacity: 0.2; cursor: default; }
+
+/* ---------------------------------------------------------------- section menu
+   A hamburger in its own row above the page (so it never covers a page number);
+   the dropdown opens over the page, right-aligned under the button. */
+.notebook-mobile-header {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.notebook-mobile-menu {
+  position: relative;
+  z-index: var(--layout-mobile-menu-z-index);
+}
+
+.notebook-mobile-menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--layout-mobile-menu-button-size);
+  height: var(--layout-mobile-menu-button-size);
+  padding: 0;
+  border: 1px solid var(--color-button-border);
+  border-radius: var(--layout-control-radius);
+  background: var(--color-control-background);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.notebook-mobile-menu-button svg {
+  width: var(--layout-mobile-menu-icon-size);
+  height: var(--layout-mobile-menu-icon-size);
+}
+
+.notebook-mobile-menu-list {
+  position: absolute;
+  top: calc(100% + var(--layout-mobile-menu-list-offset));
+  right: 0;
+  width: var(--layout-mobile-menu-list-width);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-button-border);
+  border-radius: var(--layout-control-radius);
+  background: var(--color-mobile-menu-background);
+  box-shadow: var(--cover-contact-shadow);
+}
+
+.notebook-mobile-menu-item {
+  padding: var(--layout-mobile-menu-item-padding);
+  border: 0;
+  border-bottom: 1px solid var(--color-mobile-menu-divider);
+  background: none;
+  color: var(--color-ink);
+  font: 400 var(--layout-mobile-menu-font-size) Inter, system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.notebook-mobile-menu-item:last-child { border-bottom: 0; }
+.notebook-mobile-menu-item:hover { background: var(--color-mobile-menu-item-hover); }
+.notebook-mobile-menu-item[aria-current="page"] { background: var(--color-mobile-menu-current-item); font-weight: 600; }

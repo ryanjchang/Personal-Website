@@ -1,41 +1,23 @@
-import { useEffect, useState } from 'react'
-import './App.css'
-import { Contact } from './components/Contact'
-import { Hero } from './components/Hero'
-import { Navbar } from './components/Navbar'
-import { Projects } from './components/Projects'
-import { ClassProjects } from './components/ClassProjects'
-import emailjs from "@emailjs/browser";
-import {motion} from "framer-motion";
+import { lazy, Suspense } from 'react'
+import { Notebook } from './notebook/Notebook'
+
+// Routes (query-string based for now):
+//   /            the notebook (the site)
+//   /?board      the free-form scrapbook board and its editor (?board&edit)
+// The board loads on demand so it stays out of the main bundle.
+const Board = lazy(() => import('./scrapbook/Board'))
+
+const params = new URLSearchParams(window.location.search)
 
 function App() {
-  const[isLoaded, setisLoaded] = useState(false)
-
-  useEffect(() => {
-    setisLoaded(true)
-    emailjs.init(import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
-  }, []);
-
-  return (
-    <div className={`app ${isLoaded ? "loaded" : ""}`}>
-    <Navbar/>
-
-    <Hero/>
-    <Projects/>
-    <ClassProjects/>
-    <Contact/>
-
-    <motion.footer
-    className='footer'
-    inital={{opacity: 0}}
-    whileInView={{opacity: 1}}
-    viewport={{once: true}}
-    transition={{duration: 0.6}}
-    >
-      <p></p>
-    </motion.footer>
-    </div>
-  )
+  if (params.has('board')) {
+    return (
+      <Suspense fallback={null}>
+        <Board />
+      </Suspense>
+    )
+  }
+  return <Notebook />
 }
 
 export default App

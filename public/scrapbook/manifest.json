@@ -1,0 +1,758 @@
+[
+  {
+    "name": "paper/notebook-torn",
+    "file": "paper/notebook-torn.svg",
+    "width": 620,
+    "height": 360,
+    "group": "Paper"
+  },
+  {
+    "name": "paper/spiral-torn",
+    "file": "paper/spiral-torn.svg",
+    "width": 480,
+    "height": 330,
+    "group": "Paper"
+  },
+  {
+    "name": "paper/graph-torn",
+    "file": "paper/graph-torn.svg",
+    "width": 500,
+    "height": 340,
+    "group": "Paper"
+  },
+  {
+    "name": "paper/index-card",
+    "file": "paper/index-card.svg",
+    "width": 560,
+    "height": 360,
+    "group": "Paper"
+  },
+  {
+    "name": "notes/sticky-note/yellow",
+    "file": "notes/sticky-note/yellow.svg",
+    "width": 360,
+    "height": 380,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/sticky-note/pink",
+    "file": "notes/sticky-note/pink.svg",
+    "width": 360,
+    "height": 380,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/sticky-note/blue",
+    "file": "notes/sticky-note/blue.svg",
+    "width": 360,
+    "height": 380,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/sticky-note/mint",
+    "file": "notes/sticky-note/mint.svg",
+    "width": 360,
+    "height": 380,
+    "group": "Notes"
+  },
+  {
+    "name": "connectors/tape/washi-yellow-solid-short",
+    "file": "connectors/tape/washi-yellow-solid-short.svg",
+    "width": 140,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-yellow-solid-long",
+    "file": "connectors/tape/washi-yellow-solid-long.svg",
+    "width": 330,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-yellow-gingham-short",
+    "file": "connectors/tape/washi-yellow-gingham-short.svg",
+    "width": 140,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-yellow-gingham-long",
+    "file": "connectors/tape/washi-yellow-gingham-long.svg",
+    "width": 330,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-pink-solid-short",
+    "file": "connectors/tape/washi-pink-solid-short.svg",
+    "width": 140,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-pink-solid-long",
+    "file": "connectors/tape/washi-pink-solid-long.svg",
+    "width": 330,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-pink-gingham-short",
+    "file": "connectors/tape/washi-pink-gingham-short.svg",
+    "width": 140,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-pink-gingham-long",
+    "file": "connectors/tape/washi-pink-gingham-long.svg",
+    "width": 330,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-blue-solid-short",
+    "file": "connectors/tape/washi-blue-solid-short.svg",
+    "width": 140,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-blue-solid-long",
+    "file": "connectors/tape/washi-blue-solid-long.svg",
+    "width": 330,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-blue-gingham-short",
+    "file": "connectors/tape/washi-blue-gingham-short.svg",
+    "width": 140,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-blue-gingham-long",
+    "file": "connectors/tape/washi-blue-gingham-long.svg",
+    "width": 330,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-mint-solid-short",
+    "file": "connectors/tape/washi-mint-solid-short.svg",
+    "width": 140,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-mint-solid-long",
+    "file": "connectors/tape/washi-mint-solid-long.svg",
+    "width": 330,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-mint-gingham-short",
+    "file": "connectors/tape/washi-mint-gingham-short.svg",
+    "width": 140,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-mint-gingham-long",
+    "file": "connectors/tape/washi-mint-gingham-long.svg",
+    "width": 330,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/masking-short",
+    "file": "connectors/tape/masking-short.svg",
+    "width": 140,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/masking-long",
+    "file": "connectors/tape/masking-long.svg",
+    "width": 330,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/paper-clip/steel",
+    "file": "connectors/paper-clip/steel.svg",
+    "width": 100,
+    "height": 190,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/paper-clip/steel-front",
+    "file": "connectors/paper-clip/steel-front.svg",
+    "width": 100,
+    "height": 190,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/paper-clip/yellow",
+    "file": "connectors/paper-clip/yellow.svg",
+    "width": 100,
+    "height": 190,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/paper-clip/yellow-front",
+    "file": "connectors/paper-clip/yellow-front.svg",
+    "width": 100,
+    "height": 190,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/paper-clip/pink",
+    "file": "connectors/paper-clip/pink.svg",
+    "width": 100,
+    "height": 190,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/paper-clip/pink-front",
+    "file": "connectors/paper-clip/pink-front.svg",
+    "width": 100,
+    "height": 190,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/paper-clip/blue",
+    "file": "connectors/paper-clip/blue.svg",
+    "width": 100,
+    "height": 190,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/paper-clip/blue-front",
+    "file": "connectors/paper-clip/blue-front.svg",
+    "width": 100,
+    "height": 190,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/paper-clip/mint",
+    "file": "connectors/paper-clip/mint.svg",
+    "width": 100,
+    "height": 190,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/paper-clip/mint-front",
+    "file": "connectors/paper-clip/mint-front.svg",
+    "width": 100,
+    "height": 190,
+    "group": "Connectors"
+  },
+  {
+    "name": "notebooks/closed",
+    "file": "notebooks/closed.svg",
+    "width": 425,
+    "height": 540,
+    "group": "Notebooks"
+  },
+  {
+    "name": "notebooks/open",
+    "file": "notebooks/open.svg",
+    "width": 675,
+    "height": 475,
+    "group": "Notebooks"
+  },
+  {
+    "name": "connectors/pushpin",
+    "file": "connectors/pushpin.svg",
+    "width": 100,
+    "height": 100,
+    "group": "Connectors"
+  },
+  {
+    "name": "arrows/pen-curved",
+    "file": "arrows/pen-curved.svg",
+    "width": 205,
+    "height": 80,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pen-curved-dashed",
+    "file": "arrows/pen-curved-dashed.svg",
+    "width": 205,
+    "height": 80,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pen-loop",
+    "file": "arrows/pen-loop.svg",
+    "width": 210,
+    "height": 85,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pen-loop-dashed",
+    "file": "arrows/pen-loop-dashed.svg",
+    "width": 210,
+    "height": 85,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pen-block-up-empty",
+    "file": "arrows/pen-block-up-empty.svg",
+    "width": 84,
+    "height": 140,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pen-block-up-full",
+    "file": "arrows/pen-block-up-full.svg",
+    "width": 84,
+    "height": 140,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pen-block-curved-empty",
+    "file": "arrows/pen-block-curved-empty.svg",
+    "width": 150,
+    "height": 140,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pen-block-curved-full",
+    "file": "arrows/pen-block-curved-full.svg",
+    "width": 150,
+    "height": 140,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pencil-curved",
+    "file": "arrows/pencil-curved.svg",
+    "width": 205,
+    "height": 80,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pencil-curved-dashed",
+    "file": "arrows/pencil-curved-dashed.svg",
+    "width": 205,
+    "height": 80,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pencil-loop",
+    "file": "arrows/pencil-loop.svg",
+    "width": 210,
+    "height": 85,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pencil-loop-dashed",
+    "file": "arrows/pencil-loop-dashed.svg",
+    "width": 210,
+    "height": 85,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pencil-block-up-empty",
+    "file": "arrows/pencil-block-up-empty.svg",
+    "width": 84,
+    "height": 140,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pencil-block-up-full",
+    "file": "arrows/pencil-block-up-full.svg",
+    "width": 84,
+    "height": 140,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pencil-block-curved-empty",
+    "file": "arrows/pencil-block-curved-empty.svg",
+    "width": 150,
+    "height": 140,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pencil-block-curved-full",
+    "file": "arrows/pencil-block-curved-full.svg",
+    "width": 150,
+    "height": 140,
+    "group": "Arrows"
+  },
+  {
+    "name": "dividers/pen-wave",
+    "file": "dividers/pen-wave.svg",
+    "width": 320,
+    "height": 40,
+    "group": "Dividers"
+  },
+  {
+    "name": "dividers/pen-loops",
+    "file": "dividers/pen-loops.svg",
+    "width": 320,
+    "height": 40,
+    "group": "Dividers"
+  },
+  {
+    "name": "dividers/pen-zigzag",
+    "file": "dividers/pen-zigzag.svg",
+    "width": 320,
+    "height": 40,
+    "group": "Dividers"
+  },
+  {
+    "name": "dividers/pen-vine",
+    "file": "dividers/pen-vine.svg",
+    "width": 320,
+    "height": 50,
+    "group": "Dividers"
+  },
+  {
+    "name": "dividers/pen-flourish",
+    "file": "dividers/pen-flourish.svg",
+    "width": 320,
+    "height": 40,
+    "group": "Dividers"
+  },
+  {
+    "name": "dividers/pen-bunting",
+    "file": "dividers/pen-bunting.svg",
+    "width": 320,
+    "height": 50,
+    "group": "Dividers"
+  },
+  {
+    "name": "dividers/pencil-wave",
+    "file": "dividers/pencil-wave.svg",
+    "width": 320,
+    "height": 40,
+    "group": "Dividers"
+  },
+  {
+    "name": "dividers/pencil-loops",
+    "file": "dividers/pencil-loops.svg",
+    "width": 320,
+    "height": 40,
+    "group": "Dividers"
+  },
+  {
+    "name": "dividers/pencil-zigzag",
+    "file": "dividers/pencil-zigzag.svg",
+    "width": 320,
+    "height": 40,
+    "group": "Dividers"
+  },
+  {
+    "name": "dividers/pencil-vine",
+    "file": "dividers/pencil-vine.svg",
+    "width": 320,
+    "height": 50,
+    "group": "Dividers"
+  },
+  {
+    "name": "dividers/pencil-flourish",
+    "file": "dividers/pencil-flourish.svg",
+    "width": 320,
+    "height": 40,
+    "group": "Dividers"
+  },
+  {
+    "name": "dividers/pencil-bunting",
+    "file": "dividers/pencil-bunting.svg",
+    "width": 320,
+    "height": 50,
+    "group": "Dividers"
+  },
+  {
+    "name": "highlights/yellow-short",
+    "file": "highlights/yellow-short.svg",
+    "width": 137,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/yellow-medium",
+    "file": "highlights/yellow-medium.svg",
+    "width": 237,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/yellow-long",
+    "file": "highlights/yellow-long.svg",
+    "width": 357,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/yellow-double-pass",
+    "file": "highlights/yellow-double-pass.svg",
+    "width": 237,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/pink-short",
+    "file": "highlights/pink-short.svg",
+    "width": 137,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/pink-medium",
+    "file": "highlights/pink-medium.svg",
+    "width": 237,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/pink-long",
+    "file": "highlights/pink-long.svg",
+    "width": 357,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/pink-double-pass",
+    "file": "highlights/pink-double-pass.svg",
+    "width": 237,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/blue-short",
+    "file": "highlights/blue-short.svg",
+    "width": 137,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/blue-medium",
+    "file": "highlights/blue-medium.svg",
+    "width": 237,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/blue-long",
+    "file": "highlights/blue-long.svg",
+    "width": 357,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/blue-double-pass",
+    "file": "highlights/blue-double-pass.svg",
+    "width": 237,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/mint-short",
+    "file": "highlights/mint-short.svg",
+    "width": 137,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/mint-medium",
+    "file": "highlights/mint-medium.svg",
+    "width": 237,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/mint-long",
+    "file": "highlights/mint-long.svg",
+    "width": 357,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/mint-double-pass",
+    "file": "highlights/mint-double-pass.svg",
+    "width": 237,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "borders/bunting-square",
+    "file": "borders/bunting-square.svg",
+    "width": 232,
+    "height": 232,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/bunting-3x2",
+    "file": "borders/bunting-3x2.svg",
+    "width": 332,
+    "height": 232,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/bunting-3x1",
+    "file": "borders/bunting-3x1.svg",
+    "width": 392,
+    "height": 152,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/bunting-5x4",
+    "file": "borders/bunting-5x4.svg",
+    "width": 182,
+    "height": 152,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/double-scallop-square",
+    "file": "borders/double-scallop-square.svg",
+    "width": 232,
+    "height": 232,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/double-scallop-3x2",
+    "file": "borders/double-scallop-3x2.svg",
+    "width": 332,
+    "height": 232,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/double-scallop-3x1",
+    "file": "borders/double-scallop-3x1.svg",
+    "width": 392,
+    "height": 152,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/double-scallop-5x4",
+    "file": "borders/double-scallop-5x4.svg",
+    "width": 182,
+    "height": 152,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/vine-square",
+    "file": "borders/vine-square.svg",
+    "width": 232,
+    "height": 232,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/vine-3x2",
+    "file": "borders/vine-3x2.svg",
+    "width": 332,
+    "height": 232,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/vine-3x1",
+    "file": "borders/vine-3x1.svg",
+    "width": 392,
+    "height": 152,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/vine-5x4",
+    "file": "borders/vine-5x4.svg",
+    "width": 182,
+    "height": 152,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/dotted-arches-square",
+    "file": "borders/dotted-arches-square.svg",
+    "width": 232,
+    "height": 232,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/dotted-arches-3x2",
+    "file": "borders/dotted-arches-3x2.svg",
+    "width": 332,
+    "height": 232,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/dotted-arches-3x1",
+    "file": "borders/dotted-arches-3x1.svg",
+    "width": 392,
+    "height": 152,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/dotted-arches-5x4",
+    "file": "borders/dotted-arches-5x4.svg",
+    "width": 182,
+    "height": 152,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/dotted-wave-square",
+    "file": "borders/dotted-wave-square.svg",
+    "width": 232,
+    "height": 232,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/dotted-wave-3x2",
+    "file": "borders/dotted-wave-3x2.svg",
+    "width": 332,
+    "height": 232,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/dotted-wave-3x1",
+    "file": "borders/dotted-wave-3x1.svg",
+    "width": 392,
+    "height": 152,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/dotted-wave-5x4",
+    "file": "borders/dotted-wave-5x4.svg",
+    "width": 182,
+    "height": 152,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/cloud-square",
+    "file": "borders/cloud-square.svg",
+    "width": 232,
+    "height": 232,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/cloud-3x2",
+    "file": "borders/cloud-3x2.svg",
+    "width": 332,
+    "height": 232,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/cloud-3x1",
+    "file": "borders/cloud-3x1.svg",
+    "width": 392,
+    "height": 152,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/cloud-5x4",
+    "file": "borders/cloud-5x4.svg",
+    "width": 182,
+    "height": 152,
+    "group": "Borders"
+  },
+  {
+    "name": "backgrounds/paper",
+    "file": "backgrounds/paper.svg",
+    "width": 600,
+    "height": 600,
+    "group": "Backgrounds"
+  }
+]

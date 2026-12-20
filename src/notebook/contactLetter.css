@@ -1,0 +1,184 @@
+/* The contact letter (ContactLetter.jsx): a ruled sheet over the book.
+   Sizes are page units (--page-unit, set by .page), so the letter scales like a page.
+   Every line of text is one ruled line tall (--page-ruled-line-gap) and the first
+   starts where the ruled lines do (--page-ruled-lines-top), so writing sits on the lines. */
+
+.contact-letter-layer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--layout-contact-letter-z-index);
+  touch-action: auto; /* the book turns off touch scrolling; the letter's message box needs it */
+  user-select: text;
+}
+
+.contact-letter-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--color-flip-backdrop);
+  cursor: pointer;
+  animation: contact-letter-fade-in var(--layout-contact-letter-open-duration) ease;
+}
+
+/* .page makes it position: relative and 100% × 100%; placed per layout below.
+   --page-unit only resolves on the sheet's children, so sizes live on .contact-letter-body. */
+.contact-letter.page {
+  position: absolute;
+  top: 0;
+  box-shadow: var(--layout-contact-letter-shadow) rgba(var(--notebook-shadow-rgb), 0.35);
+  animation: contact-letter-slide-in var(--layout-contact-letter-open-duration) cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.contact-letter-body {
+  position: relative; /* above the ruled lines (.page-lined::before) */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: calc(var(--page-ruled-lines-top) * var(--page-unit)) calc(var(--page-letter-padding-x) * var(--page-unit)) 0;
+  box-sizing: border-box;
+  font: 600 calc(var(--page-letter-font-size) * var(--page-unit)) / calc(var(--page-ruled-line-gap) * var(--page-unit)) Caveat, cursive;
+  color: var(--color-text-box-body);
+}
+
+/* the open book: over the right-hand (facing) page */
+.contact-letter-layer-spread .contact-letter.page { left: 50%; width: 50%; }
+/* a phone: over the page itself */
+.contact-letter-layer-single .contact-letter.page { left: 0; width: 100%; }
+
+.contact-letter-greeting,
+.contact-letter-sign-off,
+.contact-letter-signature,
+.contact-letter-signature-note { height: calc(var(--page-ruled-line-gap) * var(--page-unit)); }
+
+/* "From," on the left; "make sure you write a message" (when missing) on the right, under the message */
+.contact-letter-sign-off {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(12 * var(--page-unit));
+}
+
+/* What's missing, in red handwriting; the line under the name and email stays blank otherwise */
+.contact-letter-problem { color: var(--color-letter-error); }
+
+.contact-letter-greeting {
+  font-size: calc(var(--page-letter-greeting-font-size) * var(--page-unit));
+  font-weight: 700;
+  color: var(--color-text-box-heading);
+}
+
+/* Fields are written straight onto the paper: no box, the ruled line is the underline. */
+.contact-letter textarea,
+.contact-letter input {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  line-height: inherit;
+  color: inherit;
+  outline: none;
+}
+.contact-letter textarea::placeholder,
+.contact-letter input::placeholder { color: var(--color-caption-gray); opacity: 1; }
+.contact-letter textarea:focus-visible,
+.contact-letter input:focus-visible { background: var(--color-letter-field-focus); }
+
+.contact-letter-message {
+  height: calc(var(--contact-letter-message-rows) * var(--page-ruled-line-gap) * var(--page-unit));
+  resize: none;
+  overflow-y: auto;
+}
+
+.contact-letter-signature {
+  display: flex;
+  gap: calc(8 * var(--page-unit));
+}
+.contact-letter-signature input { height: 100%; }
+.contact-letter-name { width: calc(var(--page-letter-name-input-width) * var(--page-unit)); }
+.contact-letter-email { flex: 1; min-width: 0; }
+
+.contact-letter-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: calc(12 * var(--page-unit));
+  /* no top margin: the signature note's line is the gap above Send */
+}
+
+/* "Sent!" or "try again", handwritten to the left of Send */
+.contact-letter-status {
+  flex: 1;
+  margin: 0;
+  text-align: right;
+}
+.contact-letter-status-error { color: var(--color-letter-error); }
+
+/* Send: the word in marker, written straight on the paper, with a block arrow
+   pointing right. On hover both glow like the photos you can click, and the arrow nudges on. */
+.contact-letter-send {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--page-letter-send-arrow-gap) * var(--page-unit));
+  padding: 0;
+  border: none;
+  background: none;
+  font: 400 calc(var(--page-letter-send-font-size) * var(--page-unit)) / 1.25 "Permanent Marker", cursive;
+  color: var(--color-text-box-heading);
+  transform: rotate(-2deg);
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+.contact-letter-send:disabled { opacity: 0.55; cursor: progress; }
+.contact-letter-send:enabled:hover,
+.contact-letter-send:focus-visible {
+  outline: none;
+  filter:
+    drop-shadow(0 0 calc(3 * var(--page-unit)) var(--color-interactive-highlight))
+    drop-shadow(0 0 calc(8 * var(--page-unit)) var(--color-interactive-highlight));
+}
+
+/* The box is the arrow's size once turned (long side across); the upright image is centred in it and turned a quarter. */
+.contact-letter-send-arrow {
+  position: relative;
+  width: calc(var(--page-letter-send-arrow-length) * var(--page-unit));
+  height: calc(var(--page-letter-send-arrow-length) * var(--contact-letter-send-arrow-width-to-length) * var(--page-unit));
+  transition: transform 0.2s ease;
+}
+.contact-letter-send-arrow img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--page-letter-send-arrow-length) * var(--contact-letter-send-arrow-width-to-length) * var(--page-unit));
+  height: calc(var(--page-letter-send-arrow-length) * var(--page-unit));
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.contact-letter-send:enabled:hover .contact-letter-send-arrow,
+.contact-letter-send:focus-visible .contact-letter-send-arrow {
+  transform: translateX(calc(var(--page-letter-send-arrow-hover-nudge) * var(--page-unit)));
+}
+
+.contact-letter.page > .contact-letter-close {
+  position: absolute;
+  z-index: 1; /* above the body */
+  top: calc(var(--page-letter-close-inset) * var(--page-unit));
+  right: calc(var(--page-letter-close-inset) * var(--page-unit));
+  width: calc(var(--page-letter-close-size) * var(--page-unit));
+  height: calc(var(--page-letter-close-size) * var(--page-unit));
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: calc(var(--page-letter-close-size) * 0.65 * var(--page-unit));
+  color: var(--color-caption-gray);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.contact-letter-close:hover,
+.contact-letter-close:focus-visible { color: var(--color-ink); outline: none; }
+
+@keyframes contact-letter-fade-in { from { opacity: 0; } }
+@keyframes contact-letter-slide-in { from { opacity: 0; transform: translateY(4%) rotate(-1.5deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-letter.page,
+  .contact-letter-backdrop { animation: none; }
+}
