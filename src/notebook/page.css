@@ -1,0 +1,884 @@
+/* Page rendering (PageDom): page surfaces and the items placed on them.
+   Colours (--color-*) and sizes (--page-*) come from constants.js through
+   NOTEBOOK_CSS_VARIABLES on the notebook's root element. */
+
+.page {
+  --page-unit: calc(100cqw / var(--page-width-units));
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--color-paper);
+}
+/* A connector sticks up over the top edge (see topOverhangs in notebookPages.js):
+   let it show there, still clipping the other three sides (the edge shadow's few pixels kept). */
+.page-overhang-top {
+  overflow: visible;
+  clip-path: inset(calc(-1 * var(--layout-page-overhang-top)) -3px -3px -3px);
+}
+/* cqw inside --page-unit resolves where it's used: on children, against .page.
+   The page's own background can't use it, so the ruled lines live in a pseudo-element. */
+.page-lined { background: var(--paper-noise), var(--color-paper); }
+.page-lined::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--page-ruled-lines-left) * var(--page-unit));
+  top: calc(var(--page-ruled-lines-top) * var(--page-unit));
+  width: calc(var(--page-ruled-lines-width) * var(--page-unit));
+  height: calc(var(--page-ruled-lines-height) * var(--page-unit));
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 calc((var(--page-ruled-line-gap) - var(--page-ruled-line-thickness)) * var(--page-unit)),
+    var(--color-ruled-line) calc((var(--page-ruled-line-gap) - var(--page-ruled-line-thickness)) * var(--page-unit)) calc(var(--page-ruled-line-gap) * var(--page-unit))
+  );
+}
+.page-plain { background: var(--paper-noise), var(--color-plain-paper); }
+.page-inside { background: var(--paper-noise), var(--color-inside-cover); }
+.page-cover {
+  background:
+    var(--paper-noise),
+    linear-gradient(to bottom, var(--color-cover-band) 0 15%, var(--color-cover-sky) 15% 71%, var(--color-cover-ochre) 71% 76.5%, var(--color-cover-green) 76.5% 100%);
+}
+.page-backcover {
+  background:
+    var(--paper-noise),
+    linear-gradient(to bottom, var(--color-cover-sky) 0 71%, var(--color-cover-ochre) 71% 76.5%, var(--color-cover-green) 76.5% 100%);
+}
+
+.page-item {
+  position: absolute;
+  left: calc(var(--item-x) * var(--page-unit));
+  top: calc(var(--item-y) * var(--page-unit));
+  width: calc(var(--item-width) * var(--page-unit));
+  transform: rotate(calc(var(--item-rotation) * 1deg));
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.page-photo {
+  background: var(--color-photo-frame);
+  padding: calc(var(--page-photo-padding) * var(--page-unit));
+  box-shadow: 0 calc(var(--page-photo-shadow-offset-y) * var(--page-unit)) calc(var(--page-photo-shadow-blur) * var(--page-unit)) rgba(var(--notebook-shadow-rgb), 0.28);
+}
+.page-photo img { display: block; width: 100%; object-fit: cover; background: var(--color-photo-placeholder); }
+/* Linked photos: children ignore the pointer so the <a> itself is the click target. */
+a.page-photo { display: block; color: inherit; text-decoration: none; cursor: pointer; }
+a.page-photo * { pointer-events: none; }
+.page-photo figcaption {
+  height: calc(var(--page-caption-height) * var(--page-unit));
+  padding-top: calc(var(--page-caption-padding-top) * var(--page-unit));
+  font: var(--font-weight-regular) calc(var(--page-caption-font-size) * var(--page-unit)) / 1 var(--font-scribble);
+  text-align: center;
+  color: var(--color-caption-ink);
+}
+
+.page-tape { height: calc(var(--item-height) * var(--page-unit)); }
+
+.page-note {
+  height: calc(var(--item-height) * var(--page-unit));
+  padding: calc(var(--page-note-padding) * var(--page-unit));
+  font: var(--font-weight-regular) calc(var(--page-note-font-size) * var(--page-unit)) / 1.2 var(--font-scribble);
+  color: var(--color-note-ink);
+  box-shadow: 0 calc(var(--page-note-shadow-offset-y) * var(--page-unit)) calc(var(--page-note-shadow-blur) * var(--page-unit)) rgba(var(--notebook-shadow-rgb), 0.22);
+}
+
+.page-text { white-space: pre-wrap; }
+/* y names the middle of the text rather than its top */
+.page-text-vertically-centered { transform: translateY(-50%) rotate(calc(var(--item-rotation) * 1deg)); }
+
+.page-photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-photo-placeholder);
+  font: var(--font-weight-regular) calc(var(--page-photo-placeholder-font-size) * var(--page-unit)) / 1 var(--font-scribble);
+  color: var(--color-muted-note);
+}
+
+/* ---------------------------------------------------------------- doodles */
+.page-doodle { display: block; height: auto; pointer-events: none; }
+.page-doodle-mirrored { transform: rotate(calc(var(--item-rotation) * 1deg)) scaleX(-1); }
+.page-doodle-flipped-vertically { transform: rotate(calc(var(--item-rotation) * 1deg)) scaleY(-1); }
+.page-doodle-gray { filter: var(--doodle-gray-filter); }
+
+/* ---------------------------------------------------------------- draping banner
+   Always the full page width (its file is exactly PAGE_WIDTH_UNITS wide); the height follows
+   from the viewBox. overflow: hidden keeps the art's side padding and shadow inside the page. */
+.page-drape-banner {
+  position: absolute;
+  left: 0;
+  top: calc(var(--item-y) * var(--page-unit));
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  pointer-events: none;
+}
+.page-drape-banner text { font-family: var(--font-title); }
+
+/* A banner with its text on a curve (CurvedBannerItem); its height follows from the viewBox. */
+.page-curved-banner { height: auto; overflow: visible; pointer-events: none; }
+.page-curved-banner text { font-family: var(--font-title); }
+
+/* The Education page's Z-folded ribbon: a page-sized SVG, so it can't reach past the page edges. */
+.page-double-banner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.page-double-banner text { font-family: var(--double-banner-font, var(--font-title)); }
+
+/* ---------------------------------------------------------------- project ticket
+   TicketItem: the torn pieces as one SVG in page units (overflow visible, for the tilted stub and
+   the shadows), and the stub's writing as HTML over it, shifted and tilted with the stub. */
+.page-ticket {
+  height: calc(var(--item-height) * var(--page-unit));
+  pointer-events: none;
+}
+.page-ticket-paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.page-ticket-stub-label {
+  position: absolute;
+  left: calc(var(--label-x) * var(--page-unit));
+  top: calc(var(--label-y) * var(--page-unit));
+  width: calc(var(--label-width) * var(--page-unit));
+  height: calc(var(--label-height) * var(--page-unit));
+  transform:
+    translate(calc(var(--label-shift-x) * var(--page-unit)), calc(var(--label-shift-y) * var(--page-unit)))
+    rotate(calc(var(--label-rotation) * 1deg));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(3 * var(--page-unit));
+  text-align: center;
+}
+.page-ticket-name {
+  font-family: var(--font-text);
+  font-weight: var(--font-weight-bold);
+  font-size: calc(var(--ticket-name-font-size) * var(--page-unit));
+  line-height: 1.1;
+  color: var(--ticket-name-color);
+}
+/* The screenshot on a ticket: printed flat on it (no shadow while resting), shown whole on a
+   white background with only a thin margin. */
+.page-flip-photo-on-ticket.page-flip-photo-rest:not(:hover):not(:focus-visible) .page-flip-photo-face { box-shadow: none; }
+.page-flip-photo-on-ticket .page-flip-photo-front > img.page-flip-photo-image-contain { padding: 3%; }
+
+/* ---------------------------------------------------------------- arrow note
+   The box is the note itself; the paper image is bigger (room for its shadow) and offset to match. */
+.page-arrow-note {
+  height: calc(var(--item-height) * var(--page-unit));
+  pointer-events: none;
+}
+.page-arrow-note-paper {
+  position: absolute;
+  left: calc(var(--arrow-note-paper-left) * var(--page-unit));
+  top: calc(var(--arrow-note-paper-top) * var(--page-unit));
+  width: calc(var(--arrow-note-paper-width) * var(--page-unit));
+  max-width: none;
+  height: auto;
+}
+.page-arrow-note-points-left .page-arrow-note-paper { transform: scaleX(-1); }
+.page-arrow-note-text {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--arrow-note-text-left) * var(--page-unit));
+  width: calc(var(--arrow-note-text-width) * var(--page-unit));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: var(--font-weight-extra-bold) calc(var(--arrow-note-font-size) * var(--page-unit)) / 1 var(--font-text);
+  color: var(--color-arrow-note-ink);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- strip note
+   Like the arrow note: the box is the strip itself; the paper image is bigger (room for its
+   shadow), offset to match and stretched to the box by the small remainder its file leaves. */
+.page-strip-note {
+  height: calc(var(--item-height) * var(--page-unit));
+  pointer-events: none;
+}
+.page-strip-note-paper {
+  position: absolute;
+  left: calc(var(--strip-note-paper-left) * var(--page-unit));
+  top: calc(var(--strip-note-paper-top) * var(--page-unit));
+  width: calc(var(--strip-note-paper-width) * var(--page-unit));
+  height: calc(var(--strip-note-paper-height) * var(--page-unit));
+  max-width: none;
+}
+.page-strip-note-text {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--strip-note-text-left) * var(--page-unit));
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: var(--font-weight-extra-bold) calc(var(--strip-note-font-size) * var(--page-unit)) / 1 var(--font-text);
+  color: var(--color-arrow-note-ink); /* the arrow notes' navy, shared by both */
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- flip photo
+   Position, size and tilt come from --item-* (switched to the grown box by
+   FlipPhoto), so the grow is a transition on left / top / width / height. */
+.page-flip-photo {
+  height: calc(var(--item-height) * var(--page-unit));
+  perspective: calc(var(--flip-photo-perspective) * var(--page-unit));
+  cursor: pointer;
+  transition:
+    left var(--flip-photo-grow-duration) ease,
+    top var(--flip-photo-grow-duration) ease,
+    width var(--flip-photo-grow-duration) ease,
+    height var(--flip-photo-grow-duration) ease,
+    transform var(--flip-photo-grow-duration) ease,
+    scale 0.2s ease;
+}
+.page-flip-photo:not(.page-flip-photo-rest) { z-index: 20; }
+.page-flip-photo:focus-visible { outline: none; }
+
+.page-flip-photo-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform var(--flip-photo-flip-duration) ease-in-out;
+}
+.page-flip-photo-open .page-flip-photo-card { transform: rotateY(180deg); }
+
+.page-flip-photo-face {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  backface-visibility: hidden;
+  box-shadow: 0 calc(var(--page-photo-shadow-offset-y) * var(--page-unit)) calc(var(--page-photo-shadow-blur) * var(--page-unit)) rgba(var(--notebook-shadow-rgb), 0.28);
+  transition: box-shadow 0.2s ease, padding var(--flip-photo-grow-duration) ease;
+}
+.page-flip-photo-front {
+  background: var(--color-photo-frame);
+  padding: calc(var(--page-photo-padding) * var(--page-unit));
+}
+.page-flip-photo-front > img { display: block; }
+.page-flip-photo-front > img,
+.page-flip-photo-front > .page-photo-placeholder {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* open: a thicker border and a deeper shadow, as if lifted off the page */
+.page-flip-photo-open .page-flip-photo-face {
+  box-shadow: 0 calc(14 * var(--page-unit)) calc(34 * var(--page-unit)) rgba(var(--notebook-shadow-rgb), 0.4);
+}
+.page-flip-photo-open .page-flip-photo-front {
+  padding: calc(var(--flip-photo-grown-padding) * var(--page-unit));
+}
+
+/* ---------------------------------------------------------------- back of a flip photo
+   Laid out at the grown size; it's only seen once the card is open. */
+.page-flip-photo-back {
+  transform: rotateY(180deg);
+  overflow: hidden;
+  background: var(--paper-noise), var(--color-text-box);
+  color: var(--color-text-box-heading);
+  cursor: default;
+}
+/* Always the grown size, so nothing re-wraps while the card grows or shrinks:
+   the card just shows more or less of it, like a window. */
+.flip-back-content {
+  box-sizing: border-box;
+  width: calc(var(--flip-photo-grown-width) * var(--page-unit));
+  height: calc(var(--flip-photo-grown-height) * var(--page-unit));
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--page-flip-back-gap) * var(--page-unit));
+  padding: calc(var(--page-flip-back-padding) * var(--page-unit));
+}
+.flip-back-header {
+  align-self: stretch;
+  padding: calc(var(--page-flip-back-header-padding-y) * var(--page-unit)) calc(var(--page-flip-back-header-padding-x) * var(--page-unit));
+  border: calc(var(--page-flip-back-border-width) * var(--page-unit)) solid currentColor;
+  font: 400 calc(var(--page-flip-back-header-font-size) * var(--page-unit)) / 1.25 var(--font-title);
+}
+/* role and location, tucked under the header */
+.flip-back-subtitle {
+  margin-top: calc(var(--page-flip-back-gap) * -0.5 * var(--page-unit));
+  font: var(--font-weight-regular) calc(var(--page-flip-back-subtitle-font-size) * var(--page-unit)) / 1.2 var(--font-text);
+  color: var(--color-text-box-body);
+}
+.flip-back-media {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--page-flip-back-gap) * 1.5 * var(--page-unit));
+}
+.flip-back-picture {
+  flex: none;
+  width: calc(var(--page-flip-back-picture-width) * var(--page-unit));
+  height: calc(var(--page-flip-back-picture-height) * var(--page-unit));
+  box-shadow: 0 calc(var(--page-photo-shadow-offset-y) * var(--page-unit)) calc(var(--page-photo-shadow-blur) * var(--page-unit)) rgba(var(--notebook-shadow-rgb), 0.22);
+}
+.flip-back-picture > img,
+.flip-back-picture > .page-photo-placeholder { box-sizing: border-box; width: 100%; height: 100%; object-fit: cover; }
+.flip-back-picture > img { display: block; }
+.flip-back-links,
+.flip-back-bullets { margin: 0; padding: 0; }
+.flip-back-links { list-style: none; }
+.flip-back-links a {
+  font: var(--font-weight-regular) calc(var(--page-flip-back-link-font-size) * var(--page-unit)) / 1.5 var(--font-text);
+  color: var(--color-text-box-heading);
+  text-underline-offset: calc(3 * var(--page-unit));
+  cursor: pointer;
+}
+.flip-back-links a:hover,
+.flip-back-links a:focus-visible { color: var(--color-ink); text-decoration-thickness: calc(2 * var(--page-unit)); }
+.flip-back-bullets {
+  padding-left: calc(var(--page-flip-back-bullet-font-size) * var(--page-unit));
+  font: var(--font-weight-regular) calc(var(--page-flip-back-bullet-font-size) * var(--page-unit)) / 1.2 var(--font-text);
+  color: var(--color-text-box-body);
+}
+/* Tech tags: each row has a line along its top and its tags hang from it on
+   stems, with a dot where a stem meets the line. A row after the first hangs
+   from a branch dropped from between the first two tags of the row above.
+   Where each row's line starts and ends, and where the branches go, depend on
+   rendered tag widths: TechTree measures them and sets --tech-line-left /
+   --tech-line-width on each row and left / top / height on each branch. */
+.flip-back-tech {
+  --tech-line: calc(var(--page-flip-back-border-width) * var(--page-unit)) solid var(--color-caption-gray);
+  --tech-gap: calc(var(--page-flip-back-tech-gap) * var(--page-unit));
+  --tech-stem: calc(var(--page-flip-back-tech-stem-height) * var(--page-unit));
+  --tech-text-height: calc(var(--page-flip-back-tech-font-size) * 1.3 * var(--page-unit));
+  --tech-tag-height: calc(var(--tech-text-height) + 2 * (var(--page-flip-back-tech-padding-y) + var(--page-flip-back-border-width)) * var(--page-unit));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  row-gap: calc(4 * var(--page-unit));
+}
+.flip-back-tech-row {
+  position: relative; /* tags are measured from the row */
+  list-style: none;
+  margin: 0;
+  padding: var(--tech-stem) 0 0;
+  display: flex;
+  column-gap: var(--tech-gap);
+}
+/* the row's line, level with the tops of the stems */
+.flip-back-tech-row::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--tech-line-left, 0);
+  width: var(--tech-line-width, 0);
+  border-top: var(--tech-line);
+}
+/* no dot where a branch leaves the row above: dots mark tags only */
+.flip-back-tech-branch {
+  position: absolute;
+  border-left: var(--tech-line);
+}
+.flip-back-tech li {
+  position: relative;
+  box-sizing: border-box;
+  height: var(--tech-tag-height);
+  padding: calc(var(--page-flip-back-tech-padding-y) * var(--page-unit)) calc(var(--page-flip-back-tech-padding-x) * var(--page-unit));
+  border: var(--tech-line);
+  font: var(--font-weight-regular) calc(var(--page-flip-back-tech-font-size) * var(--page-unit)) / var(--tech-text-height) var(--font-text);
+  color: var(--color-text-box-body);
+  white-space: nowrap;
+}
+/* a tag's stem, from the row's line down to the tag */
+.flip-back-tech li::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(var(--tech-stem) * -1 - var(--page-flip-back-border-width) * var(--page-unit));
+  height: var(--tech-stem);
+  border-left: var(--tech-line);
+}
+.flip-back-tech-dot {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--tech-stem) * -1 - var(--page-flip-back-border-width) * var(--page-unit)); /* on the row's line */
+  width: calc(var(--page-flip-back-tech-dot-size) * var(--page-unit));
+  height: calc(var(--page-flip-back-tech-dot-size) * var(--page-unit));
+  border-radius: 50%;
+  background: var(--color-caption-gray);
+  transform: translate(-50%, -50%) translate(calc(var(--page-flip-back-border-width) * 0.5 * var(--page-unit)), calc(var(--page-flip-back-border-width) * 0.5 * var(--page-unit)));
+}
+
+/* interactable highlight: a warm glow and a small lift while resting */
+.page-flip-photo-rest:hover,
+.page-flip-photo-rest:focus-visible { scale: var(--flip-photo-hover-scale); }
+.page-flip-photo-rest:hover .page-flip-photo-face,
+.page-flip-photo-rest:focus-visible .page-flip-photo-face {
+  box-shadow:
+    0 0 0 calc(2 * var(--page-unit)) var(--color-interactive-highlight),
+    0 0 calc(14 * var(--page-unit)) calc(3 * var(--page-unit)) var(--color-interactive-highlight),
+    0 calc(var(--page-photo-shadow-offset-y) * var(--page-unit)) calc(var(--page-photo-shadow-blur) * var(--page-unit)) rgba(var(--notebook-shadow-rgb), 0.28);
+}
+
+.page-flip-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 19;
+  background: var(--color-flip-backdrop);
+  cursor: pointer;
+  animation: page-flip-backdrop-in var(--flip-photo-grow-duration) ease;
+}
+@keyframes page-flip-backdrop-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-flip-photo,
+  .page-flip-photo-card,
+  .page-flip-photo-face { transition: none; }
+}
+
+/* ---------------------------------------------------------------- text box */
+.page-text-box {
+  height: calc(var(--item-height) * var(--page-unit));
+  padding: calc(var(--page-text-box-padding) * var(--page-unit));
+  overflow: hidden;
+  background: var(--paper-noise), var(--color-text-box);
+  box-shadow: 0 calc(var(--page-text-box-shadow-offset-y) * var(--page-unit)) calc(var(--page-text-box-shadow-blur) * var(--page-unit)) rgba(var(--notebook-shadow-rgb), 0.22);
+}
+.page-text-box-rounded { border-radius: calc(var(--page-rounded-text-box-radius) * var(--page-unit)); }
+.page-text-box-heading {
+  margin-bottom: calc(var(--page-text-box-heading-margin-bottom) * var(--page-unit));
+  font: 400 calc(var(--page-text-box-heading-font-size) * var(--page-unit)) / 1.2 var(--font-title);
+  color: var(--color-text-box-heading);
+}
+.page-text-box-body {
+  font: var(--font-weight-regular) calc(var(--page-text-box-body-font-size) * var(--page-unit)) / 1.2 var(--font-text);
+  color: var(--color-text-box-body);
+  white-space: pre-line;
+}
+/* Label / value rows with thin ruled lines between rows and columns. */
+.page-text-box-table {
+  width: 100%;
+  border-collapse: collapse;
+  --rule: calc(var(--page-text-box-table-rule-width) * var(--page-unit)) solid var(--color-text-box-rule);
+}
+.page-text-box-table th,
+.page-text-box-table td {
+  padding: calc(var(--page-text-box-table-cell-padding-y) * var(--page-unit)) calc(var(--page-text-box-table-cell-padding-x) * var(--page-unit));
+  vertical-align: top;
+  text-align: left;
+  border-top: var(--rule);
+}
+.page-text-box-table tr:last-child > * { border-bottom: var(--rule); }
+.page-text-box-table th {
+  width: calc(var(--page-text-box-table-label-width) * var(--page-unit));
+  padding-left: 0;
+  border-right: var(--rule);
+  font: var(--font-weight-regular) calc(var(--page-text-box-table-label-font-size) * var(--page-unit)) / 1.1 var(--font-text);
+  color: var(--color-text-box-heading);
+}
+/* a coloured row keeps its inner padding so the text doesn't touch the colour's edge */
+.page-text-box-table-row-colored th { padding-left: calc(var(--page-text-box-table-cell-padding-x) * var(--page-unit)); }
+.page-text-box-table td {
+  font: var(--font-weight-regular) calc(var(--page-text-box-table-value-font-size) * var(--page-unit)) / 1.2 var(--font-text);
+  color: var(--color-text-box-body);
+}
+/* Stacked: each label sits above its value, for a narrow card. */
+.page-text-box-table-stacked tr {
+  display: block;
+  padding: calc(var(--page-text-box-stacked-row-padding-y) * var(--page-unit)) 0;
+  border-top: var(--rule);
+}
+.page-text-box-table-stacked th,
+.page-text-box-table-stacked td {
+  display: block;
+  width: auto;
+  padding: 0;
+  border: none;
+}
+/* a bold capital label with a rule under it sets it apart from its value */
+.page-text-box-table-stacked th {
+  margin-bottom: calc(var(--page-text-box-stacked-label-gap) * var(--page-unit));
+  padding-bottom: calc(var(--page-text-box-stacked-label-gap) * var(--page-unit));
+  border-bottom: var(--rule);
+  font-size: calc(var(--page-text-box-stacked-label-font-size) * var(--page-unit));
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+}
+/* no closing rule under the last group's value (the plain table draws one) */
+.page-text-box-table-stacked tr:last-child > td { border-bottom: none; }
+.page-text-box-table-stacked td { font-size: calc(var(--page-text-box-stacked-value-font-size) * var(--page-unit)); }
+/* Expandable: open, it moves to the page's centre, straightens and scales up
+   (--expand-*, set by ExpandableTextBox), so its layout stays the same. Every
+   stage uses the same transform functions, so the change animates smoothly. */
+.page-text-box-expandable {
+  cursor: pointer;
+  transform:
+    translate(calc(var(--expand-shift-x) * var(--page-unit)), calc(var(--expand-shift-y) * var(--page-unit)))
+    rotate(calc(var(--item-rotation) * 1deg))
+    scale(var(--expand-scale));
+  transition:
+    transform var(--flip-photo-grow-duration) ease,
+    scale 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.page-text-box-expandable:not(.page-text-box-expandable-rest) { z-index: 20; }
+.page-text-box-expandable:focus-visible { outline: none; }
+/* resting: the same warm glow and small lift as a flip photo */
+.page-text-box-expandable-rest:hover,
+.page-text-box-expandable-rest:focus-visible {
+  scale: var(--flip-photo-hover-scale);
+  box-shadow:
+    0 0 0 calc(2 * var(--page-unit)) var(--color-interactive-highlight),
+    0 0 calc(14 * var(--page-unit)) calc(3 * var(--page-unit)) var(--color-interactive-highlight),
+    0 calc(var(--page-text-box-shadow-offset-y) * var(--page-unit)) calc(var(--page-text-box-shadow-blur) * var(--page-unit)) rgba(var(--notebook-shadow-rgb), 0.22);
+}
+/* open: a deeper shadow, as if lifted off the page (scaled up along with the box) */
+.page-text-box-expandable-open {
+  box-shadow: 0 calc(8 * var(--page-unit)) calc(20 * var(--page-unit)) rgba(var(--notebook-shadow-rgb), 0.4);
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-text-box-expandable { transition: none; }
+}
+/* Expandable photo: opens and glows like an expandable text box, frame and all
+   (--expand-*, set by ExpandablePhoto). */
+.page-photo-expandable {
+  cursor: pointer;
+  transform:
+    translate(calc(var(--expand-shift-x) * var(--page-unit)), calc(var(--expand-shift-y) * var(--page-unit)))
+    rotate(calc(var(--item-rotation) * 1deg))
+    scale(var(--expand-scale));
+  transition:
+    transform var(--flip-photo-grow-duration) ease,
+    scale 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.page-photo-expandable:not(.page-photo-expandable-rest) { z-index: 20; }
+.page-photo-expandable:focus-visible { outline: none; }
+/* resting: the warm glow and small lift, brought in front of any photo it overlaps */
+.page-photo-expandable-rest:hover,
+.page-photo-expandable-rest:focus-visible {
+  z-index: 10;
+  scale: var(--flip-photo-hover-scale);
+  box-shadow:
+    0 0 0 calc(2 * var(--page-unit)) var(--color-interactive-highlight),
+    0 0 calc(14 * var(--page-unit)) calc(3 * var(--page-unit)) var(--color-interactive-highlight),
+    0 calc(var(--page-photo-shadow-offset-y) * var(--page-unit)) calc(var(--page-photo-shadow-blur) * var(--page-unit)) rgba(var(--notebook-shadow-rgb), 0.28);
+}
+.page-photo-expandable-open {
+  box-shadow: 0 calc(8 * var(--page-unit)) calc(20 * var(--page-unit)) rgba(var(--notebook-shadow-rgb), 0.4);
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-photo-expandable { transition: none; }
+}
+/* ---------------------------------------------------------------- hover caption
+   A picture's optional caption (HoverCaption in PageDom, HOVER_CAPTION in constants.js): a
+   handwritten label on a paper chip over the middle of the picture, turning with it. It fades in while
+   the photo is hovered (devices that can hover) or keyboard-focused, and only at rest, so it
+   hides while the photo is flipped or enlarged. It ignores the pointer, so it never steals the
+   photo's hover. */
+.page-hover-caption {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: max-content;
+  /* the % is of the photo's width (the photo is the caption's containing block), so long captions wrap onto it */
+  max-width: min(var(--hover-caption-maximum-width-share), calc(var(--hover-caption-maximum-width) * var(--page-unit)));
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  padding: calc(2 * var(--page-unit)) calc(6 * var(--page-unit));
+  background: var(--color-paper);
+  box-shadow: 0 calc(1 * var(--page-unit)) calc(4 * var(--page-unit)) rgba(var(--notebook-shadow-rgb), 0.22);
+  font: var(--font-weight-regular) calc(var(--hover-caption-font-size) * var(--page-unit)) / 1.15 var(--font-scribble);
+  text-align: center;
+  color: var(--color-caption-ink);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--hover-caption-fade-duration) ease;
+}
+@media (hover: hover) {
+  .page-item-has-hover-caption:is(.page-flip-photo-rest, .page-photo-expandable-rest, .page-photo:not(.page-photo-expandable)):hover > .page-hover-caption { opacity: 1; }
+  /* in front of its neighbours, so the caption isn't hidden under the next photo */
+  .page-item-has-hover-caption:is(.page-flip-photo-rest, .page-photo-expandable-rest, .page-photo:not(.page-photo-expandable)):hover { z-index: 10; }
+}
+.page-item-has-hover-caption:is(.page-flip-photo-rest, .page-photo-expandable-rest):focus-visible > .page-hover-caption { opacity: 1; }
+.page-item-has-hover-caption:is(.page-flip-photo-rest, .page-photo-expandable-rest):focus-visible { z-index: 10; }
+@media (prefers-reduced-motion: reduce) {
+  .page-hover-caption { transition: none; }
+}
+
+/* Hoverable: the row under the pointer goes from dark grey to black (finished to-dos stay faded). */
+.page-text-box-table-hoverable th,
+.page-text-box-table-hoverable td { transition: color var(--text-box-row-hover-duration) ease; }
+.page-text-box-table-hoverable tr:not(.page-checklist-done):hover > * { color: var(--color-text-box-hover-text); }
+
+/* ---------------------------------------------------------------- placeholder items */
+.page-box {
+  height: calc(var(--item-height) * var(--page-unit));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--page-box-padding) * var(--page-unit));
+  font: var(--font-weight-regular) calc(var(--item-font-size) * var(--page-unit)) / 1.25 var(--font-text);
+  white-space: pre-line;
+}
+.page-box-circle { border-radius: 50%; }
+
+/* ---------------------------------------------------------------- inside cover nameplate */
+/* Printed straight onto the endpaper: an arced heading, the owner's name in
+   black marker, and ruled lines with the links written on them. */
+.page-nameplate {
+  display: flex;
+  flex-direction: column;
+  color: var(--color-nameplate-ink);
+}
+.page-nameplate svg { display: block; width: 100%; height: auto; overflow: visible; }
+.page-nameplate-heading {
+  font-family: var(--font-text);
+  font-weight: var(--font-weight-regular);
+  fill: currentColor;
+}
+.page-nameplate-name {
+  margin-bottom: calc(var(--page-nameplate-name-margin-bottom) * var(--page-unit));
+  font-family: var(--font-title);
+  fill: var(--color-nameplate-marker);
+}
+.page-nameplate-rules { list-style: none; margin: 0; padding: 0; }
+.page-nameplate-rule {
+  display: flex;
+  align-items: flex-end;
+  height: calc(var(--page-nameplate-rule-gap) * var(--page-unit));
+  padding: 0 0 calc(var(--page-nameplate-link-lift) * var(--page-unit)) calc(var(--page-nameplate-link-indent) * var(--page-unit));
+  border-bottom: calc(var(--page-nameplate-rule-thickness) * var(--page-unit)) solid var(--color-nameplate-rule);
+  box-sizing: border-box;
+}
+.page-nameplate-link {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--page-nameplate-link-gap) * var(--page-unit));
+  font: var(--font-weight-regular) calc(var(--page-nameplate-link-font-size) * var(--page-unit)) / 1.2 var(--font-text);
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s, transform 0.15s;
+}
+.page-nameplate-link-icon {
+  width: calc(var(--page-nameplate-link-icon-width) * var(--page-unit));
+  font-size: calc(var(--page-nameplate-link-icon-size) * var(--page-unit));
+  text-align: center;
+}
+.page-nameplate-link:hover,
+.page-nameplate-link:focus-visible {
+  color: var(--color-nameplate-ink-hover);
+  transform: translateX(calc(2 * var(--page-unit)));
+}
+.page-nameplate-link:focus-visible { outline: 1px dashed var(--color-nameplate-rule); outline-offset: 2px; }
+
+/* The letter line: a button that reads like the other lines, and glows like the photos you can click. */
+.page-nameplate-letter-button {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+.page-nameplate-letter-button:hover,
+.page-nameplate-letter-button:focus-visible {
+  text-shadow:
+    0 0 calc(6 * var(--page-unit)) var(--color-interactive-highlight),
+    0 0 calc(14 * var(--page-unit)) var(--color-interactive-highlight);
+}
+
+.page-path { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.page-number {
+  position: absolute;
+  top: calc(var(--page-number-top) * var(--page-unit));
+  font: var(--font-weight-regular) calc(var(--page-number-font-size) * var(--page-unit)) var(--font-text);
+  color: var(--color-ink);
+}
+.page-number-right { right: calc(var(--page-number-inset) * var(--page-unit)); }
+.page-number-left { left: calc(var(--page-number-inset) * var(--page-unit)); }
+
+/* ---------------------------------------------------------------- checklist
+   A text box table: a checkbox column and a task column, ruled like the others. */
+.page-checklist td {
+  padding-top: calc(var(--page-checklist-row-padding-y) * var(--page-unit));
+  padding-bottom: calc(var(--page-checklist-row-padding-y) * var(--page-unit));
+  vertical-align: middle;
+  font-size: calc(var(--page-checklist-font-size) * var(--page-unit));
+}
+.page-checklist .page-checklist-box-cell {
+  width: calc(var(--page-checklist-box-column-width) * var(--page-unit));
+  padding-left: 0;
+  border-right: none;
+}
+.page-checklist-box {
+  position: relative;
+  display: block;
+  width: calc(var(--page-checklist-box-size) * var(--page-unit));
+  height: calc(var(--page-checklist-box-size) * var(--page-unit));
+  border: calc(var(--page-checklist-box-border-width) * var(--page-unit)) solid var(--color-text-box-heading);
+  border-radius: calc(2 * var(--page-unit));
+  transform: rotate(-3deg); /* drawn by hand, not quite square to the page */
+}
+.page-checklist-box svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.page-checklist-box path {
+  fill: none;
+  stroke: var(--color-check-mark);
+  stroke-width: var(--page-checklist-check-stroke-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.page-checklist-done td:last-child {
+  color: var(--color-checklist-done);
+  text-decoration: line-through;
+}
+/* Compact: smaller writing and boxes, for two lists side by side (the coursework boxes). */
+.page-checklist-compact td {
+  padding-top: calc(var(--page-compact-checklist-row-padding-y) * var(--page-unit));
+  padding-bottom: calc(var(--page-compact-checklist-row-padding-y) * var(--page-unit));
+  font-size: calc(var(--page-compact-checklist-font-size) * var(--page-unit));
+  line-height: 1.1;
+}
+.page-checklist-compact .page-checklist-box-cell { width: calc(var(--page-compact-checklist-box-column-width) * var(--page-unit)); }
+.page-checklist-compact .page-checklist-box {
+  width: calc(var(--page-compact-checklist-box-size) * var(--page-unit));
+  height: calc(var(--page-compact-checklist-box-size) * var(--page-unit));
+}
+/* Bulleted (isBulletedList): a round inked dot in the box column, in the row's text colour
+   so it darkens with the row on hover; slightly squashed, as if dotted by pen. */
+.page-checklist-bullet {
+  display: block;
+  width: calc(var(--page-checklist-bullet-size) * var(--page-unit));
+  height: calc(var(--page-checklist-bullet-size) * var(--page-unit));
+  border-radius: 50%;
+  background: currentColor;
+  transform: rotate(-12deg) scaleX(1.12);
+}
+.page-checklist-compact .page-checklist-bullet {
+  width: calc(var(--page-compact-checklist-bullet-size) * var(--page-unit));
+  height: calc(var(--page-compact-checklist-bullet-size) * var(--page-unit));
+}
+
+/* A heading written on a coloured tab (the colour is set inline from the item). */
+.page-text-box-heading-tab {
+  display: inline-block;
+  /* the coursework subjects, in plain print like the "coursework" caption above them */
+  font-family: var(--font-text);
+  font-weight: var(--font-weight-extra-bold);
+  padding: 0 calc(var(--page-text-box-tab-padding-x) * var(--page-unit));
+  transform: rotate(calc(var(--page-text-box-tab-rotation) * 1deg));
+}
+
+/* "and more!" under a shortened list, with a pencil arrow curving off to the right. */
+.page-text-box-more {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: calc(4 * var(--page-unit));
+  margin-top: calc(var(--page-text-box-more-margin-top) * var(--page-unit));
+  font: var(--font-weight-regular) calc(var(--page-text-box-more-font-size) * var(--page-unit)) / 1 var(--font-text);
+  color: var(--color-caption-gray);
+}
+.page-text-box-more-arrow {
+  width: calc(var(--page-text-box-more-arrow-width) * var(--page-unit));
+  height: auto;
+  filter: var(--doodle-gray-filter);
+}
+
+/* ---------------------------------------------------------------- frameless photos and connectors */
+.page-flip-photo-frameless .page-flip-photo-front,
+.page-flip-photo-frameless.page-flip-photo-open .page-flip-photo-front { padding: 0; }
+
+/* Tape, a pin or a paper clip, placed in page units from the photo's top-left
+   corner. Lifted photos leave theirs behind: it fades out while the photo is
+   open or on its way home, and back in once it has landed. */
+.page-flip-photo-connector {
+  position: absolute;
+  left: calc(var(--connector-x) * var(--page-unit));
+  top: calc(var(--connector-y) * var(--page-unit));
+  width: calc(var(--connector-width) * var(--page-unit));
+  height: auto;
+  transform: rotate(calc(var(--connector-rotation) * 1deg));
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.page-flip-photo-open .page-flip-photo-connector,
+.page-flip-photo-closing .page-flip-photo-connector { opacity: 0; }
+
+/* A doodled border just outside a photo, behind it. Like a connector, it stays
+   on the page: it fades out while the photo is open and back in once it lands. */
+.page-flip-photo-border {
+  position: absolute;
+  left: calc(var(--border-x) * var(--page-unit));
+  top: calc(var(--border-y) * var(--page-unit));
+  width: calc(var(--border-width) * var(--page-unit));
+  height: auto;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.page-flip-photo-open .page-flip-photo-border,
+.page-flip-photo-closing .page-flip-photo-border { opacity: 0; }
+
+/* A picture that must show whole (a wide logo): fitted inside the card on white. */
+.page-flip-photo-front > img.page-flip-photo-image-contain {
+  object-fit: contain;
+  background: #fff;
+  padding: 8%;
+}
+
+/* ---------------------------------------------------------------- collage photos
+   Overlapping project photos: a deeper shadow falls on the photos beneath, and
+   the one under the pointer (or keyboard focus) rises to the top of the pile. */
+/* resting only: the open card's lifted shadow and the hover glow win otherwise */
+.page-flip-photo-collage.page-flip-photo-rest:not(:hover):not(:focus-visible) .page-flip-photo-face {
+  box-shadow: 0 calc(var(--page-collage-shadow-offset-y) * var(--page-unit)) calc(var(--page-collage-shadow-blur) * var(--page-unit)) rgba(var(--notebook-shadow-rgb), 0.38);
+}
+.page-flip-photo-collage.page-flip-photo-rest:hover,
+.page-flip-photo-collage.page-flip-photo-rest:focus-visible { z-index: 10; }
+
+/* ---------------------------------------------------------------- sticky notes
+   A flip photo drawn as a sticky note: both faces use the sticky art, cropped
+   to its paper square (--sticky-background-*, from constants.js). The front
+   shows the hobby's name; the back, its description. */
+.page-flip-photo-sticky .page-flip-photo-face {
+  background: var(--sticky-source) var(--sticky-background-position) / var(--sticky-background-size) no-repeat;
+}
+/* front: the hobby's name, sized to the sticky's live width (cqw), so it
+   keeps its proportions while the sticky grows */
+.page-flip-photo-sticky .page-flip-photo-front,
+.page-flip-photo-sticky.page-flip-photo-open .page-flip-photo-front {
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--page-sticky-front-padding-percent) * 1%);
+}
+.sticky-front-title {
+  font: 400 calc(var(--page-sticky-front-title-size-percent) * 1cqw) / 1.15 var(--font-title);
+  color: var(--color-note-ink);
+  text-align: center;
+}
+.sticky-back-content {
+  justify-content: center;
+  padding: calc(var(--page-sticky-back-padding) * var(--page-unit));
+}
+.sticky-back-description {
+  margin: 0;
+  font: var(--font-weight-regular) calc(var(--page-sticky-description-font-size) * var(--page-unit)) / 1.25 var(--font-text);
+  color: var(--color-note-ink);
+}

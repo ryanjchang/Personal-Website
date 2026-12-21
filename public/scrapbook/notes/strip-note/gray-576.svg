@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-22 -22 620 108" width="620" height="108" preserveAspectRatio="none">
+<defs>
+<filter id="tex" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="525" result="t1"/><feColorMatrix in="t1" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="g1"/><feComponentTransfer in="g1" result="n1"><feFuncR type="linear" slope="0.25" intercept="0.85"/><feFuncG type="linear" slope="0.25" intercept="0.85"/><feFuncB type="linear" slope="0.25" intercept="0.85"/></feComponentTransfer><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4" seed="528" result="t2"/><feColorMatrix in="t2" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="g2"/><feComponentTransfer in="g2" result="n2"><feFuncR type="linear" slope="0.096" intercept="0.9359999999999999"/><feFuncG type="linear" slope="0.128" intercept="0.912"/><feFuncB type="linear" slope="0.17600000000000002" intercept="0.872"/></feComponentTransfer><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="4" seed="530" result="t3"/><feDiffuseLighting in="t3" surfaceScale="2" diffuseConstant="1" lighting-color="#fff" result="l3"><feDistantLight azimuth="235" elevation="55"/></feDiffuseLighting><feComponentTransfer in="l3" result="n3"><feFuncR type="linear" slope="0.08" intercept="0.9319999999999999"/><feFuncG type="linear" slope="0.08" intercept="0.9319999999999999"/><feFuncB type="linear" slope="0.08" intercept="0.9319999999999999"/></feComponentTransfer><feBlend in="SourceGraphic" in2="n1" mode="multiply" result="m0"/><feBlend in="m0" in2="n2" mode="multiply" result="m1"/><feBlend in="m1" in2="n3" mode="multiply" result="m2"/><feComposite in="m2" in2="SourceGraphic" operator="in"/></filter>
+<filter id="sh" x="-40%" y="-40%" width="180%" height="190%" color-interpolation-filters="sRGB">
+<feFlood flood-color="#2a1d10" result="c"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="0.8" result="b1"/><feOffset in="b1" dx="0" dy="0.8" result="o1"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="2" result="b2"/><feOffset in="b2" dx="1.5" dy="1.4" result="o2"/>
+<feComponentTransfer in="o1" result="a1"><feFuncA type="linear" slope="0.3"/></feComponentTransfer>
+<feComponentTransfer in="o2" result="a2"><feFuncA type="linear" slope="0.12"/></feComponentTransfer>
+<feComposite in="c" in2="a1" operator="in" result="s1"/><feComposite in="c" in2="a2" operator="in" result="s2"/>
+<feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="liftBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="wobble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="532" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+<clipPath id="noteClip"><path d="M0 0 L576 0 L576 64 L0 64 Z"/></clipPath>
+<linearGradient id="noteGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aab1bc" stop-opacity="1"/><stop offset="1" stop-color="#bcc2cb" stop-opacity="1"/></linearGradient>
+<linearGradient id="liftShadowGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a1d10" stop-opacity="0.03"/><stop offset="0.6" stop-color="#2a1d10" stop-opacity="0.08"/><stop offset="1" stop-color="#2a1d10" stop-opacity="0.3"/></linearGradient>
+<linearGradient id="liftShadingGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a1d10" stop-opacity="0"/><stop offset="1" stop-color="#2a1d10" stop-opacity="0.06"/></linearGradient>
+</defs>
+<path d="M0 0 L578 2 L578 70 L0 64 Z" fill="url(#liftShadowGrad)" filter="url(#liftBlur)"/>
+<g filter="url(#sh)">
+<g clip-path="url(#noteClip)"><g filter="url(#tex)">
+  <rect width="576" height="64" fill="url(#noteGrad)"/>
+  <rect width="26" height="64" fill="#6b5000" opacity="0.05"/>
+  <rect x="403.2" width="172.8" height="64" fill="url(#liftShadingGrad)"/>
+</g></g>
+<path d="M0 0 L576 0 L576 64 L0 64 Z" fill="none" stroke="#2c3c6b" stroke-opacity="0.7" stroke-width="1.5" stroke-linejoin="round" filter="url(#wobble)"/>
+</g>
+</svg>

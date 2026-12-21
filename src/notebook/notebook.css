@@ -1,0 +1,251 @@
+/* The notebook: layout, the CSS 3D book, tabs and pager.
+   Colours (--color-*) and distances (--layout-*) come from constants.js through
+   NOTEBOOK_CSS_VARIABLES on .notebook. */
+
+.notebook {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--layout-page-gap);
+  padding: var(--layout-page-padding-top) 0 var(--layout-page-padding-bottom);
+  box-sizing: border-box;
+  background: var(--color-background) url(/scrapbook/backgrounds/paper.svg);
+  color: var(--color-ink);
+  color-scheme: light;
+  font-family: var(--font-text);
+}
+/* Highlighted text turns grey on a soft warm highlight (index.css turns it white for the old site). */
+.notebook ::selection {
+  background: var(--color-selection-background);
+  color: var(--color-selection-text);
+}
+
+/* Book in the middle, thin chevrons out at the sides. */
+.notebook-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--layout-stage-side-padding);
+}
+
+.notebook-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--layout-arrow-width);
+  height: var(--layout-arrow-height);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.notebook-arrow svg { width: 100%; height: 100%; }
+.notebook-arrow:hover:not(:disabled) { opacity: 1; }
+.notebook-arrow-left { left: var(--layout-arrow-inset); }
+.notebook-arrow-right { right: var(--layout-arrow-inset); }
+.notebook-arrow-left:hover:not(:disabled) { transform: translate(calc(-1 * var(--layout-arrow-hover-nudge)), -50%); }
+.notebook-arrow-right:hover:not(:disabled) { transform: translate(var(--layout-arrow-hover-nudge), -50%); }
+.notebook-arrow:disabled { opacity: 0.2; cursor: default; }
+
+/* ---------------------------------------------------------------- the book
+   Two page-widths wide; every sheet sits on the right half and rotates around
+   its left edge (the spine). */
+.notebook-shift {
+  position: relative;
+  width: min(100%, var(--layout-book-max-width));
+  transition: transform var(--layout-closed-shift-duration) cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.notebook-book {
+  position: relative;
+  aspect-ratio: calc(2 * var(--page-width-units)) / var(--page-height-units);
+  perspective: var(--layout-book-perspective);
+  perspective-origin: var(--layout-book-perspective-origin);
+  touch-action: none;
+  user-select: none;
+}
+
+/* Not preserve-3d: sheets are flattened and stacked by z-index (set per frame),
+   which avoids 3D intersection flicker between sheets lying in the same plane. */
+.notebook-sheets {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 50%;
+  height: 100%;
+}
+
+.notebook-sheet {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* The cover boards are bigger than the paper: they reach past the page area on
+   the top, bottom and outer edge, and are flush at the spine (transform-origin
+   stays on the spine, vertically centred). The paper keeps its exact page shape,
+   so nothing on a page shifts. Top/bottom percentages resolve against the
+   height, left/right against the width. */
+.notebook-sheet-cover {
+  top: calc(-100% * var(--cover-overhang-units) / var(--page-height-units));
+  bottom: calc(-100% * var(--cover-overhang-units) / var(--page-height-units));
+  right: calc(-100% * var(--cover-overhang-units) / var(--page-width-units));
+}
+
+/* Inside a cover: the board shows as a border around the endpaper, which is
+   exactly one page in size and lines up with the paper sheets. Percentages here
+   are of the (bigger) cover. A face's outer edge is its right side on a front
+   face and its left side on a back face (which is mirrored by rotateY). */
+.notebook-face-inside-cover { background: var(--color-cover-edge); }
+.notebook-face-inside-cover > .page {
+  position: absolute;
+  top: calc(100% * var(--cover-overhang-units) / (var(--page-height-units) + 2 * var(--cover-overhang-units)));
+  width: calc(100% * var(--page-width-units) / (var(--page-width-units) + var(--cover-overhang-units)));
+  height: calc(100% * var(--page-height-units) / (var(--page-height-units) + 2 * var(--cover-overhang-units)));
+}
+.notebook-face-front.notebook-face-inside-cover > .page { left: 0; }
+.notebook-face-back.notebook-face-inside-cover > .page { right: 0; }
+
+/* Only the cover boards cast a shadow: no stepped page edges, so nothing shows
+   past a closed cover and both open sides are the same height. */
+.notebook-sheet-cover > .notebook-face { box-shadow: var(--cover-contact-shadow); }
+
+.notebook-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  overflow: visible; /* things may hang off the page (tabs, the paper clip) */
+}
+.notebook-face > .page {
+  box-shadow: 0 1px 2px rgba(var(--notebook-shadow-rgb), 0.14); /* light: the edge bands carry the depth */
+}
+.notebook-face-back { transform: rotateY(180deg); }
+
+/* Only the face pointing at the viewer takes clicks. */
+.notebook-sheet[data-side="front"] .notebook-face-back,
+.notebook-sheet[data-side="back"] .notebook-face-front { pointer-events: none; }
+
+/* Lifting shade: darkest near the spine, strongest when the sheet stands upright. */
+.notebook-lift-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0; /* set from JS while the sheet moves */
+}
+.notebook-face-front .notebook-lift-shade {
+  background: linear-gradient(to right, rgba(var(--notebook-shadow-rgb), 0.9), rgba(var(--notebook-shadow-rgb), 0.25) 60%, transparent);
+}
+.notebook-face-back .notebook-lift-shade {
+  background: linear-gradient(to left, rgba(var(--notebook-shadow-rgb), 0.9), rgba(var(--notebook-shadow-rgb), 0.25) 60%, transparent);
+}
+
+/* Gutter shading where the two open pages meet. */
+.notebook-face > .page::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--layout-gutter-shade-width);
+  pointer-events: none;
+}
+.notebook-face-front > .page::after { left: 0; background: linear-gradient(to right, rgba(var(--notebook-shadow-rgb), 0.16), transparent); }
+.notebook-face-back > .page::after { right: 0; background: linear-gradient(to left, rgba(var(--notebook-shadow-rgb), 0.16), transparent); }
+
+/* ---------------------------------------------------------------- section tabs
+   A sticky stuck to the back of its sheet, poking out past the outer edge.
+   Back face (the left page it's stuck to): on top of the page edge; the outer
+   edge of a back face is its left side. Front face: rendered before the page,
+   so the tucked part hides under it and only the part sticking out shows. */
+.notebook-tab {
+  position: absolute;
+  top: calc(var(--layout-tab-first-top) + var(--tab-slot) * var(--layout-tab-slot-step));
+  height: var(--layout-tab-height);
+  width: var(--layout-tab-width);
+  padding: 0;
+  border: 0;
+  background: var(--tab-color);
+  color: var(--color-tab-text);
+  font: var(--font-weight-regular) var(--layout-tab-font-size) var(--font-sans);
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(var(--notebook-shadow-rgb), 0.18);
+  container-type: size; /* lets the label size itself against the tab */
+}
+.notebook-tab span {
+  display: block;
+  writing-mode: vertical-rl;
+  margin: auto;
+  white-space: nowrap;
+  font-size: min(var(--layout-tab-font-size), var(--layout-tab-text-max-height-share), var(--layout-tab-text-max-width-share));
+}
+.notebook-tab:hover { filter: brightness(1.05); }
+
+.notebook-tab-back {
+  right: calc(100% - var(--layout-tab-tuck));
+  border-radius: var(--layout-tab-radius) 0 0 var(--layout-tab-radius);
+}
+.notebook-tab-back span { transform: rotate(180deg); }
+/* Inside the front cover the face is bigger than its page (the board shows around
+   it), so measure from the endpaper instead: tuck onto its left edge like any tab, and take
+   top and height as shares of the page so the tab matches the tabs on paper sheets. */
+.notebook-face-inside-cover > .notebook-tab-back {
+  --page-height-share: calc(var(--page-height-units) / (var(--page-height-units) + 2 * var(--cover-overhang-units)));
+  --page-top-share: calc(var(--cover-overhang-units) / (var(--page-height-units) + 2 * var(--cover-overhang-units)));
+  top: calc(100% * var(--page-top-share) + (var(--layout-tab-first-top) + var(--tab-slot) * var(--layout-tab-slot-step)) * var(--page-height-share));
+  height: calc(var(--layout-tab-height) * var(--page-height-share));
+  right: calc(100% * var(--page-width-units) / (var(--page-width-units) + var(--cover-overhang-units)) - var(--layout-tab-tuck));
+}
+
+.notebook-tab-front {
+  left: calc(100% - var(--layout-tab-tuck));
+  border-radius: 0 var(--layout-tab-radius) var(--layout-tab-radius) 0;
+}
+
+/* ---------------------------------------------------------------- pager */
+.notebook-pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--layout-pager-gap);
+  font-size: var(--layout-pager-font-size);
+}
+.notebook-page-input {
+  width: 2.6em;
+  padding: 4px 6px;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--layout-control-radius);
+  background: var(--color-control-background);
+  font: inherit;
+  text-align: center;
+  color: inherit;
+}
+.notebook-page-input:focus { outline: 2px solid var(--color-focus-outline); background: var(--color-control-focus-background); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- overhanging connectors
+   A connector sticking up over the other side's page, seen from this side (MirroredOverhangs):
+   placed in page units, mirrored, a touch darker for the back of the wire. */
+.notebook-mirrored-overhang {
+  position: absolute;
+  left: calc(var(--overhang-x) / var(--page-width-units) * 100%);
+  top: calc(var(--overhang-y) / var(--page-height-units) * 100%);
+  width: calc(var(--overhang-width) / var(--page-width-units) * 100%);
+  height: auto;
+  transform: scaleX(-1) rotate(calc(var(--overhang-rotation) * 1deg));
+  filter: brightness(0.93);
+  pointer-events: none;
+}

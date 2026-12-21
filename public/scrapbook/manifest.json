@@ -1,0 +1,2249 @@
+[
+  {
+    "name": "paper/notebook-torn",
+    "file": "paper/notebook-torn.svg",
+    "width": 620,
+    "height": 360,
+    "group": "Paper"
+  },
+  {
+    "name": "paper/spiral-torn",
+    "file": "paper/spiral-torn.svg",
+    "width": 480,
+    "height": 330,
+    "group": "Paper"
+  },
+  {
+    "name": "paper/graph-torn",
+    "file": "paper/graph-torn.svg",
+    "width": 500,
+    "height": 340,
+    "group": "Paper"
+  },
+  {
+    "name": "paper/index-card",
+    "file": "paper/index-card.svg",
+    "width": 560,
+    "height": 360,
+    "group": "Paper"
+  },
+  {
+    "name": "notes/sticky-note/yellow",
+    "file": "notes/sticky-note/yellow.svg",
+    "width": 360,
+    "height": 380,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/sticky-note/pink",
+    "file": "notes/sticky-note/pink.svg",
+    "width": 360,
+    "height": 380,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/sticky-note/blue",
+    "file": "notes/sticky-note/blue.svg",
+    "width": 360,
+    "height": 380,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/sticky-note/mint",
+    "file": "notes/sticky-note/mint.svg",
+    "width": 360,
+    "height": 380,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/arrow-note/yellow",
+    "file": "notes/arrow-note/yellow.svg",
+    "width": 344,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/arrow-note/pink",
+    "file": "notes/arrow-note/pink.svg",
+    "width": 344,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/arrow-note/blue",
+    "file": "notes/arrow-note/blue.svg",
+    "width": 344,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/arrow-note/mint",
+    "file": "notes/arrow-note/mint.svg",
+    "width": 344,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/arrow-note/periwinkle",
+    "file": "notes/arrow-note/periwinkle.svg",
+    "width": 344,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/arrow-note/blush",
+    "file": "notes/arrow-note/blush.svg",
+    "width": 344,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/arrow-note/sage",
+    "file": "notes/arrow-note/sage.svg",
+    "width": 344,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/arrow-note/gray",
+    "file": "notes/arrow-note/gray.svg",
+    "width": 344,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/yellow-192",
+    "file": "notes/strip-note/yellow-192.svg",
+    "width": 236,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/yellow-256",
+    "file": "notes/strip-note/yellow-256.svg",
+    "width": 300,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/yellow-320",
+    "file": "notes/strip-note/yellow-320.svg",
+    "width": 364,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/yellow-384",
+    "file": "notes/strip-note/yellow-384.svg",
+    "width": 428,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/yellow-448",
+    "file": "notes/strip-note/yellow-448.svg",
+    "width": 492,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/yellow-512",
+    "file": "notes/strip-note/yellow-512.svg",
+    "width": 556,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/yellow-576",
+    "file": "notes/strip-note/yellow-576.svg",
+    "width": 620,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/pink-192",
+    "file": "notes/strip-note/pink-192.svg",
+    "width": 236,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/pink-256",
+    "file": "notes/strip-note/pink-256.svg",
+    "width": 300,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/pink-320",
+    "file": "notes/strip-note/pink-320.svg",
+    "width": 364,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/pink-384",
+    "file": "notes/strip-note/pink-384.svg",
+    "width": 428,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/pink-448",
+    "file": "notes/strip-note/pink-448.svg",
+    "width": 492,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/pink-512",
+    "file": "notes/strip-note/pink-512.svg",
+    "width": 556,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/pink-576",
+    "file": "notes/strip-note/pink-576.svg",
+    "width": 620,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blue-192",
+    "file": "notes/strip-note/blue-192.svg",
+    "width": 236,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blue-256",
+    "file": "notes/strip-note/blue-256.svg",
+    "width": 300,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blue-320",
+    "file": "notes/strip-note/blue-320.svg",
+    "width": 364,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blue-384",
+    "file": "notes/strip-note/blue-384.svg",
+    "width": 428,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blue-448",
+    "file": "notes/strip-note/blue-448.svg",
+    "width": 492,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blue-512",
+    "file": "notes/strip-note/blue-512.svg",
+    "width": 556,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blue-576",
+    "file": "notes/strip-note/blue-576.svg",
+    "width": 620,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/mint-192",
+    "file": "notes/strip-note/mint-192.svg",
+    "width": 236,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/mint-256",
+    "file": "notes/strip-note/mint-256.svg",
+    "width": 300,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/mint-320",
+    "file": "notes/strip-note/mint-320.svg",
+    "width": 364,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/mint-384",
+    "file": "notes/strip-note/mint-384.svg",
+    "width": 428,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/mint-448",
+    "file": "notes/strip-note/mint-448.svg",
+    "width": 492,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/mint-512",
+    "file": "notes/strip-note/mint-512.svg",
+    "width": 556,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/mint-576",
+    "file": "notes/strip-note/mint-576.svg",
+    "width": 620,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/periwinkle-192",
+    "file": "notes/strip-note/periwinkle-192.svg",
+    "width": 236,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/periwinkle-256",
+    "file": "notes/strip-note/periwinkle-256.svg",
+    "width": 300,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/periwinkle-320",
+    "file": "notes/strip-note/periwinkle-320.svg",
+    "width": 364,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/periwinkle-384",
+    "file": "notes/strip-note/periwinkle-384.svg",
+    "width": 428,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/periwinkle-448",
+    "file": "notes/strip-note/periwinkle-448.svg",
+    "width": 492,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/periwinkle-512",
+    "file": "notes/strip-note/periwinkle-512.svg",
+    "width": 556,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/periwinkle-576",
+    "file": "notes/strip-note/periwinkle-576.svg",
+    "width": 620,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blush-192",
+    "file": "notes/strip-note/blush-192.svg",
+    "width": 236,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blush-256",
+    "file": "notes/strip-note/blush-256.svg",
+    "width": 300,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blush-320",
+    "file": "notes/strip-note/blush-320.svg",
+    "width": 364,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blush-384",
+    "file": "notes/strip-note/blush-384.svg",
+    "width": 428,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blush-448",
+    "file": "notes/strip-note/blush-448.svg",
+    "width": 492,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blush-512",
+    "file": "notes/strip-note/blush-512.svg",
+    "width": 556,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blush-576",
+    "file": "notes/strip-note/blush-576.svg",
+    "width": 620,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/sage-192",
+    "file": "notes/strip-note/sage-192.svg",
+    "width": 236,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/sage-256",
+    "file": "notes/strip-note/sage-256.svg",
+    "width": 300,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/sage-320",
+    "file": "notes/strip-note/sage-320.svg",
+    "width": 364,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/sage-384",
+    "file": "notes/strip-note/sage-384.svg",
+    "width": 428,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/sage-448",
+    "file": "notes/strip-note/sage-448.svg",
+    "width": 492,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/sage-512",
+    "file": "notes/strip-note/sage-512.svg",
+    "width": 556,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/sage-576",
+    "file": "notes/strip-note/sage-576.svg",
+    "width": 620,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/gray-192",
+    "file": "notes/strip-note/gray-192.svg",
+    "width": 236,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/gray-256",
+    "file": "notes/strip-note/gray-256.svg",
+    "width": 300,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/gray-320",
+    "file": "notes/strip-note/gray-320.svg",
+    "width": 364,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/gray-384",
+    "file": "notes/strip-note/gray-384.svg",
+    "width": 428,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/gray-448",
+    "file": "notes/strip-note/gray-448.svg",
+    "width": 492,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/gray-512",
+    "file": "notes/strip-note/gray-512.svg",
+    "width": 556,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/gray-576",
+    "file": "notes/strip-note/gray-576.svg",
+    "width": 620,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "banners/strip-red",
+    "file": "banners/strip-red.svg",
+    "width": 552,
+    "height": 96,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/strip-black",
+    "file": "banners/strip-black.svg",
+    "width": 552,
+    "height": 96,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/strip-yellow",
+    "file": "banners/strip-yellow.svg",
+    "width": 552,
+    "height": 96,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/strip-pink",
+    "file": "banners/strip-pink.svg",
+    "width": 552,
+    "height": 96,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/strip-blue",
+    "file": "banners/strip-blue.svg",
+    "width": 552,
+    "height": 96,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/strip-mint",
+    "file": "banners/strip-mint.svg",
+    "width": 552,
+    "height": 96,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/strip-citron",
+    "file": "banners/strip-citron.svg",
+    "width": 552,
+    "height": 96,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/ribbon-red",
+    "file": "banners/ribbon-red.svg",
+    "width": 392,
+    "height": 100,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/ribbon-black",
+    "file": "banners/ribbon-black.svg",
+    "width": 392,
+    "height": 100,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/ribbon-yellow",
+    "file": "banners/ribbon-yellow.svg",
+    "width": 392,
+    "height": 100,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/ribbon-pink",
+    "file": "banners/ribbon-pink.svg",
+    "width": 392,
+    "height": 100,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/ribbon-blue",
+    "file": "banners/ribbon-blue.svg",
+    "width": 392,
+    "height": 100,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/ribbon-mint",
+    "file": "banners/ribbon-mint.svg",
+    "width": 392,
+    "height": 100,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/ribbon-citron",
+    "file": "banners/ribbon-citron.svg",
+    "width": 392,
+    "height": 100,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/folded-red",
+    "file": "banners/folded-red.svg",
+    "width": 456,
+    "height": 104,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/folded-black",
+    "file": "banners/folded-black.svg",
+    "width": 456,
+    "height": 104,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/folded-yellow",
+    "file": "banners/folded-yellow.svg",
+    "width": 456,
+    "height": 104,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/folded-pink",
+    "file": "banners/folded-pink.svg",
+    "width": 456,
+    "height": 104,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/folded-blue",
+    "file": "banners/folded-blue.svg",
+    "width": 456,
+    "height": 104,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/folded-mint",
+    "file": "banners/folded-mint.svg",
+    "width": 456,
+    "height": 104,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/folded-citron",
+    "file": "banners/folded-citron.svg",
+    "width": 456,
+    "height": 104,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/pennant-red",
+    "file": "banners/pennant-red.svg",
+    "width": 132,
+    "height": 128,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/pennant-black",
+    "file": "banners/pennant-black.svg",
+    "width": 132,
+    "height": 128,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/pennant-yellow",
+    "file": "banners/pennant-yellow.svg",
+    "width": 132,
+    "height": 128,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/pennant-pink",
+    "file": "banners/pennant-pink.svg",
+    "width": 132,
+    "height": 128,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/pennant-blue",
+    "file": "banners/pennant-blue.svg",
+    "width": 132,
+    "height": 128,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/pennant-mint",
+    "file": "banners/pennant-mint.svg",
+    "width": 132,
+    "height": 128,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/pennant-citron",
+    "file": "banners/pennant-citron.svg",
+    "width": 132,
+    "height": 128,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/drape-red",
+    "file": "banners/drape-red.svg",
+    "width": 432,
+    "height": 119,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/drape-black",
+    "file": "banners/drape-black.svg",
+    "width": 432,
+    "height": 119,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/drape-yellow",
+    "file": "banners/drape-yellow.svg",
+    "width": 432,
+    "height": 119,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/drape-pink",
+    "file": "banners/drape-pink.svg",
+    "width": 432,
+    "height": 119,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/drape-blue",
+    "file": "banners/drape-blue.svg",
+    "width": 432,
+    "height": 119,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/drape-mint",
+    "file": "banners/drape-mint.svg",
+    "width": 432,
+    "height": 119,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/drape-citron",
+    "file": "banners/drape-citron.svg",
+    "width": 432,
+    "height": 119,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/pole-flag-red",
+    "file": "banners/pole-flag-red.svg",
+    "width": 102,
+    "height": 312,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/pole-flag-black",
+    "file": "banners/pole-flag-black.svg",
+    "width": 102,
+    "height": 312,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/pole-flag-yellow",
+    "file": "banners/pole-flag-yellow.svg",
+    "width": 102,
+    "height": 312,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/pole-flag-pink",
+    "file": "banners/pole-flag-pink.svg",
+    "width": 102,
+    "height": 312,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/pole-flag-blue",
+    "file": "banners/pole-flag-blue.svg",
+    "width": 102,
+    "height": 312,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/pole-flag-mint",
+    "file": "banners/pole-flag-mint.svg",
+    "width": 102,
+    "height": 312,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/pole-flag-citron",
+    "file": "banners/pole-flag-citron.svg",
+    "width": 102,
+    "height": 312,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/side-flag-red",
+    "file": "banners/side-flag-red.svg",
+    "width": 172,
+    "height": 104,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/side-flag-black",
+    "file": "banners/side-flag-black.svg",
+    "width": 172,
+    "height": 104,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/side-flag-yellow",
+    "file": "banners/side-flag-yellow.svg",
+    "width": 172,
+    "height": 104,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/side-flag-pink",
+    "file": "banners/side-flag-pink.svg",
+    "width": 172,
+    "height": 104,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/side-flag-blue",
+    "file": "banners/side-flag-blue.svg",
+    "width": 172,
+    "height": 104,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/side-flag-mint",
+    "file": "banners/side-flag-mint.svg",
+    "width": 172,
+    "height": 104,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/side-flag-citron",
+    "file": "banners/side-flag-citron.svg",
+    "width": 172,
+    "height": 104,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/hanging-flag-red",
+    "file": "banners/hanging-flag-red.svg",
+    "width": 102,
+    "height": 312,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/hanging-flag-black",
+    "file": "banners/hanging-flag-black.svg",
+    "width": 102,
+    "height": 312,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/hanging-flag-yellow",
+    "file": "banners/hanging-flag-yellow.svg",
+    "width": 102,
+    "height": 312,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/hanging-flag-pink",
+    "file": "banners/hanging-flag-pink.svg",
+    "width": 102,
+    "height": 312,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/hanging-flag-blue",
+    "file": "banners/hanging-flag-blue.svg",
+    "width": 102,
+    "height": 312,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/hanging-flag-mint",
+    "file": "banners/hanging-flag-mint.svg",
+    "width": 102,
+    "height": 312,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/hanging-flag-citron",
+    "file": "banners/hanging-flag-citron.svg",
+    "width": 102,
+    "height": 312,
+    "group": "Banners"
+  },
+  {
+    "name": "connectors/tape/washi-yellow-solid-short",
+    "file": "connectors/tape/washi-yellow-solid-short.svg",
+    "width": 140,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-yellow-solid-long",
+    "file": "connectors/tape/washi-yellow-solid-long.svg",
+    "width": 330,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-yellow-gingham-short",
+    "file": "connectors/tape/washi-yellow-gingham-short.svg",
+    "width": 140,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-yellow-gingham-long",
+    "file": "connectors/tape/washi-yellow-gingham-long.svg",
+    "width": 330,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-pink-solid-short",
+    "file": "connectors/tape/washi-pink-solid-short.svg",
+    "width": 140,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-pink-solid-long",
+    "file": "connectors/tape/washi-pink-solid-long.svg",
+    "width": 330,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-pink-gingham-short",
+    "file": "connectors/tape/washi-pink-gingham-short.svg",
+    "width": 140,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-pink-gingham-long",
+    "file": "connectors/tape/washi-pink-gingham-long.svg",
+    "width": 330,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-blue-solid-short",
+    "file": "connectors/tape/washi-blue-solid-short.svg",
+    "width": 140,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-blue-solid-long",
+    "file": "connectors/tape/washi-blue-solid-long.svg",
+    "width": 330,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-blue-gingham-short",
+    "file": "connectors/tape/washi-blue-gingham-short.svg",
+    "width": 140,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-blue-gingham-long",
+    "file": "connectors/tape/washi-blue-gingham-long.svg",
+    "width": 330,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-mint-solid-short",
+    "file": "connectors/tape/washi-mint-solid-short.svg",
+    "width": 140,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-mint-solid-long",
+    "file": "connectors/tape/washi-mint-solid-long.svg",
+    "width": 330,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-mint-gingham-short",
+    "file": "connectors/tape/washi-mint-gingham-short.svg",
+    "width": 140,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/washi-mint-gingham-long",
+    "file": "connectors/tape/washi-mint-gingham-long.svg",
+    "width": 330,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/masking-short",
+    "file": "connectors/tape/masking-short.svg",
+    "width": 140,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/tape/masking-long",
+    "file": "connectors/tape/masking-long.svg",
+    "width": 330,
+    "height": 86,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/paper-clip/steel",
+    "file": "connectors/paper-clip/steel.svg",
+    "width": 100,
+    "height": 190,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/paper-clip/steel-front",
+    "file": "connectors/paper-clip/steel-front.svg",
+    "width": 100,
+    "height": 190,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/paper-clip/yellow",
+    "file": "connectors/paper-clip/yellow.svg",
+    "width": 100,
+    "height": 190,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/paper-clip/yellow-front",
+    "file": "connectors/paper-clip/yellow-front.svg",
+    "width": 100,
+    "height": 190,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/paper-clip/pink",
+    "file": "connectors/paper-clip/pink.svg",
+    "width": 100,
+    "height": 190,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/paper-clip/pink-front",
+    "file": "connectors/paper-clip/pink-front.svg",
+    "width": 100,
+    "height": 190,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/paper-clip/blue",
+    "file": "connectors/paper-clip/blue.svg",
+    "width": 100,
+    "height": 190,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/paper-clip/blue-front",
+    "file": "connectors/paper-clip/blue-front.svg",
+    "width": 100,
+    "height": 190,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/paper-clip/mint",
+    "file": "connectors/paper-clip/mint.svg",
+    "width": 100,
+    "height": 190,
+    "group": "Connectors"
+  },
+  {
+    "name": "connectors/paper-clip/mint-front",
+    "file": "connectors/paper-clip/mint-front.svg",
+    "width": 100,
+    "height": 190,
+    "group": "Connectors"
+  },
+  {
+    "name": "notebooks/closed",
+    "file": "notebooks/closed.svg",
+    "width": 425,
+    "height": 540,
+    "group": "Notebooks"
+  },
+  {
+    "name": "notebooks/open",
+    "file": "notebooks/open.svg",
+    "width": 675,
+    "height": 475,
+    "group": "Notebooks"
+  },
+  {
+    "name": "connectors/pushpin",
+    "file": "connectors/pushpin.svg",
+    "width": 100,
+    "height": 100,
+    "group": "Connectors"
+  },
+  {
+    "name": "arrows/pen-curved",
+    "file": "arrows/pen-curved.svg",
+    "width": 205,
+    "height": 80,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pen-curved-dashed",
+    "file": "arrows/pen-curved-dashed.svg",
+    "width": 205,
+    "height": 80,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pen-loop",
+    "file": "arrows/pen-loop.svg",
+    "width": 210,
+    "height": 85,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pen-loop-dashed",
+    "file": "arrows/pen-loop-dashed.svg",
+    "width": 210,
+    "height": 85,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pen-block-up-empty",
+    "file": "arrows/pen-block-up-empty.svg",
+    "width": 84,
+    "height": 140,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pen-block-up-full",
+    "file": "arrows/pen-block-up-full.svg",
+    "width": 84,
+    "height": 140,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pen-block-curved-empty",
+    "file": "arrows/pen-block-curved-empty.svg",
+    "width": 150,
+    "height": 140,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pen-block-curved-full",
+    "file": "arrows/pen-block-curved-full.svg",
+    "width": 150,
+    "height": 140,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pen-fletched",
+    "file": "arrows/pen-fletched.svg",
+    "width": 400,
+    "height": 44,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pencil-curved",
+    "file": "arrows/pencil-curved.svg",
+    "width": 205,
+    "height": 80,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pencil-curved-dashed",
+    "file": "arrows/pencil-curved-dashed.svg",
+    "width": 205,
+    "height": 80,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pencil-loop",
+    "file": "arrows/pencil-loop.svg",
+    "width": 210,
+    "height": 85,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pencil-loop-dashed",
+    "file": "arrows/pencil-loop-dashed.svg",
+    "width": 210,
+    "height": 85,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pencil-block-up-empty",
+    "file": "arrows/pencil-block-up-empty.svg",
+    "width": 84,
+    "height": 140,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pencil-block-up-full",
+    "file": "arrows/pencil-block-up-full.svg",
+    "width": 84,
+    "height": 140,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pencil-block-curved-empty",
+    "file": "arrows/pencil-block-curved-empty.svg",
+    "width": 150,
+    "height": 140,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pencil-block-curved-full",
+    "file": "arrows/pencil-block-curved-full.svg",
+    "width": 150,
+    "height": 140,
+    "group": "Arrows"
+  },
+  {
+    "name": "arrows/pencil-fletched",
+    "file": "arrows/pencil-fletched.svg",
+    "width": 400,
+    "height": 44,
+    "group": "Arrows"
+  },
+  {
+    "name": "banners/folded-drawn-pen",
+    "file": "banners/folded-drawn-pen.svg",
+    "width": 440,
+    "height": 88,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/folded-drawn-pencil",
+    "file": "banners/folded-drawn-pencil.svg",
+    "width": 440,
+    "height": 88,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/education-double-drawn",
+    "file": "banners/education-double-drawn.svg",
+    "width": 326,
+    "height": 164,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/scroll-drawn-pen",
+    "file": "banners/scroll-drawn-pen.svg",
+    "width": 336,
+    "height": 97.92,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/scroll-drawn-pencil",
+    "file": "banners/scroll-drawn-pencil.svg",
+    "width": 336,
+    "height": 97.92,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/ribbon-drawn-pen-yellow",
+    "file": "banners/ribbon-drawn-pen-yellow.svg",
+    "width": 376,
+    "height": 84,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/ribbon-drawn-pen-pink",
+    "file": "banners/ribbon-drawn-pen-pink.svg",
+    "width": 376,
+    "height": 84,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/ribbon-drawn-pen-blue",
+    "file": "banners/ribbon-drawn-pen-blue.svg",
+    "width": 376,
+    "height": 84,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/ribbon-drawn-pen-mint",
+    "file": "banners/ribbon-drawn-pen-mint.svg",
+    "width": 376,
+    "height": 84,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/flag-pole-pen",
+    "file": "banners/flag-pole-pen.svg",
+    "width": 21,
+    "height": 340.5,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/flag-pole-pencil",
+    "file": "banners/flag-pole-pencil.svg",
+    "width": 21,
+    "height": 340.5,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/cloud-drawn-pen",
+    "file": "banners/cloud-drawn-pen.svg",
+    "width": 176,
+    "height": 106,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/cloud-drawn-pencil",
+    "file": "banners/cloud-drawn-pencil.svg",
+    "width": 176,
+    "height": 106,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/box-drawn-pen",
+    "file": "banners/box-drawn-pen.svg",
+    "width": 174,
+    "height": 104,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/box-drawn-pencil",
+    "file": "banners/box-drawn-pencil.svg",
+    "width": 174,
+    "height": 104,
+    "group": "Banners"
+  },
+  {
+    "name": "doodles/playing-card-ace-of-diamonds-pen",
+    "file": "doodles/playing-card-ace-of-diamonds-pen.svg",
+    "width": 116,
+    "height": 156,
+    "group": "Doodles"
+  },
+  {
+    "name": "doodles/playing-card-ace-of-diamonds-pencil",
+    "file": "doodles/playing-card-ace-of-diamonds-pencil.svg",
+    "width": 116,
+    "height": 156,
+    "group": "Doodles"
+  },
+  {
+    "name": "doodles/playing-card-five-of-diamonds-pen",
+    "file": "doodles/playing-card-five-of-diamonds-pen.svg",
+    "width": 116,
+    "height": 156,
+    "group": "Doodles"
+  },
+  {
+    "name": "doodles/playing-card-five-of-diamonds-pencil",
+    "file": "doodles/playing-card-five-of-diamonds-pencil.svg",
+    "width": 116,
+    "height": 156,
+    "group": "Doodles"
+  },
+  {
+    "name": "doodles/quarter-note-pen",
+    "file": "doodles/quarter-note-pen.svg",
+    "width": 30,
+    "height": 60,
+    "group": "Doodles"
+  },
+  {
+    "name": "doodles/quarter-note-pencil",
+    "file": "doodles/quarter-note-pencil.svg",
+    "width": 30,
+    "height": 60,
+    "group": "Doodles"
+  },
+  {
+    "name": "banners/letter-circle-pen-0",
+    "file": "banners/letter-circle-pen-0.svg",
+    "width": 58,
+    "height": 58,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-circle-pen-1",
+    "file": "banners/letter-circle-pen-1.svg",
+    "width": 58,
+    "height": 58,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-circle-pen-2",
+    "file": "banners/letter-circle-pen-2.svg",
+    "width": 58,
+    "height": 58,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-circle-pen-3",
+    "file": "banners/letter-circle-pen-3.svg",
+    "width": 58,
+    "height": 58,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pen-12",
+    "file": "banners/letter-link-pen-12.svg",
+    "width": 22,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pen-16",
+    "file": "banners/letter-link-pen-16.svg",
+    "width": 26,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pen-20",
+    "file": "banners/letter-link-pen-20.svg",
+    "width": 30,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pen-25",
+    "file": "banners/letter-link-pen-25.svg",
+    "width": 35,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pen-32",
+    "file": "banners/letter-link-pen-32.svg",
+    "width": 42,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pen-40",
+    "file": "banners/letter-link-pen-40.svg",
+    "width": 50,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pen-50",
+    "file": "banners/letter-link-pen-50.svg",
+    "width": 60,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pen-63",
+    "file": "banners/letter-link-pen-63.svg",
+    "width": 73,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pen-80",
+    "file": "banners/letter-link-pen-80.svg",
+    "width": 90,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pen-100",
+    "file": "banners/letter-link-pen-100.svg",
+    "width": 110,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pen-125",
+    "file": "banners/letter-link-pen-125.svg",
+    "width": 135,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pen-160",
+    "file": "banners/letter-link-pen-160.svg",
+    "width": 170,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pen-200",
+    "file": "banners/letter-link-pen-200.svg",
+    "width": 210,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pen-250",
+    "file": "banners/letter-link-pen-250.svg",
+    "width": 260,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pen-320",
+    "file": "banners/letter-link-pen-320.svg",
+    "width": 330,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-circle-pencil-0",
+    "file": "banners/letter-circle-pencil-0.svg",
+    "width": 58,
+    "height": 58,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-circle-pencil-1",
+    "file": "banners/letter-circle-pencil-1.svg",
+    "width": 58,
+    "height": 58,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-circle-pencil-2",
+    "file": "banners/letter-circle-pencil-2.svg",
+    "width": 58,
+    "height": 58,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-circle-pencil-3",
+    "file": "banners/letter-circle-pencil-3.svg",
+    "width": 58,
+    "height": 58,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pencil-12",
+    "file": "banners/letter-link-pencil-12.svg",
+    "width": 22,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pencil-16",
+    "file": "banners/letter-link-pencil-16.svg",
+    "width": 26,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pencil-20",
+    "file": "banners/letter-link-pencil-20.svg",
+    "width": 30,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pencil-25",
+    "file": "banners/letter-link-pencil-25.svg",
+    "width": 35,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pencil-32",
+    "file": "banners/letter-link-pencil-32.svg",
+    "width": 42,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pencil-40",
+    "file": "banners/letter-link-pencil-40.svg",
+    "width": 50,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pencil-50",
+    "file": "banners/letter-link-pencil-50.svg",
+    "width": 60,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pencil-63",
+    "file": "banners/letter-link-pencil-63.svg",
+    "width": 73,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pencil-80",
+    "file": "banners/letter-link-pencil-80.svg",
+    "width": 90,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pencil-100",
+    "file": "banners/letter-link-pencil-100.svg",
+    "width": 110,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pencil-125",
+    "file": "banners/letter-link-pencil-125.svg",
+    "width": 135,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pencil-160",
+    "file": "banners/letter-link-pencil-160.svg",
+    "width": 170,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pencil-200",
+    "file": "banners/letter-link-pencil-200.svg",
+    "width": 210,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pencil-250",
+    "file": "banners/letter-link-pencil-250.svg",
+    "width": 260,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/letter-link-pencil-320",
+    "file": "banners/letter-link-pencil-320.svg",
+    "width": 330,
+    "height": 10,
+    "group": "Letter circles"
+  },
+  {
+    "name": "banners/bunting-string-pen",
+    "file": "banners/bunting-string-pen.svg",
+    "width": 716,
+    "height": 71,
+    "group": "Letter bunting"
+  },
+  {
+    "name": "banners/bunting-flag-pen-yellow",
+    "file": "banners/bunting-flag-pen-yellow.svg",
+    "width": 56,
+    "height": 105.28,
+    "group": "Letter bunting"
+  },
+  {
+    "name": "banners/bunting-flag-pen-pink",
+    "file": "banners/bunting-flag-pen-pink.svg",
+    "width": 56,
+    "height": 105.28,
+    "group": "Letter bunting"
+  },
+  {
+    "name": "banners/bunting-flag-pen-blue",
+    "file": "banners/bunting-flag-pen-blue.svg",
+    "width": 56,
+    "height": 105.28,
+    "group": "Letter bunting"
+  },
+  {
+    "name": "banners/bunting-flag-pen-mint",
+    "file": "banners/bunting-flag-pen-mint.svg",
+    "width": 56,
+    "height": 105.28,
+    "group": "Letter bunting"
+  },
+  {
+    "name": "banners/bunting-string-pencil",
+    "file": "banners/bunting-string-pencil.svg",
+    "width": 716,
+    "height": 71,
+    "group": "Letter bunting"
+  },
+  {
+    "name": "banners/bunting-flag-pencil-yellow",
+    "file": "banners/bunting-flag-pencil-yellow.svg",
+    "width": 56,
+    "height": 105.28,
+    "group": "Letter bunting"
+  },
+  {
+    "name": "banners/bunting-flag-pencil-pink",
+    "file": "banners/bunting-flag-pencil-pink.svg",
+    "width": 56,
+    "height": 105.28,
+    "group": "Letter bunting"
+  },
+  {
+    "name": "banners/bunting-flag-pencil-blue",
+    "file": "banners/bunting-flag-pencil-blue.svg",
+    "width": 56,
+    "height": 105.28,
+    "group": "Letter bunting"
+  },
+  {
+    "name": "banners/bunting-flag-pencil-mint",
+    "file": "banners/bunting-flag-pencil-mint.svg",
+    "width": 56,
+    "height": 105.28,
+    "group": "Letter bunting"
+  },
+  {
+    "name": "borders/corner-bracket-pen-0",
+    "file": "borders/corner-bracket-pen-0.svg",
+    "width": 65.78,
+    "height": 65.78,
+    "group": "Corner brackets"
+  },
+  {
+    "name": "borders/corner-bracket-pen-1",
+    "file": "borders/corner-bracket-pen-1.svg",
+    "width": 65.78,
+    "height": 65.78,
+    "group": "Corner brackets"
+  },
+  {
+    "name": "borders/corner-bracket-pencil-0",
+    "file": "borders/corner-bracket-pencil-0.svg",
+    "width": 65.78,
+    "height": 65.78,
+    "group": "Corner brackets"
+  },
+  {
+    "name": "borders/corner-bracket-pencil-1",
+    "file": "borders/corner-bracket-pencil-1.svg",
+    "width": 65.78,
+    "height": 65.78,
+    "group": "Corner brackets"
+  },
+  {
+    "name": "banners/bubble-pen-empty-0",
+    "file": "banners/bubble-pen-empty-0.svg",
+    "width": 24,
+    "height": 24,
+    "group": "Bubbles"
+  },
+  {
+    "name": "banners/bubble-pen-empty-1",
+    "file": "banners/bubble-pen-empty-1.svg",
+    "width": 24,
+    "height": 24,
+    "group": "Bubbles"
+  },
+  {
+    "name": "banners/bubble-pen-empty-2",
+    "file": "banners/bubble-pen-empty-2.svg",
+    "width": 24,
+    "height": 24,
+    "group": "Bubbles"
+  },
+  {
+    "name": "banners/bubble-pen-empty-3",
+    "file": "banners/bubble-pen-empty-3.svg",
+    "width": 24,
+    "height": 24,
+    "group": "Bubbles"
+  },
+  {
+    "name": "banners/bubble-pen-filled-0",
+    "file": "banners/bubble-pen-filled-0.svg",
+    "width": 24,
+    "height": 24,
+    "group": "Bubbles"
+  },
+  {
+    "name": "banners/bubble-pen-filled-1",
+    "file": "banners/bubble-pen-filled-1.svg",
+    "width": 24,
+    "height": 24,
+    "group": "Bubbles"
+  },
+  {
+    "name": "banners/bubble-pen-filled-2",
+    "file": "banners/bubble-pen-filled-2.svg",
+    "width": 24,
+    "height": 24,
+    "group": "Bubbles"
+  },
+  {
+    "name": "banners/bubble-pen-filled-3",
+    "file": "banners/bubble-pen-filled-3.svg",
+    "width": 24,
+    "height": 24,
+    "group": "Bubbles"
+  },
+  {
+    "name": "banners/bubble-pencil-empty-0",
+    "file": "banners/bubble-pencil-empty-0.svg",
+    "width": 24,
+    "height": 24,
+    "group": "Bubbles"
+  },
+  {
+    "name": "banners/bubble-pencil-empty-1",
+    "file": "banners/bubble-pencil-empty-1.svg",
+    "width": 24,
+    "height": 24,
+    "group": "Bubbles"
+  },
+  {
+    "name": "banners/bubble-pencil-empty-2",
+    "file": "banners/bubble-pencil-empty-2.svg",
+    "width": 24,
+    "height": 24,
+    "group": "Bubbles"
+  },
+  {
+    "name": "banners/bubble-pencil-empty-3",
+    "file": "banners/bubble-pencil-empty-3.svg",
+    "width": 24,
+    "height": 24,
+    "group": "Bubbles"
+  },
+  {
+    "name": "banners/bubble-pencil-filled-0",
+    "file": "banners/bubble-pencil-filled-0.svg",
+    "width": 24,
+    "height": 24,
+    "group": "Bubbles"
+  },
+  {
+    "name": "banners/bubble-pencil-filled-1",
+    "file": "banners/bubble-pencil-filled-1.svg",
+    "width": 24,
+    "height": 24,
+    "group": "Bubbles"
+  },
+  {
+    "name": "banners/bubble-pencil-filled-2",
+    "file": "banners/bubble-pencil-filled-2.svg",
+    "width": 24,
+    "height": 24,
+    "group": "Bubbles"
+  },
+  {
+    "name": "banners/bubble-pencil-filled-3",
+    "file": "banners/bubble-pencil-filled-3.svg",
+    "width": 24,
+    "height": 24,
+    "group": "Bubbles"
+  },
+  {
+    "name": "dividers/pen-wave",
+    "file": "dividers/pen-wave.svg",
+    "width": 320,
+    "height": 40,
+    "group": "Dividers"
+  },
+  {
+    "name": "dividers/pen-loops",
+    "file": "dividers/pen-loops.svg",
+    "width": 320,
+    "height": 40,
+    "group": "Dividers"
+  },
+  {
+    "name": "dividers/pen-zigzag",
+    "file": "dividers/pen-zigzag.svg",
+    "width": 320,
+    "height": 40,
+    "group": "Dividers"
+  },
+  {
+    "name": "dividers/pen-vine",
+    "file": "dividers/pen-vine.svg",
+    "width": 320,
+    "height": 50,
+    "group": "Dividers"
+  },
+  {
+    "name": "dividers/pen-flourish",
+    "file": "dividers/pen-flourish.svg",
+    "width": 320,
+    "height": 40,
+    "group": "Dividers"
+  },
+  {
+    "name": "dividers/pen-bunting",
+    "file": "dividers/pen-bunting.svg",
+    "width": 320,
+    "height": 50,
+    "group": "Dividers"
+  },
+  {
+    "name": "dividers/pen-dots",
+    "file": "dividers/pen-dots.svg",
+    "width": 320,
+    "height": 40,
+    "group": "Dividers"
+  },
+  {
+    "name": "dividers/pencil-wave",
+    "file": "dividers/pencil-wave.svg",
+    "width": 320,
+    "height": 40,
+    "group": "Dividers"
+  },
+  {
+    "name": "dividers/pencil-loops",
+    "file": "dividers/pencil-loops.svg",
+    "width": 320,
+    "height": 40,
+    "group": "Dividers"
+  },
+  {
+    "name": "dividers/pencil-zigzag",
+    "file": "dividers/pencil-zigzag.svg",
+    "width": 320,
+    "height": 40,
+    "group": "Dividers"
+  },
+  {
+    "name": "dividers/pencil-vine",
+    "file": "dividers/pencil-vine.svg",
+    "width": 320,
+    "height": 50,
+    "group": "Dividers"
+  },
+  {
+    "name": "dividers/pencil-flourish",
+    "file": "dividers/pencil-flourish.svg",
+    "width": 320,
+    "height": 40,
+    "group": "Dividers"
+  },
+  {
+    "name": "dividers/pencil-bunting",
+    "file": "dividers/pencil-bunting.svg",
+    "width": 320,
+    "height": 50,
+    "group": "Dividers"
+  },
+  {
+    "name": "dividers/pencil-dots",
+    "file": "dividers/pencil-dots.svg",
+    "width": 320,
+    "height": 40,
+    "group": "Dividers"
+  },
+  {
+    "name": "highlights/yellow-short",
+    "file": "highlights/yellow-short.svg",
+    "width": 137,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/yellow-medium",
+    "file": "highlights/yellow-medium.svg",
+    "width": 237,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/yellow-long",
+    "file": "highlights/yellow-long.svg",
+    "width": 357,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/yellow-double-pass",
+    "file": "highlights/yellow-double-pass.svg",
+    "width": 237,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/pink-short",
+    "file": "highlights/pink-short.svg",
+    "width": 137,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/pink-medium",
+    "file": "highlights/pink-medium.svg",
+    "width": 237,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/pink-long",
+    "file": "highlights/pink-long.svg",
+    "width": 357,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/pink-double-pass",
+    "file": "highlights/pink-double-pass.svg",
+    "width": 237,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/blue-short",
+    "file": "highlights/blue-short.svg",
+    "width": 137,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/blue-medium",
+    "file": "highlights/blue-medium.svg",
+    "width": 237,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/blue-long",
+    "file": "highlights/blue-long.svg",
+    "width": 357,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/blue-double-pass",
+    "file": "highlights/blue-double-pass.svg",
+    "width": 237,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/mint-short",
+    "file": "highlights/mint-short.svg",
+    "width": 137,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/mint-medium",
+    "file": "highlights/mint-medium.svg",
+    "width": 237,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/mint-long",
+    "file": "highlights/mint-long.svg",
+    "width": 357,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "highlights/mint-double-pass",
+    "file": "highlights/mint-double-pass.svg",
+    "width": 237,
+    "height": 42,
+    "group": "Highlights"
+  },
+  {
+    "name": "borders/bunting-square",
+    "file": "borders/bunting-square.svg",
+    "width": 232,
+    "height": 232,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/bunting-3x2",
+    "file": "borders/bunting-3x2.svg",
+    "width": 332,
+    "height": 232,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/bunting-3x1",
+    "file": "borders/bunting-3x1.svg",
+    "width": 392,
+    "height": 152,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/bunting-5x4",
+    "file": "borders/bunting-5x4.svg",
+    "width": 182,
+    "height": 152,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/double-scallop-square",
+    "file": "borders/double-scallop-square.svg",
+    "width": 232,
+    "height": 232,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/double-scallop-3x2",
+    "file": "borders/double-scallop-3x2.svg",
+    "width": 332,
+    "height": 232,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/double-scallop-3x1",
+    "file": "borders/double-scallop-3x1.svg",
+    "width": 392,
+    "height": 152,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/double-scallop-5x4",
+    "file": "borders/double-scallop-5x4.svg",
+    "width": 182,
+    "height": 152,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/vine-square",
+    "file": "borders/vine-square.svg",
+    "width": 232,
+    "height": 232,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/vine-3x2",
+    "file": "borders/vine-3x2.svg",
+    "width": 332,
+    "height": 232,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/vine-3x1",
+    "file": "borders/vine-3x1.svg",
+    "width": 392,
+    "height": 152,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/vine-5x4",
+    "file": "borders/vine-5x4.svg",
+    "width": 182,
+    "height": 152,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/dotted-arches-square",
+    "file": "borders/dotted-arches-square.svg",
+    "width": 232,
+    "height": 232,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/dotted-arches-3x2",
+    "file": "borders/dotted-arches-3x2.svg",
+    "width": 332,
+    "height": 232,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/dotted-arches-3x1",
+    "file": "borders/dotted-arches-3x1.svg",
+    "width": 392,
+    "height": 152,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/dotted-arches-5x4",
+    "file": "borders/dotted-arches-5x4.svg",
+    "width": 182,
+    "height": 152,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/dotted-wave-square",
+    "file": "borders/dotted-wave-square.svg",
+    "width": 232,
+    "height": 232,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/dotted-wave-3x2",
+    "file": "borders/dotted-wave-3x2.svg",
+    "width": 332,
+    "height": 232,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/dotted-wave-3x1",
+    "file": "borders/dotted-wave-3x1.svg",
+    "width": 392,
+    "height": 152,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/dotted-wave-5x4",
+    "file": "borders/dotted-wave-5x4.svg",
+    "width": 182,
+    "height": 152,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/cloud-square",
+    "file": "borders/cloud-square.svg",
+    "width": 232,
+    "height": 232,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/cloud-3x2",
+    "file": "borders/cloud-3x2.svg",
+    "width": 332,
+    "height": 232,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/cloud-3x1",
+    "file": "borders/cloud-3x1.svg",
+    "width": 392,
+    "height": 152,
+    "group": "Borders"
+  },
+  {
+    "name": "borders/cloud-5x4",
+    "file": "borders/cloud-5x4.svg",
+    "width": 182,
+    "height": 152,
+    "group": "Borders"
+  },
+  {
+    "name": "backgrounds/paper",
+    "file": "backgrounds/paper.svg",
+    "width": 600,
+    "height": 600,
+    "group": "Backgrounds"
+  }
+]
