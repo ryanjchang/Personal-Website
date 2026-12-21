@@ -10,13 +10,13 @@
 <feComposite in="c" in2="a1" operator="in" result="s1"/><feComposite in="c" in2="a2" operator="in" result="s2"/>
 <feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="419" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2" xChannelSelector="R" yChannelSelector="G"/></filter>
-<linearGradient id="bannerGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3cf3e" stop-opacity="1"/><stop offset="1" stop-color="#f8de5e" stop-opacity="1"/></linearGradient>
+<linearGradient id="bannerGrad-yellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3cf3e" stop-opacity="1"/><stop offset="1" stop-color="#f8de5e" stop-opacity="1"/></linearGradient>
 <clipPath id="bannerClip0" clipPathUnits="userSpaceOnUse"><path d="M0 0 L13.8 1.2 L27.7 2.7 L41.5 4.1 L55.4 5 L69.2 5.6 L83.1 6.1 L96.9 5.8 L110.8 5.4 L124.6 4.7 L138.5 4.1 L152.3 2.9 L166.2 1.2 L180 -0.1 L193.8 -1.6 L207.7 -2.9 L221.5 -4.1 L235.4 -5.1 L249.2 -5.7 L263.1 -6.1 L276.9 -6 L290.8 -5.6 L304.6 -4.9 L318.5 -3.8 L332.3 -2.6 L346.2 -1.5 L360 0 L344 28 L360 56 L346.2 54.6 L332.3 53.3 L318.5 52.2 L304.6 51.2 L290.8 50.2 L276.9 50.1 L263.1 50 L249.2 50.5 L235.4 50.9 L221.5 52.2 L207.7 53.1 L193.8 54.5 L180 56.2 L166.2 57.7 L152.3 58.9 L138.5 60.2 L124.6 61.1 L110.8 61.5 L96.9 62.2 L83.1 61.9 L69.2 61.7 L55.4 60.7 L41.5 60.1 L27.7 58.7 L13.8 57.7 L0 56 L16 28 Z"/></clipPath>
 <linearGradient id="bendShadeGrad0" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a1d10" stop-opacity="0.14"/><stop offset="0.0625" stop-color="#2a1d10" stop-opacity="0.135"/><stop offset="0.125" stop-color="#2a1d10" stop-opacity="0.11900000000000001"/><stop offset="0.1875" stop-color="#2a1d10" stop-opacity="0.09699999999999999"/><stop offset="0.25" stop-color="#2a1d10" stop-opacity="0.07"/><stop offset="0.3125" stop-color="#2a1d10" stop-opacity="0.043"/><stop offset="0.375" stop-color="#2a1d10" stop-opacity="0.021"/><stop offset="0.4375" stop-color="#2a1d10" stop-opacity="0.005"/><stop offset="0.5" stop-color="#2a1d10" stop-opacity="0"/><stop offset="0.5625" stop-color="#2a1d10" stop-opacity="0.005"/><stop offset="0.625" stop-color="#2a1d10" stop-opacity="0.021"/><stop offset="0.6875" stop-color="#2a1d10" stop-opacity="0.043"/><stop offset="0.75" stop-color="#2a1d10" stop-opacity="0.07"/><stop offset="0.8125" stop-color="#2a1d10" stop-opacity="0.09699999999999999"/><stop offset="0.875" stop-color="#2a1d10" stop-opacity="0.11900000000000001"/><stop offset="0.9375" stop-color="#2a1d10" stop-opacity="0.135"/><stop offset="1" stop-color="#2a1d10" stop-opacity="0.14"/></linearGradient>
 </defs>
 <g filter="url(#sh)">
 <g clip-path="url(#bannerClip0)"><g filter="url(#tex)">
-  <rect x="0" y="-6" width="360" height="68" fill="url(#bannerGrad)"/>
+  <rect x="0" y="-6" width="360" height="68" fill="url(#bannerGrad-yellow)"/>
   
   <rect x="0" y="-6" width="360" height="68" fill="url(#bendShadeGrad0)"/>
 </g></g>

@@ -10,7 +10,7 @@
 <feComposite in="c" in2="a1" operator="in" result="s1"/><feComposite in="c" in2="a2" operator="in" result="s2"/>
 <feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="471" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2" xChannelSelector="R" yChannelSelector="G"/></filter>
-<linearGradient id="bannerGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc3ea" stop-opacity="1"/><stop offset="1" stop-color="#b4d3f0" stop-opacity="1"/></linearGradient>
+<linearGradient id="bannerGrad-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc3ea" stop-opacity="1"/><stop offset="1" stop-color="#b4d3f0" stop-opacity="1"/></linearGradient>
 <clipPath id="bannerClip0" clipPathUnits="userSpaceOnUse"><path d="M0 0 L10 0 L24.4 -0.1 L38.9 -0.1 L53.3 -0.1 L67.8 0 L82.2 0.2 L96.7 0.1 L111.1 -0.2 L125.6 -0.1 L140 0 L114 36 L140 72 L125.6 71.9 L111.1 71.8 L96.7 71.9 L82.2 72.1 L67.8 71.9 L53.3 71.9 L38.9 71.9 L24.4 72.1 L10 72 L0 72 L-0.2 57.6 L0.1 43.2 L0.1 28.8 L0.1 14.4 Z"/></clipPath>
 <clipPath id="bannerClip1" clipPathUnits="userSpaceOnUse"><path d="M0 0 L10 0 L9.8 14.4 L10.1 28.8 L9.9 43.2 L10.2 57.6 L10 72 L0 72 L-0.2 57.6 L0.1 43.2 L0.1 28.8 L0.1 14.4 Z"/></clipPath>
 
@@ -18,14 +18,14 @@
 </defs>
 <g filter="url(#sh)">
 <g clip-path="url(#bannerClip0)"><g filter="url(#tex)">
-  <rect x="0" y="0" width="140" height="72" fill="url(#bannerGrad)"/>
+  <rect x="0" y="0" width="140" height="72" fill="url(#bannerGrad-blue)"/>
   
   
 </g></g>
 <path d="M0 0 L10 0" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.4" stroke-linecap="round"/>
 <path d="M0 0 L10 0 L24.4 -0.1 L38.9 -0.1 L53.3 -0.1 L67.8 0 L82.2 0.2 L96.7 0.1 L111.1 -0.2 L125.6 -0.1 L140 0 L114 36 L140 72 L125.6 71.9 L111.1 71.8 L96.7 71.9 L82.2 72.1 L67.8 71.9 L53.3 71.9 L38.9 71.9 L24.4 72.1 L10 72 L0 72 L-0.2 57.6 L0.1 43.2 L0.1 28.8 L0.1 14.4 Z" fill="none" stroke="#24211f" stroke-opacity="0.55" stroke-width="1.2" stroke-linejoin="round" filter="url(#wobble)"/>
 <g clip-path="url(#bannerClip1)"><g filter="url(#tex)">
-  <rect x="0" y="0" width="140" height="72" fill="url(#bannerGrad)"/>
+  <rect x="0" y="0" width="140" height="72" fill="url(#bannerGrad-blue)"/>
   <rect x="0" y="0" width="140" height="72" fill="#2a1d10" fill-opacity="0.14"/>
   
 </g></g>

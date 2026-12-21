@@ -11,7 +11,8 @@ Output is `public/scrapbook/`, served at `/scrapbook/`. Folders group assets by 
 | Folder | Files |
 |---|---|
 | `notes/sticky-note/` | `yellow`, `pink`, `blue`, `mint` |
-| `notes/arrow-note/` | `yellow`, `pink`, `blue`, `mint` (all pointing right) |
+| `notes/arrow-note/` | `yellow`, `pink`, `blue`, `mint`, `periwinkle`, `blush`, `sage`, `gray` (all pointing right) |
+| `notes/strip-note/` | `<color>-<length>` for the same colors, at lengths 192 to 576 in steps of 64 |
 | `banners/` | `<strip\|ribbon\|folded\|drape>-<color>`, for `red`, `black`, `yellow`, `pink`, `blue`, `mint` |
 | `connectors/tape/` | `washi-<color>-<solid\|gingham>-<short\|long>`, `masking-<short\|long>` |
 | `connectors/paper-clip/` | `<finish>` (the whole clip) and `<finish>-front` (the part drawn over paper), for `steel`, `yellow`, `pink`, `blue`, `mint` |
@@ -130,6 +131,25 @@ The note is stuck only at its tail, so the **point** lifts off the page.
 ### Don't
 - No corner curl, ruled lines, tape or pin.
 - No closed triangle drawn on top of a rectangle: the note is cut as one shape.
+
+---
+
+## Strip note
+
+**Role:** a visual element with no click and no connector. A plain rectangle of sticky-note paper holding one short fact (a major, a date, a GPA); on the Education page four sit in a 2 × 2 grid.
+
+### Shape
+- 64 tall, made at lengths 192, 256, 320, 384, 448, 512 and 576 (`notes/strip-note/<color>-<length>`). The page uses the length closest to the strip's proportions and stretches it only by the remainder, so the outline never looks squashed.
+- **Adhesive band:** the 26 units at the left end, as on the arrow note. No text over it.
+
+### Paper
+The same colors (the kit's plus the muted tab colors: periwinkle, blush, sage, gray), texture, navy ink outline and contact shadow as the arrow note.
+
+### Shadow and lift
+Stuck at its left end, the right end lifts a little, less than the arrow note: 4 down and 2 wider at the end, a gradient from 0.03 to 0.08 at 60% and 0.3 at the end; lift shading from 70% of the length to `#2a1d10` at 0.06.
+
+### Text
+- Corethan Extra Bold in navy, like the arrow notes, rendered as live HTML over the SVG: one line, centered between the adhesive band and the right end.
 
 ---
 

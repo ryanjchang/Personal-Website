@@ -8,8 +8,8 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import opentype from "opentype.js";
 import {
-  ARROW_BLOCK, ARROW_DASHES, ARROW_FLETCHING, ARROW_NOTE, BANNER, ONE_OFF_BANNERS, DRAWN_BANNER, DRAWN_SCROLL, DRAWN_RIBBON, DRAWN_FLAG_POLE, DRAWN_CLOUD,DRAWN_BOX, DRAWN_PLAYING_CARD, DRAWN_QUARTER_NOTE, DRAWN_LETTER_CIRCLE, DRAWN_LETTER_BUNTING, DRAWN_CORNER_BRACKET, DRAWN_BUBBLE, ARROW_FIRST_SEED, ARROW_HEAD, ARROW_SAMPLES, ARROW_SHAPES, ARROW_TAPERS, ARROW_TOOLS,
-  TITLE_FONT_FILE, DIVIDER_FIRST_SEED, DIVIDER_MARGIN, DIVIDER_SAMPLES, DIVIDER_SHAPES, DIVIDER_TAPERS, BORDER, BORDER_MOTIFS, FOLDERS, HIGHLIGHTER, KIT_COLOR_NAMES, NAVY_INK, PAPER_CLIP, SHADOW_COLOR, STICKY_NOTE, TAPE,
+  ARROW_BLOCK, ARROW_DASHES, ARROW_FLETCHING, ARROW_NOTE, BANNER, DRAWN_BANNER, DRAWN_DOUBLE_BANNER, DRAWN_SCROLL, DRAWN_RIBBON, DRAWN_FLAG_POLE, DRAWN_CLOUD,DRAWN_BOX, DRAWN_PLAYING_CARD, DRAWN_QUARTER_NOTE, DRAWN_LETTER_CIRCLE, DRAWN_LETTER_BUNTING, DRAWN_CORNER_BRACKET, DRAWN_BUBBLE, ARROW_FIRST_SEED, ARROW_HEAD, ARROW_SAMPLES, ARROW_SHAPES, ARROW_TAPERS, ARROW_TOOLS,
+  TITLE_FONT_FILE, DIVIDER_FIRST_SEED, DIVIDER_MARGIN, DIVIDER_SAMPLES, DIVIDER_SHAPES, DIVIDER_TAPERS, BORDER, BORDER_MOTIFS, FOLDERS, HIGHLIGHTER, KIT_COLOR_NAMES, NAVY_INK, NOTE_TAB_COLORS, PAPER_CLIP, SHADOW_COLOR, STICKY_NOTE, STRIP_NOTE, TAPE,
 } from "./constants.mjs";
 
 // The title font (Rustyne). Text is converted to outlines so it looks identical
@@ -312,14 +312,18 @@ KIT_COLOR_NAMES.forEach(stickyNote);
 const outlineWobble = (id, { wobbleFrequency, wobbleScale }, seed) =>
   `<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="${wobbleFrequency}" numOctaves="2" seed="${seed}" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="${wobbleScale}" xChannelSelector="R" yChannelSelector="G"/></filter>`;
 
-/** Sticky-note paper cut into an arrow pointing right. Stuck along its flat tail; the tip lifts off the page. */
-function arrowNote(colorName, colorIndex) {
-  const { width, height, pointLength, padding, adhesiveBand, lift, liftShading, firstSeed } = ARROW_NOTE;
+// The sticky-note colours, then the muted tab ones, for notes cut into other shapes.
+const CUT_NOTE_COLORS = { ...STICKY_NOTE.colors, ...NOTE_TAB_COLORS };
+// the tab colours come after the kit's, so the kit notes keep their seeds
+const CUT_NOTE_COLOR_NAMES = Object.keys(CUT_NOTE_COLORS);
+
+/**
+ * Sticky-note paper cut to the outline through corners, inside a width × height box. Stuck along its
+ * left end (the adhesive band); the right end lifts off the page, so the cast shadow grows toward it.
+ */
+function cutNote(name, { corners, width, height, padding, adhesiveBand, lift, liftShading, colorName, seed, stretch = false }) {
   const { texture: textureOptions, ink: inkOutline, contactShadow } = STICKY_NOTE;
-  const { top, bottom } = STICKY_NOTE.colors[colorName];
-  const seed = firstSeed + colorIndex;
-  const pointStart = width - pointLength;
-  const corners = [[0, 0], [pointStart, 0], [width, height / 2], [pointStart, height], [0, height]];
+  const { top, bottom } = CUT_NOTE_COLORS[colorName];
   const body = poly(corners);
   // The cast shadow grows from nothing at the stuck tail to a full drop and spread at the tip.
   const castShadow = poly(corners.map(([x, y]) => {
@@ -347,9 +351,31 @@ function arrowNote(colorName, colorIndex) {
 </g></g>
 <path d="${body}" fill="none" stroke="${inkOutline.color}" stroke-opacity="${inkOutline.opacity}" stroke-width="${inkOutline.strokeWidth}" stroke-linejoin="round" filter="url(#wobble)"/>
 </g>`;
-  write(`${FOLDERS.arrowNotes}/${colorName}`, [-padding, -padding, width + 2 * padding, height + 2 * padding], defs, out);
+  write(name, [-padding, -padding, width + 2 * padding, height + 2 * padding], defs, out, { stretch });
 }
-KIT_COLOR_NAMES.forEach(arrowNote);
+
+/** Sticky-note paper cut into an arrow pointing right. Stuck along its flat tail; the tip lifts off the page. */
+function arrowNote(colorName, colorIndex) {
+  const { width, height, pointLength, firstSeed } = ARROW_NOTE;
+  const pointStart = width - pointLength;
+  const corners = [[0, 0], [pointStart, 0], [width, height / 2], [pointStart, height], [0, height]];
+  cutNote(`${FOLDERS.arrowNotes}/${colorName}`, { ...ARROW_NOTE, corners, colorName, seed: firstSeed + colorIndex });
+}
+CUT_NOTE_COLOR_NAMES.forEach(arrowNote);
+
+/**
+ * A plain rectangle of sticky-note paper, at every length in STRIP_NOTE.lengths. Stretchable: the site
+ * picks the length closest to the strip's proportions and stretches it only by the remainder.
+ */
+function stripNotes(colorName, colorIndex) {
+  const { lengths, height, firstSeed } = STRIP_NOTE;
+  lengths.forEach((length, lengthIndex) => {
+    const corners = [[0, 0], [length, 0], [length, height], [0, height]];
+    const seed = firstSeed + colorIndex * lengths.length + lengthIndex;
+    cutNote(`${FOLDERS.stripNotes}/${colorName}-${length}`, { ...STRIP_NOTE, width: length, corners, colorName, seed, stretch: true });
+  });
+}
+CUT_NOTE_COLOR_NAMES.forEach(stripNotes);
 
 // ================================================================ BANNERS
 GROUP = "Banners";
@@ -588,35 +614,38 @@ function sideFlagShape(shape, random) {
 const BANNER_SHAPE_BUILDERS = { strip: stripShape, ribbon: ribbonShape, drape: drapeShape, folded: foldedShape, pennant: pennantShape, "pole-flag": poleFlagShape, "side-flag": sideFlagShape, "hanging-flag": pennantShape };
 
 /** A paper banner: printed colour with paper grain, a light top edge, a thin pen outline and a flat shadow. */
-/** shapeSettings and fileName: for a one-off banner (ONE_OFF_BANNERS), its own settings and file name. */
-function banner(shapeName, colorName, seed, { shapeSettings = BANNER.shapes[shapeName], fileName = `${shapeName}-${colorName}` } = {}) {
+function banner(shapeName, colorName, seed) {
   const { padding, texture: textureOptions, outline: outlineStyle, sheen, shadow: shadowOptions } = BANNER;
-  const { top, bottom } = BANNER.colors[colorName];
-  const { pieces, bounds: [left, boundsTop, width, height] } = BANNER_SHAPE_BUILDERS[shapeName](shapeSettings, rng(seed));
+  const { pieces, bounds: [left, boundsTop, width, height] } = BANNER_SHAPE_BUILDERS[shapeName](BANNER.shapes[shapeName], rng(seed));
   const boundsRect = `x="${left}" y="${boundsTop}" width="${width}" height="${height}"`;
+  // a piece may name its own colour (colorName); the rest use the file's
+  const pieceColorName = (piece) => piece.colorName ?? colorName;
+  const usedColorNames = [...new Set(pieces.map(pieceColorName))];
   const defs = [
     texture("tex", { ...textureOptions, seed }),
     shadow("sh", shadowOptions),
     outlineWobble("wobble", outlineStyle, seed + 7),
-    grad("bannerGrad", [[0, top], [1, bottom]]),
+    ...usedColorNames.map((usedColorName) => grad(`bannerGrad-${usedColorName}`, [[0, BANNER.colors[usedColorName].top], [1, BANNER.colors[usedColorName].bottom]])),
     ...pieces.map(({ outline }, pieceIndex) => `<clipPath id="bannerClip${pieceIndex}" clipPathUnits="userSpaceOnUse"><path d="${poly(outline)}"/></clipPath>`),
     ...pieces.map(({ bendShadeStops }, pieceIndex) => (bendShadeStops ? grad(`bendShadeGrad${pieceIndex}`, bendShadeStops, [0, 0, 1, 0]) : "")),
   ].join("\n");
-  const drawPiece = ({ outline, topEdge, shadeOpacity, bendShadeStops }, pieceIndex) => `<g clip-path="url(#bannerClip${pieceIndex})"><g filter="url(#tex)">
-  <rect ${boundsRect} fill="url(#bannerGrad)"/>
+  const drawPiece = (piece, pieceIndex) => {
+    const { outline, topEdge, shadeOpacity, bendShadeStops } = piece;
+    return `<g clip-path="url(#bannerClip${pieceIndex})"><g filter="url(#tex)">
+  <rect ${boundsRect} fill="url(#bannerGrad-${pieceColorName(piece)})"/>
   ${shadeOpacity ? `<rect ${boundsRect} fill="${PAL.shadow}" fill-opacity="${shadeOpacity}"/>` : ""}
   ${bendShadeStops ? `<rect ${boundsRect} fill="url(#bendShadeGrad${pieceIndex})"/>` : ""}
 </g></g>
 ${topEdge ? `<path d="M${topEdge.map(([x, y]) => `${f(x)} ${f(y)}`).join(" L")}" fill="none" stroke="#ffffff" stroke-opacity="${sheen.opacity}" stroke-width="${sheen.width}" stroke-linecap="round"/>` : ""}
 <path d="${poly(outline)}" fill="none" stroke="${outlineStyle.color}" stroke-opacity="${outlineStyle.opacity}" stroke-width="${outlineStyle.strokeWidth}" stroke-linejoin="round" filter="url(#wobble)"/>`;
+  };
   const out = `<g filter="url(#sh)">
 ${pieces.map(drawPiece).join("\n")}
 </g>`;
-  write(`${FOLDERS.banners}/${fileName}`, [left - padding, boundsTop - padding, width + 2 * padding, height + 2 * padding], defs, out);
+  write(`${FOLDERS.banners}/${shapeName}-${colorName}`, [left - padding, boundsTop - padding, width + 2 * padding, height + 2 * padding], defs, out);
 }
 Object.keys(BANNER.shapes).forEach((shapeName, shapeIndex) =>
   Object.keys(BANNER.colors).forEach((colorName, colorIndex) => banner(shapeName, colorName, BANNER.firstSeed + shapeIndex * 10 + colorIndex)));
-ONE_OFF_BANNERS.forEach(({ name, shape, color, settings, seed }) => banner(shape, color, seed, { shapeSettings: { ...BANNER.shapes[shape], ...settings }, fileName: name }));
 
 // ================================================================ CONNECTORS
 GROUP = "Connectors";
@@ -1121,6 +1150,57 @@ ${secondPass}
 }
 
 Object.keys(ARROW_TOOLS).forEach((toolName, index) => drawnBanner(toolName, DRAWN_BANNER.firstSeed + index));
+
+/**
+ * The lines of the Z-folded ribbon (DRAWN_DOUBLE_BANNER) you'd see if it were drawn on the page:
+ * both bands, the fold's two slanted edges between them (the rest of the fold is behind the
+ * bands), and each flap's two edges. Lines that meet share a corner, each nudged a little.
+ */
+function drawnDoubleLines(shape, random) {
+  const { topLength, bottomLength, height, gap, foldWidth, foldShift, flapWidth, flapHeight, flapApexShare } = shape;
+  const bottomTop = height + gap, bottomBottom = bottomTop + height;
+  const bottomLeft = topLength - foldWidth - foldShift, bottomRight = bottomLeft + bottomLength;
+  const jitter = () => (random() * 2 - 1) * DRAWN_BANNER.cornerJitter;
+  const exactCorners = {
+    topBandTopLeft: [0, 0], topBandTopRight: [topLength, 0], topBandBottomRight: [topLength, height], topBandBottomLeft: [0, height],
+    bottomBandTopLeft: [bottomLeft, bottomTop], bottomBandTopRight: [bottomRight, bottomTop],
+    bottomBandBottomRight: [bottomRight, bottomBottom], bottomBandBottomLeft: [bottomLeft, bottomBottom],
+    foldTopLeft: [topLength - foldWidth, height], foldBottomRight: [bottomLeft + foldWidth, bottomTop],
+    topFlapApex: [flapWidth * flapApexShare, -flapHeight], topFlapInner: [flapWidth, 0],
+    // the bottom flap is the top one turned half a turn about the bottom band's bottom-right corner
+    bottomFlapApex: [bottomRight - flapWidth * flapApexShare, bottomBottom + flapHeight], bottomFlapInner: [bottomRight - flapWidth, bottomBottom],
+  };
+  const corners = Object.fromEntries(Object.entries(exactCorners).map(([name, [x, y]]) => [name, [x + jitter(), y + jitter()]]));
+  const lines = [
+    ["topBandTopLeft", "topBandTopRight", "topBandBottomRight", "topBandBottomLeft", "topBandTopLeft"],
+    ["bottomBandTopLeft", "bottomBandTopRight", "bottomBandBottomRight", "bottomBandBottomLeft", "bottomBandTopLeft"],
+    ["foldTopLeft", "bottomBandTopLeft"],
+    ["topBandBottomRight", "foldBottomRight"],
+    ["topBandTopLeft", "topFlapApex", "topFlapInner"],
+    ["bottomBandBottomRight", "bottomFlapApex", "bottomFlapInner"],
+  ];
+  return {
+    lines: lines.map((names) => names.map((name) => corners[name])),
+    bounds: [0, -flapHeight, Math.max(topLength, bottomRight), bottomBottom + 2 * flapHeight],
+  };
+}
+
+function drawnDoubleBanner() {
+  const { name, tool: toolName, inkColor, margin, seed } = DRAWN_DOUBLE_BANNER;
+  const tool = { ...ARROW_TOOLS[toolName], color: inkColor };
+  const { lines, bounds: [left, top, width, height] } = drawnDoubleLines(DRAWN_DOUBLE_BANNER, rng(seed));
+  const strokes = (strokeSeed) => lines.map((line, index) => `<path d="${taperedOutline(cornerLinePoints(line), tool, ARROW_TAPERS.outline, strokeSeed + index)}"/>`).join("");
+  const secondPass = tool.secondPass
+    ? `<g transform="translate(${tool.secondPass.offset.join(" ")})" opacity="${tool.secondPass.opacity}">${strokes(seed + 500)}</g>`
+    : "";
+  const out = `<g filter="url(#tool)" fill="${tool.color}" opacity="${tool.opacity}">
+${strokes(seed)}
+${secondPass}
+</g>`;
+  write(`${FOLDERS.banners}/${name}`, [left - margin, top - margin, width + 2 * margin, height + 2 * margin], drawingToolFilter(tool, seed), out);
+}
+
+drawnDoubleBanner();
 
 /**
  * The scroll banner's two lines (DRAWN_SCROLL): the top edge, one stroke from inside the left
@@ -1777,8 +1857,24 @@ function buntingDivider(shape, tool, shapeSeed, strokeSeed) {
   return { strokes, hatchArea: hatchedFlags.join(" ") || null };
 }
 
+/** Evenly spaced filled dots, each nudged along and across the line and drawn a little lumpy (like a border's dots). */
+function dotsDivider(shape, tool, shapeSeed, strokeSeed) {
+  const random = rng(shapeSeed), lumpRandom = rng(strokeSeed);
+  const [x, , width] = shape.viewBox;
+  const startX = x + DIVIDER_MARGIN + shape.radius, endX = x + width - DIVIDER_MARGIN - shape.radius;
+  const spacing = (endX - startX) / (shape.dotCount - 1);
+  const jitter = (amount) => (random() - 0.5) * 2 * amount;
+  const strokes = Array.from({ length: shape.dotCount }, (_, dotIndex) => {
+    const centreX = startX + dotIndex * spacing + jitter(shape.spacingJitter * spacing);
+    const centreY = shape.baseline + jitter(shape.heightJitter);
+    const radius = shape.radius * (1 + jitter(shape.radiusJitter));
+    return closedPath(dotOutline([centreX, centreY, radius], lumpRandom));
+  });
+  return { strokes, hatchArea: null };
+}
+
 const DIVIDER_DRAWERS = {
-  wave: waveDivider, loops: loopsDivider, zigzag: zigzagDivider, vine: vineDivider, flourish: flourishDivider, bunting: buntingDivider,
+  wave: waveDivider, loops: loopsDivider, zigzag: zigzagDivider, vine: vineDivider, flourish: flourishDivider, bunting: buntingDivider, dots: dotsDivider,
 };
 
 function divider(toolName, shapeName, seed) {

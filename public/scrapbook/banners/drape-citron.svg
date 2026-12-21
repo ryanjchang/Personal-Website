@@ -10,13 +10,13 @@
 <feComposite in="c" in2="a1" operator="in" result="s1"/><feComposite in="c" in2="a2" operator="in" result="s2"/>
 <feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="453" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2" xChannelSelector="R" yChannelSelector="G"/></filter>
-<linearGradient id="bannerGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d74a" stop-opacity="1"/><stop offset="1" stop-color="#d0ce41" stop-opacity="1"/></linearGradient>
+<linearGradient id="bannerGrad-citron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d74a" stop-opacity="1"/><stop offset="1" stop-color="#d0ce41" stop-opacity="1"/></linearGradient>
 <clipPath id="bannerClip0" clipPathUnits="userSpaceOnUse"><path d="M0 -29.3 L6.9 -27.2 L20.3 -23.5 L33.7 -20.4 L47 -17.2 L60.3 -14.4 L73.6 -11.6 L86.9 -9.1 L100.2 -7.2 L113.5 -5.3 L126.9 -4 L140.2 -2.8 L153.5 -1.7 L166.8 -0.8 L180.1 -0.5 L193.4 -0.2 L206.6 0.1 L219.9 -0.4 L233.2 -0.6 L246.5 -1.7 L259.8 -2.8 L273.1 -4.1 L286.5 -5.2 L299.7 -7.4 L313.1 -9.2 L326.4 -11.4 L339.7 -14.3 L353.1 -16.9 L366.4 -20.3 L379.7 -23.4 L393 -27.4 L400 -29.2 L400 29 L393.9 30.8 L379.5 34.1 L365.2 37.5 L350.9 40.6 L336.5 43.6 L322.1 45.8 L307.8 48.3 L293.4 49.9 L279.1 52 L264.7 53 L250.3 54.4 L236 55.3 L221.6 55.6 L207.2 56 L192.8 56.1 L178.4 55.7 L164 55.3 L149.7 54.2 L135.3 53 L120.9 51.8 L106.5 50.2 L92.2 48.1 L77.8 46.1 L63.5 43.4 L49.1 40.7 L34.8 37.6 L20.4 34.4 L6.1 30.5 L0 28.9 Z"/></clipPath>
 
 </defs>
 <g filter="url(#sh)">
 <g clip-path="url(#bannerClip0)"><g filter="url(#tex)">
-  <rect x="0" y="-30" width="400" height="87" fill="url(#bannerGrad)"/>
+  <rect x="0" y="-30" width="400" height="87" fill="url(#bannerGrad-citron)"/>
   
   
 </g></g>

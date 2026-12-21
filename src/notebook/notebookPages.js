@@ -8,7 +8,7 @@
 // cover aren't numbered.
 // Coordinates are page units on a PAGE_WIDTH_UNITS × PAGE_HEIGHT_UNITS page.
 
-import { ACTIVITIES, CLOUD_LABEL, PLAYING_CARD, QUARTER_NOTE, COLORS, LETTER_CIRCLES, FLAG_ARROW, TITLE_CHARACTER_WIDTH_EM, FRONT_COVER_PAGE_NUMBER, HEADING_BANNER, NAMEPLATE, POLE_FLAG, SIDE_FLAG, HANGING_FLAG, PAGE_WIDTH_UNITS, PROJECTS, CONNECTOR_PLACEMENT, CONNECTOR_SOURCES, PAGE_LAYOUT_UNITS, COURSEWORK, COURSEWORK_PREVIEW, CURVED_ARROW_SOURCE, EDUCATION_BANNERS, RIBBON_BANNER, SCROLL_BANNER, EDUCATION, IF_FOUND_NOTE_TEXT, PROFILE_PHOTO_SOURCE, PROFILE_PHOTO_HOVER_CAPTION, SKILL_GROUPS, SOCIAL_LINKS, TAPE_WIDTH_UNITS, TEXT_LINE_HEIGHT, TODO_LIST, WORK_CARD_BORDER, WORK_CARD_GROWN_HEIGHT_UNITS, WORK_EXPERIENCE, LETTER_BUNTING, BUBBLE_TITLE, CORNER_BRACKET, WORK_TITLE, WORK_INTRO_TEXT, VINE_DIVIDER_SOURCE, PROJECTS_TITLE, MORE_PROJECTS_NOTE_TEXT, MORE_TO_COME_NOTE_TEXT, HOBBIES, TICKET } from "./constants";
+import { ACTIVITIES, CLOUD_LABEL, PLAYING_CARD, QUARTER_NOTE, COLORS, LETTER_CIRCLES, FLAG_ARROW, TITLE_CHARACTER_WIDTH_EM, FRONT_COVER_PAGE_NUMBER, HEADING_BANNER, NAMEPLATE, POLE_FLAG, SIDE_FLAG, HANGING_FLAG, PAGE_WIDTH_UNITS, PROJECTS, CONNECTOR_PLACEMENT, CONNECTOR_SOURCES, PAGE_LAYOUT_UNITS, COURSEWORK, COURSEWORK_PREVIEW, CURVED_ARROW_SOURCE, RIBBON_BANNER, SCROLL_BANNER, EDUCATION, IF_FOUND_NOTE_TEXT, SKILLS_CAPTION_TEXT, PROFILE_PHOTO_SOURCE, PROFILE_PHOTO_HOVER_CAPTION, SKILL_GROUPS, SOCIAL_LINKS, TAPE_WIDTH_UNITS, TAPE_HEIGHT_UNITS, TEXT_LINE_HEIGHT, TODO_LIST, WORK_CARD_BORDER, WORK_CARD_GROWN_HEIGHT_UNITS, WORK_EXPERIENCE, LETTER_BUNTING, BUBBLE_TITLE, LINE_TITLE, CORNER_BRACKET, WORK_TITLE, WORK_INTRO_TEXT, DOTS_DIVIDER_SOURCE, PROJECTS_TITLE, MORE_PROJECTS_NOTE_TEXT, MORE_TO_COME_NOTE_TEXT, HOBBIES, TICKET, TIMELINE_CAPTION } from "./constants";
 import { ticketGeometry, stubNudge } from "./ticketShape";
 
 
@@ -101,17 +101,26 @@ const flipCardBack = (activity) => ({
   tech: activity.tech,
 });
 
+// What the Education timeline writes beside each photo: a one-liner.
+const blurbCaption = (activity) => ({ text: activity.blurb, font: TIMELINE_CAPTION.blurbFont, fontSize: TIMELINE_CAPTION.blurbFontSize });
+
+// What the Work timeline writes beside each photo: the role, with its dates on the line below.
+const roleAndDateCaption = (job) => ({
+  text: job.role,
+  font: TIMELINE_CAPTION.roleFont,
+  fontSize: TIMELINE_CAPTION.roleFontSize,
+  subtext: job.date,
+  subtextFont: TIMELINE_CAPTION.dateFont,
+  subtextFontSize: TIMELINE_CAPTION.dateFontSize,
+});
+
 /**
- * Photos on a swooping line, alternating left and right, each with a grey
- * handwritten caption on the other side and a curved arrow pointing at it.
- * captionFont is a PAGE_FONTS key: scribbled by default, or plain text where it must be easy to read.
+ * Photos on a swooping line, alternating left and right, each with a grey caption on the
+ * other side, centred on the photo. captionFor(activity) gives the caption's text item fields.
  */
-function photoTimeline(activities, { top = 34, rowStep = 120, leftX = 40, rightX = 240, photoWidth = 120, imageHeight = 84, grownHeightUnits, isFramed = true, captionFont = "scribble" } = {}) {
+function photoTimeline(activities, { captionFor, top = 34, rowStep = 120, leftX = 40, rightX = 240, photoWidth = 120, imageHeight = 84, grownHeightUnits, isFramed = true } = {}) {
   const photoHeight = isFramed ? imageHeight + 2 * PAGE_LAYOUT_UNITS.photoPadding : imageHeight;
-  const arrowWidth = 68;
-  const arrowGap = 6; // between a photo's edge and its arrow
-  const captionWidth = 120;
-  const captionFontSize = 24;
+  const { gapUnits, pageMarginUnits } = TIMELINE_CAPTION;
   const tilts = [-3, 2.5, -2, 3]; // a little hand-placed wobble per photo
 
   const rows = activities.map((activity, index) => {
@@ -124,13 +133,12 @@ function photoTimeline(activities, { top = 34, rowStep = 120, leftX = 40, rightX
   return [
     { type: "path", pathData: swoopPath(rows.map((row) => ({ x: row.centerX, y: row.centerY }))), color: COLORS.captionGray },
     ...rows.flatMap(({ activity, index, isLeft, photoX, photoY, centerY }) => {
-      // the arrow sits in the gap beside the photo and points back at it
-      const arrowX = isLeft ? photoX + photoWidth + arrowGap : photoX - arrowGap - arrowWidth;
-      const captionX = isLeft ? arrowX + arrowWidth + 4 : arrowX - 4 - captionWidth;
+      // the caption fills the space between the photo and the page's far edge
+      const captionLeft = isLeft ? photoX + photoWidth + gapUnits : pageMarginUnits;
+      const captionRight = isLeft ? PAGE_WIDTH_UNITS - pageMarginUnits : photoX - gapUnits;
       return [
         { type: "flipPhoto", src: activity.photoSource, photoFit: activity.photoFit, photoBackground: activity.photoBackground, label: activity.caption, hoverCaption: activity.hoverCaption, back: flipCardBack(activity), grownHeightUnits, isFramed, connector: connectorFor(activity.connector, photoWidth), border: borderFor(activity.border, photoWidth), x: photoX, y: photoY, width: photoWidth, height: imageHeight, rotation: tilts[index % tilts.length] },
-        { type: "doodle", src: CURVED_ARROW_SOURCE, x: arrowX, y: centerY - 22, width: arrowWidth, rotation: isLeft ? -8 : 8, mirrored: isLeft, gray: true },
-        { type: "text", text: activity.caption, x: captionX, y: centerY - captionFontSize / 2, width: captionWidth, fontSize: captionFontSize, font: captionFont, color: COLORS.captionGray, align: isLeft ? "left" : "right" },
+        { type: "text", ...captionFor(activity), x: captionLeft, y: centerY, isVerticallyCentered: true, width: captionRight - captionLeft, color: COLORS.captionGray, align: isLeft ? "left" : "right" },
       ];
     }),
   ];
@@ -149,17 +157,17 @@ const TICKET_LAYOUT = {
   7: [
     { projectId: "nu-meal-exchange", x: 20, y: 150, length: 360, height: 106, stubLength: 106, orientation: "stubLeft", rotation: -1.2 },
     { projectId: "flow-board", x: 20, y: 268, length: 360, height: 106, stubLength: 106, orientation: "stubRight", rotation: 0.8 },
-    { projectId: "healthy-huskies", x: 20, y: 386, length: 360, height: 106, stubLength: 106, orientation: "stubLeft", rotation: -0.6 },
+    { projectId: "fish-fish-game", x: 20, y: 386, length: 360, height: 106, stubLength: 106, orientation: "stubLeft", rotation: -0.6 },
   ],
   8: [
-    { projectId: "ecovision", x: 35, y: 40, length: 330, height: 150, stubLength: 130, orientation: "stubBottom", rotation: 1.2 },
-    { projectId: "lstm-stock-predictor", x: 215, y: 75, length: 300, height: 150, stubLength: 130, orientation: "stubTop", rotation: -1 },
+    { projectId: "ecovision", x: 35, y: 92, length: 330, height: 150, stubLength: 130, orientation: "stubBottom", rotation: 1.2 },
+    { projectId: "lstm-stock-predictor", x: 215, y: 127, length: 300, height: 150, stubLength: 130, orientation: "stubTop", rotation: -1 },
   ],
   // no bunting here, so the tickets are taller
   9: [
     { projectId: "jlox-interpreter", x: 20, y: 40, length: 360, height: 130, stubLength: 120, orientation: "stubLeft", rotation: 1 },
-    { projectId: "fish-fish-game", x: 20, y: 195, length: 360, height: 130, stubLength: 120, orientation: "stubRight", rotation: -0.8 },
-    { projectId: "cook-your-books", x: 20, y: 350, length: 360, height: 130, stubLength: 120, orientation: "stubLeft", rotation: 0.6 },
+    { projectId: "cook-your-books", x: 20, y: 195, length: 360, height: 130, stubLength: 120, orientation: "stubRight", rotation: -0.8 },
+    { projectId: "healthy-huskies", x: 20, y: 350, length: 360, height: 130, stubLength: 120, orientation: "stubLeft", rotation: 0.6 },
   ],
   // two across, like page 9's, leaving room for the "Working on more!" note underneath
   10: [
@@ -196,7 +204,6 @@ function projectTickets(pageNumber) {
     rotation: slot.rotation,
     geometry,
     name: project.title,
-    number: orderIndex + 1,
     colorName: TICKET.colorOrder[orderIndex % TICKET.colorOrder.length],
     stubTilt: orderIndex % 2 === 0 ? -TICKET.stubTiltDegrees : TICKET.stubTiltDegrees,
     stubNudge: stubNudge(slot.orientation),
@@ -386,6 +393,36 @@ function bubbleTitle(title, { centerX, top, width, fontSize, toolName = "pen" })
 }
 
 /**
+ * A title in bold capitals, centred at centerX and width page units across, between two
+ * hand-drawn pen or pencil lines (toolName), each as wide as the title:
+ *   ───────
+ *   TITLE
+ *   ───────
+ * top is the upper line.
+ */
+function lineTitle(title, { centerX, top, width, fontSize, toolName = "pen" }) {
+  const { fileLineLength, rowGapUnits, emptyBelowCapitalsShare, font } = LINE_TITLE;
+  const { fileLinkMargin } = LETTER_CIRCLES;
+  const scale = width / fileLineLength;
+  const left = centerX - width / 2;
+  const textTop = top + rowGapUnits;
+  const bottomLineY = textTop + fontSize * TEXT_LINE_HEIGHT - fontSize * emptyBelowCapitalsShare + rowGapUnits;
+  // the line file is drawn from (0, 0) to (length, 0) with the margin all round
+  const drawnLine = (lineY) => ({
+    type: "doodle",
+    src: LETTER_CIRCLES.linkSource(toolName, fileLineLength),
+    x: left - fileLinkMargin * scale,
+    y: lineY - fileLinkMargin * scale,
+    width: (fileLineLength + 2 * fileLinkMargin) * scale,
+  });
+  return [
+    drawnLine(top),
+    { type: "text", text: title.toUpperCase(), x: left, y: textTop, width, fontSize, font, color: COLORS.textBoxHeading, align: "center" },
+    drawnLine(bottomLineY),
+  ];
+}
+
+/**
  * Drawn corner brackets marking off a block of text: ┌ just outside its top-left corner and the
  * same kind of drawing turned round ┘ just outside its bottom-right. The box is the text's own.
  */
@@ -532,7 +569,7 @@ const framedPhoto = (picture, x, y, imageWidth, imageHeight, rotation = 0) =>
   ({ type: "photo", src: picture?.source, hoverCaption: picture?.hoverCaption, x, y, width: imageWidth + 2 * PAGE_LAYOUT_UNITS.photoPadding, height: imageHeight, rotation, isExpandable: true });
 
 // The Hobbies spread, laid out after the sketch. Left page: drawings around a heading banner, two
-// wide ones on top, two down the left and a tall one on the right under a cloud naming them. Right
+// wide ones on top, two down the left and a tall one on the right under an arrow note naming them. Right
 // page: basketball under a flag arrow pointing right, then tennis under one pointing left.
 const HOBBIES_LEFT_PAGE = [
   ...headingBanner("Hobbies", { centerX: 200, top: 12, width: 310, toolName: "pen", fontSizeToBandHeight: 0.86 }),
@@ -542,7 +579,7 @@ const HOBBIES_LEFT_PAGE = [
   framedPhoto(HOBBIES.drawing.pictures.knight, 16, 228, 120, 148, -1),
   framedPhoto(HOBBIES.drawing.pictures.lighthouse, 80, 324, 124, 165, 1.5),
   framedPhoto(HOBBIES.drawing.pictures.flower, 226, 306, 146, 177, 2),
-  ...cloudLabel(HOBBIES.drawing.name, { centerX: 306, centerY: 258, width: 130, toolName: "pen" }),
+  { type: "arrowNote", text: HOBBIES.drawing.name, color: "blue", x: 195, y: 239, width: 180, rotation: 1 },
 ];
 const HOBBIES_RIGHT_PAGE = [
   // basketball: the team photo under the flag, the tall one on the right
@@ -684,7 +721,7 @@ function ribbonHeading(heading, { centerX, top, width, color }) {
 
 /**
  * One subject's coursework: a card with the subject on a coloured tab, its first few courses
- * as an unticked checklist, and an arrow when there are more than that ("and more!" beside it
+ * as a bulleted list, and an arrow when there are more than that ("and more!" beside it
  * if the subject is marked showsMoreLabel). Like other expandable text boxes, it lifts with a
  * glow and shadow on hover and grows to the middle of the page on click, where it lists every
  * course (openContent) in a wider box as tall as the list.
@@ -697,11 +734,31 @@ function courseworkBox(subject, { x, y, width, height, rotation }) {
     headingColor: subject.color,
     checklist: checklistOf(subject.courses.slice(0, courseCount)),
     isCompactChecklist: true,
+    isBulletedList: true,
     highlightsRowOnHover: true,
     hasMoreArrow: subject.courses.length > courseCount,
     moreLabel: subject.showsMoreLabel ? moreLabel : null,
     openContent: { width: openLayoutWidthUnits, checklist: checklistOf(subject.courses), hasMoreArrow: false },
   });
+}
+
+/**
+ * A hand-drawn pen or pencil line (toolName) length page units long, centred at centerX with its
+ * stroke at lineY, tilted by rotation degrees: the drawn link line (LETTER_CIRCLES) whose file length
+ * is closest, scaled to fit. The line file runs from (0, 0) to (fileLength, 0) with fileLinkMargin all round.
+ */
+function drawnUnderline({ centerX, lineY, length, toolName = "pen", rotation = 0 }) {
+  const { fileLinkLengths, fileLinkMargin, linkSource } = LETTER_CIRCLES;
+  const fileLength = fileLinkLengths.reduce((closest, candidate) => (Math.abs(candidate - length) < Math.abs(closest - length) ? candidate : closest));
+  const scale = length / fileLength;
+  return {
+    type: "doodle",
+    src: linkSource(toolName, fileLength),
+    x: centerX - length / 2 - fileLinkMargin * scale,
+    y: lineY - fileLinkMargin * scale,
+    width: (fileLength + 2 * fileLinkMargin) * scale,
+    rotation,
+  };
 }
 
 const tape = (x, y, rotation) => ({ type: "tape", x, y, width: TAPE_WIDTH_UNITS, rotation, color: COLORS.tape });
@@ -719,7 +776,7 @@ const pageList = [
       // the email is on the nameplate's third line (y ≈ 342) and the last rule ends at y ≈ 376;
       // the note sits below the rules and the arrow curls up-left from it to the email
       { type: "doodle", src: CURVED_ARROW_SOURCE, x: 165, y: 330, width: 100, rotation: 25, mirrored: true, gray: true },
-      { type: "text", text: IF_FOUND_NOTE_TEXT, x: 215, y: 392, width: 130, fontSize: 26, color: COLORS.captionGray, align: "center", rotation: -4 },
+      { type: "text", text: IF_FOUND_NOTE_TEXT, x: 215, y: 392, width: 130, fontSize: 26, font: "textExtraBold", color: COLORS.captionGray, align: "center", rotation: -4 },
     ],
   },
 
@@ -729,9 +786,13 @@ const pageList = [
     items: [
       { type: "photo", src: PROFILE_PHOTO_SOURCE, hoverCaption: PROFILE_PHOTO_HOVER_CAPTION, caption: "hey!", x: 28, y: 50, width: 136, height: 126, rotation: -3 },
       tape(60, 40, 5),
-      // narrow, so each group's name sits above its skills; a group darkens under the pointer; click to enlarge
-      textBox("Skills", null, 182, 36, 196, 230, 2, { rows: SKILL_GROUPS, isStacked: true, highlightsRowOnHover: true, isExpandable: true }),
-      textBox("About me", "I always try to have a growth mindset, I'm the type of person to obsess over the details, and I'm competitive about my various passions", 30, 284, 340, 208, -1),
+      // narrow, so each group's name sits above its skills; a group darkens under the pointer; click to enlarge.
+      // No heading, to leave room for the skills; the caption and arrow under the photo name it instead.
+      textBox(null, null, 182, 36, 196, 230, 2, { label: "Skills", rows: SKILL_GROUPS, isStacked: true, highlightsRowOnHover: true, isExpandable: true }),
+      // the caption sits under the photo; the arrow dips under, then rises right onto the Skills box's bottom-left corner
+      { type: "text", text: SKILLS_CAPTION_TEXT, x: 104, y: 249, width: 60, fontSize: 20, font: "textExtraBold", color: COLORS.captionGray, align: "center", rotation: -4 },
+      { type: "doodle", src: CURVED_ARROW_SOURCE, x: 131, y: 252, width: 70, rotation: -20, flippedVertically: true, gray: true },
+      textBox("About me", "I'm a developer who loves learning anything from web development to data automation. Apart from technical work, I enjoy music, sports, art, and traveling. I'm always looking to meet new people and expand my comfort zone so reach out!", 30, 284, 340, 208, -1, { headingFontSize: PAGE_LAYOUT_UNITS.aboutMeHeadingFontSize }),
     ],
   },
 
@@ -739,42 +800,47 @@ const pageList = [
   {
     kind: "plain",
     items: [
-      // the school's name on two bands crossing at opposite angles; the black one is listed
-      // first so the red one lies over it
-      { type: "bandBanner", ...EDUCATION_BANNERS.university },
-      { type: "bandBanner", ...EDUCATION_BANNERS.northeastern },
-      // degree, graduation and GPA on arrow notes that interlock: the left-pointing tip slots into
-      // the gap between the two right-pointing ones
-      // (notes 140 wide are 30 tall with a 14-long point; the right-pointing ones are 6 apart, and the
-      // pink tip sits 2 right of where their points start, centred on the gap between them. The group
-      // spans x 16 to 284, two thirds of the page, under the left side of the banners.)
-      { type: "arrowNote", text: EDUCATION.shortDegree, color: "yellow", x: 16, y: 176, width: 140, rotation: -0.5 },
-      { type: "arrowNote", text: EDUCATION.graduation, color: "pink", x: 144, y: 194, width: 140, rotation: 0.5, pointsLeft: true },
-      { type: "arrowNote", text: EDUCATION.shortGpa, color: "mint", x: 16, y: 212, width: 140, rotation: -0.5 },
-      ribbonHeading("Coursework", { centerX: 200, top: 262, width: 240, color: "yellow" }),
-      courseworkBox(COURSEWORK[0], { x: 18, y: 330, width: 176, height: 180, rotation: -1.5 }),
-      courseworkBox(COURSEWORK[1], { x: 206, y: 330, width: 176, height: 180, rotation: 1.5 }),
+      // the school's name on a rounded paper card (x 80 to 320, y 34 to 136), one word a line,
+      // held up by red tape across the middle of its top edge
+      textBox(null, null, 80, 34, 240, 102, -1, { isRounded: true }),
+      { type: "text", text: EDUCATION.schoolLines, x: 80, y: 44, width: 240, fontSize: 34, font: "textExtraBold", color: COLORS.textBoxHeading, align: "center", rotation: -1 },
+      // a black pen underline under each word, a little wider than it ("Northeastern" ≈ 150, "University" ≈ 116 wide)
+      drawnUnderline({ centerX: 198, lineY: 81, length: 160, rotation: -1 }),
+      drawnUnderline({ centerX: 199, lineY: 120, length: 124, rotation: -1 }),
+      { type: "tape", x: 200 - TAPE_WIDTH_UNITS / 2, y: 34 - TAPE_HEIGHT_UNITS / 2, width: TAPE_WIDTH_UNITS, rotation: 2, color: COLORS.tapeRed },
+      // degree, graduation, honors college and GPA on paper strips in a 2 × 2 grid under the card:
+      // the long lines on the left column (228 wide), the short ones on the right (132 wide), 8 apart,
+      // with 16 to each page side; rows 30 tall, 6 apart, from y 160 to 226
+      { type: "stripNote", text: EDUCATION.stripDegree, color: "periwinkle", x: 16, y: 160, width: 228, height: 30, rotation: -0.75 },
+      { type: "stripNote", text: EDUCATION.graduation, color: "blush", x: 252, y: 160, width: 132, height: 30, rotation: 0.5 },
+      { type: "stripNote", text: EDUCATION.honors, color: "gray", x: 16, y: 196, width: 228, height: 30, rotation: 0.5 },
+      { type: "stripNote", text: EDUCATION.stripGpa, color: "sage", x: 252, y: 196, width: 132, height: 30, rotation: -0.75 },
+      // a gray pencil line across the page at y 246 sets the coursework off from the strips above
+      // (the line file runs from (0, 0) to (length, 0) with fileLinkMargin all round)
+      { type: "doodle", src: LETTER_CIRCLES.linkSource("pencil", 320), x: 40 - LETTER_CIRCLES.fileLinkMargin, y: 246 - LETTER_CIRCLES.fileLinkMargin, width: 320 + 2 * LETTER_CIRCLES.fileLinkMargin, gray: true },
+      courseworkBox(COURSEWORK[0], { x: 18, y: 266, width: 176, height: 226, rotation: -1.5 }),
+      courseworkBox(COURSEWORK[1], { x: 206, y: 266, width: 176, height: 226, rotation: 1.5 }),
     ],
   },
 
   // 4 — page 4: Education timeline
-  { kind: "plain", items: photoTimeline(ACTIVITIES, { captionFont: "textExtraBold" }) },
+  { kind: "plain", items: photoTimeline(ACTIVITIES, { captionFor: blurbCaption }) },
 
-  // 5 — page 5: Work (layout from paint/work.paint): the title between rows of bubbles, a few lines
-  // about work marked off by pen corner brackets, a vine, and the to-do list at the bottom
+  // 5 — page 5: Work (layout from paint/work.paint): the title between two drawn lines, a few lines
+  // about work marked off by pen corner brackets, a dotted divider, and the to-do list at the bottom
   {
     kind: "plain",
     items: [
-      ...bubbleTitle(WORK_TITLE, { centerX: 200, top: 36, width: 300, fontSize: 46, toolName: "pen" }),
+      ...lineTitle(WORK_TITLE, { centerX: 200, top: 46, width: 300, fontSize: 46, toolName: "pen" }),
       ...cornerBrackets({ x: 52, y: 142, width: 296, height: 104, toolName: "pen" }),
       { type: "text", text: WORK_INTRO_TEXT, x: 52, y: 142, width: 296, fontSize: 24, font: "textExtraBold", color: COLORS.textBoxBody, rotation: -1 },
-      { type: "doodle", src: VINE_DIVIDER_SOURCE, x: 50, y: 278, width: 300 },
+      { type: "doodle", src: DOTS_DIVIDER_SOURCE, x: 50, y: 278, width: 300 },
       textBox("To do", null, 40, 352, 320, 140, -1, { checklist: TODO_LIST, highlightsRowOnHover: true }),
     ],
   },
 
   // 6 — page 6: Work timeline
-  { kind: "plain", items: photoTimeline(WORK_EXPERIENCE, { top: 22, rowStep: 94, imageHeight: 96, grownHeightUnits: WORK_CARD_GROWN_HEIGHT_UNITS, captionFont: "textExtraBold" }) },
+  { kind: "plain", items: photoTimeline(WORK_EXPERIENCE, { top: 22, rowStep: 94, imageHeight: 96, grownHeightUnits: WORK_CARD_GROWN_HEIGHT_UNITS, captionFor: roleAndDateCaption }) },
 
   // 7 — page 7: Projects: the title on bunting across the top, then three project tickets
   { kind: "plain", items: [...letterBunting(PROJECTS_TITLE, { left: 8, right: 392, top: 14, toolName: "pen" }), ...projectTickets(7)] },
@@ -804,17 +870,19 @@ const pageList = [
   { kind: "plain", items: GYM_AND_MAGIC_PAGE },
   // 15 — page 15: Violin (on the back of page 14's hanging flag) and Guitar
   { kind: "plain", items: VIOLIN_AND_GUITAR_PAGE },
-  // 16 — page 16: Game
-  { kind: "plain", items: GAME_PAGE },
-  // 17 — page 17: blank, the back of Game's sheet (also keeps the page count even, so the book
-  // closes on its back cover)
-  { kind: "plain", items: [] },
-  // 18 — inside back cover, with a note that more is on the way
+  // Game page and its blank back are commented out for now; restore both together so the page
+  // count stays even and the book still closes on its back cover.
+  // // 16 — page 16: Game
+  // { kind: "plain", items: GAME_PAGE },
+  // // 17 — page 17: blank, the back of Game's sheet (also keeps the page count even, so the book
+  // // closes on its back cover)
+  // { kind: "plain", items: [] },
+  // 16 — inside back cover, with a note that more is on the way
   {
     kind: "inside",
     items: [{ type: "text", text: MORE_TO_COME_NOTE_TEXT, x: 50, y: 236, width: 300, fontSize: 40, font: "scribble", color: COLORS.captionGray, align: "center", rotation: -3 }],
   },
-  // 19 — back cover
+  // 17 — back cover
   { kind: "backcover", items: [] },
 ];
 

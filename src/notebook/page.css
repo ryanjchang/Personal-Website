@@ -84,6 +84,8 @@ a.page-photo * { pointer-events: none; }
 }
 
 .page-text { white-space: pre-wrap; }
+/* y names the middle of the text rather than its top */
+.page-text-vertically-centered { transform: translateY(-50%) rotate(calc(var(--item-rotation) * 1deg)); }
 
 .page-photo-placeholder {
   display: flex;
@@ -97,6 +99,7 @@ a.page-photo * { pointer-events: none; }
 /* ---------------------------------------------------------------- doodles */
 .page-doodle { display: block; height: auto; pointer-events: none; }
 .page-doodle-mirrored { transform: rotate(calc(var(--item-rotation) * 1deg)) scaleX(-1); }
+.page-doodle-flipped-vertically { transform: rotate(calc(var(--item-rotation) * 1deg)) scaleY(-1); }
 .page-doodle-gray { filter: var(--doodle-gray-filter); }
 
 /* ---------------------------------------------------------------- draping banner
@@ -117,8 +120,8 @@ a.page-photo * { pointer-events: none; }
 .page-curved-banner { height: auto; overflow: visible; pointer-events: none; }
 .page-curved-banner text { font-family: var(--font-title); }
 
-/* A straight band anywhere on the page: a page-sized SVG, so it can't reach past the page edges. */
-.page-band-banner {
+/* The Education page's Z-folded ribbon: a page-sized SVG, so it can't reach past the page edges. */
+.page-double-banner {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -126,7 +129,7 @@ a.page-photo * { pointer-events: none; }
   overflow: hidden;
   pointer-events: none;
 }
-.page-band-banner text { font-family: var(--band-banner-font, var(--font-title)); }
+.page-double-banner text { font-family: var(--double-banner-font, var(--font-title)); }
 
 /* ---------------------------------------------------------------- project ticket
    TicketItem: the torn pieces as one SVG in page units (overflow visible, for the tilted stub and
@@ -159,17 +162,11 @@ a.page-photo * { pointer-events: none; }
   text-align: center;
 }
 .page-ticket-name {
-  font-family: var(--font-title);
-  font-size: calc(var(--ticket-name-font-size) * var(--page-unit));
-  line-height: 1.05;
-  color: var(--ticket-name-color);
-}
-.page-ticket-print {
   font-family: var(--font-text);
-  font-weight: 800;
-  font-size: calc(var(--ticket-print-font-size) * var(--page-unit));
-  letter-spacing: calc(var(--ticket-print-letter-spacing) * var(--page-unit));
-  color: var(--ticket-print-color);
+  font-weight: var(--font-weight-bold);
+  font-size: calc(var(--ticket-name-font-size) * var(--page-unit));
+  line-height: 1.1;
+  color: var(--ticket-name-color);
 }
 /* The screenshot on a ticket: printed flat on it (no shadow while resting), shown whole on a
    white background with only a thin margin. */
@@ -202,6 +199,35 @@ a.page-photo * { pointer-events: none; }
   justify-content: center;
   font: var(--font-weight-extra-bold) calc(var(--arrow-note-font-size) * var(--page-unit)) / 1 var(--font-text);
   color: var(--color-arrow-note-ink);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- strip note
+   Like the arrow note: the box is the strip itself; the paper image is bigger (room for its
+   shadow), offset to match and stretched to the box by the small remainder its file leaves. */
+.page-strip-note {
+  height: calc(var(--item-height) * var(--page-unit));
+  pointer-events: none;
+}
+.page-strip-note-paper {
+  position: absolute;
+  left: calc(var(--strip-note-paper-left) * var(--page-unit));
+  top: calc(var(--strip-note-paper-top) * var(--page-unit));
+  width: calc(var(--strip-note-paper-width) * var(--page-unit));
+  height: calc(var(--strip-note-paper-height) * var(--page-unit));
+  max-width: none;
+}
+.page-strip-note-text {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--strip-note-text-left) * var(--page-unit));
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: var(--font-weight-extra-bold) calc(var(--strip-note-font-size) * var(--page-unit)) / 1 var(--font-text);
+  color: var(--color-arrow-note-ink); /* the arrow notes' navy, shared by both */
   white-space: nowrap;
 }
 
@@ -323,18 +349,16 @@ a.page-photo * { pointer-events: none; }
   color: var(--color-text-box-body);
 }
 /* Tech tags: each row has a line along its top and its tags hang from it on
-   stems, with a dot where a stem meets the line. Each tag draws its stem
-   (::before) and its stretch of the line (::after), so the line runs from the
-   first tag's centre to the last tag's.
-   Branched (more than one row): a trunk runs down the left and each row's line
-   starts at the trunk, so every tag connects back up to the top. */
+   stems, with a dot where a stem meets the line. A row after the first hangs
+   from a branch dropped from between the first two tags of the row above.
+   Where each row's line starts and ends, and where the branches go, depend on
+   rendered tag widths: TechTree measures them and sets --tech-line-left /
+   --tech-line-width on each row and left / top / height on each branch. */
 .flip-back-tech {
   --tech-line: calc(var(--page-flip-back-border-width) * var(--page-unit)) solid var(--color-caption-gray);
   --tech-gap: calc(var(--page-flip-back-tech-gap) * var(--page-unit));
   --tech-stem: calc(var(--page-flip-back-tech-stem-height) * var(--page-unit));
-  --tech-indent: calc(var(--page-flip-back-tech-indent) * var(--page-unit));
   --tech-text-height: calc(var(--page-flip-back-tech-font-size) * 1.3 * var(--page-unit));
-  /* exact, so the trunk can stop right at the last row's line */
   --tech-tag-height: calc(var(--tech-text-height) + 2 * (var(--page-flip-back-tech-padding-y) + var(--page-flip-back-border-width)) * var(--page-unit));
   position: relative;
   display: flex;
@@ -342,19 +366,25 @@ a.page-photo * { pointer-events: none; }
   row-gap: calc(4 * var(--page-unit));
 }
 .flip-back-tech-row {
+  position: relative; /* tags are measured from the row */
   list-style: none;
   margin: 0;
   padding: var(--tech-stem) 0 0;
   display: flex;
   column-gap: var(--tech-gap);
 }
-.flip-back-tech-branched .flip-back-tech-row { padding-left: var(--tech-indent); }
-.flip-back-tech-branched::before {
+/* the row's line, level with the tops of the stems */
+.flip-back-tech-row::after {
   content: "";
   position: absolute;
-  left: 0;
   top: 0;
-  bottom: calc(var(--tech-stem) + var(--tech-tag-height) - var(--page-flip-back-border-width) * var(--page-unit)); /* meets the last row's line */
+  left: var(--tech-line-left, 0);
+  width: var(--tech-line-width, 0);
+  border-top: var(--tech-line);
+}
+/* no dot where a branch leaves the row above: dots mark tags only */
+.flip-back-tech-branch {
+  position: absolute;
   border-left: var(--tech-line);
 }
 .flip-back-tech li {
@@ -367,23 +397,15 @@ a.page-photo * { pointer-events: none; }
   color: var(--color-text-box-body);
   white-space: nowrap;
 }
-.flip-back-tech li::before,
-.flip-back-tech li::after {
+/* a tag's stem, from the row's line down to the tag */
+.flip-back-tech li::before {
   content: "";
   position: absolute;
   left: 50%;
   top: calc(var(--tech-stem) * -1 - var(--page-flip-back-border-width) * var(--page-unit));
+  height: var(--tech-stem);
+  border-left: var(--tech-line);
 }
-.flip-back-tech li::before { height: var(--tech-stem); border-left: var(--tech-line); }
-/* a tag carries the line from the previous tag's right edge to its own right
-   edge; the first starts at its centre and the last stops at its centre */
-.flip-back-tech li::after { left: calc(var(--tech-gap) * -1); width: calc(100% + var(--tech-gap)); border-top: var(--tech-line); }
-.flip-back-tech li:first-child::after { left: 50%; width: 50%; }
-.flip-back-tech li:last-child::after { left: calc(var(--tech-gap) * -1); width: calc(50% + var(--tech-gap)); }
-.flip-back-tech li:only-child::after { display: none; }
-/* branched: each row's line starts at the trunk instead of the first tag */
-.flip-back-tech-branched li:first-child::after { left: calc(var(--tech-indent) * -1); width: calc(100% + var(--tech-indent)); }
-.flip-back-tech-branched li:only-child::after { display: block; left: calc(var(--tech-indent) * -1); width: calc(50% + var(--tech-indent)); }
 .flip-back-tech-dot {
   position: absolute;
   left: 50%;
@@ -430,6 +452,7 @@ a.page-photo * { pointer-events: none; }
   background: var(--paper-noise), var(--color-text-box);
   box-shadow: 0 calc(var(--page-text-box-shadow-offset-y) * var(--page-unit)) calc(var(--page-text-box-shadow-blur) * var(--page-unit)) rgba(var(--notebook-shadow-rgb), 0.22);
 }
+.page-text-box-rounded { border-radius: calc(var(--page-rounded-text-box-radius) * var(--page-unit)); }
 .page-text-box-heading {
   margin-bottom: calc(var(--page-text-box-heading-margin-bottom) * var(--page-unit));
   font: 400 calc(var(--page-text-box-heading-font-size) * var(--page-unit)) / 1.2 var(--font-title);
@@ -736,10 +759,27 @@ a.page-photo * { pointer-events: none; }
   width: calc(var(--page-compact-checklist-box-size) * var(--page-unit));
   height: calc(var(--page-compact-checklist-box-size) * var(--page-unit));
 }
+/* Bulleted (isBulletedList): a round inked dot in the box column, in the row's text colour
+   so it darkens with the row on hover; slightly squashed, as if dotted by pen. */
+.page-checklist-bullet {
+  display: block;
+  width: calc(var(--page-checklist-bullet-size) * var(--page-unit));
+  height: calc(var(--page-checklist-bullet-size) * var(--page-unit));
+  border-radius: 50%;
+  background: currentColor;
+  transform: rotate(-12deg) scaleX(1.12);
+}
+.page-checklist-compact .page-checklist-bullet {
+  width: calc(var(--page-compact-checklist-bullet-size) * var(--page-unit));
+  height: calc(var(--page-compact-checklist-bullet-size) * var(--page-unit));
+}
 
 /* A heading written on a coloured tab (the colour is set inline from the item). */
 .page-text-box-heading-tab {
   display: inline-block;
+  /* the coursework subjects, in plain print like the "coursework" caption above them */
+  font-family: var(--font-text);
+  font-weight: var(--font-weight-extra-bold);
   padding: 0 calc(var(--page-text-box-tab-padding-x) * var(--page-unit));
   transform: rotate(calc(var(--page-text-box-tab-rotation) * 1deg));
 }

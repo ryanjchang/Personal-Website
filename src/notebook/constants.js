@@ -87,10 +87,14 @@ export const DRAG_VELOCITY_PROJECTION_SECONDS = 0.15; // how far ahead a release
 export const PAGE_NUMBER_INPUT_MAX_DIGITS = 3;
 // ---------------------------------------------------------------- keyboard
 export const PAGE_TURN_KEYS = { previous: "ArrowLeft", next: "ArrowRight" };
-export const COVER_JUMP_KEYS = { frontCover: "ArrowUp", backCover: "ArrowDown" }; // desktop only
+export const COVER_JUMP_KEYS = {
+  frontCover: "ArrowUp",
+  backCover: "ArrowDown",
+}; // desktop only
 // Anything enlarged over a page (a flip photo, an expandable photo, the Skills card): while one
 // matches, keys and swipes don't turn the page under it.
-export const ENLARGED_ITEM_SELECTOR = ".page-flip-photo-open, .page-photo-expandable-open, .page-text-box-expandable-open";
+export const ENLARGED_ITEM_SELECTOR =
+  ".page-flip-photo-open, .page-photo-expandable-open, .page-text-box-expandable-open";
 
 // ---------------------------------------------------------------- narrow screens
 // At or below this width the notebook shows one page at a time instead of the book.
@@ -105,10 +109,25 @@ export const COVER_CONTACT_SHADOW = { offsetYPx: 3, blurPx: 10, opacity: 0.16 };
 // Shown on the inside cover's nameplate, one per ruled line. iconClassName is a
 // Font Awesome 6 class list (Font Awesome is loaded in index.html).
 export const SOCIAL_LINKS = [
-  { label: "ryanjchang", href: "https://github.com/ryanjchang/ryanjchang", iconClassName: "fa-brands fa-github", accessibleName: "GitHub" },
-  { label: "ryan-j-chang", href: "https://www.linkedin.com/in/ryan-j-chang", iconClassName: "fa-brands fa-linkedin", accessibleName: "LinkedIn" },
+  {
+    label: "ryanjchang",
+    href: "https://github.com/ryanjchang/ryanjchang",
+    iconClassName: "fa-brands fa-github",
+    accessibleName: "GitHub",
+  },
+  {
+    label: "ryan-j-chang",
+    href: "https://www.linkedin.com/in/ryan-j-chang",
+    iconClassName: "fa-brands fa-linkedin",
+    accessibleName: "LinkedIn",
+  },
   // No href: opens the contact letter (ContactLetter.jsx) instead of a link.
-  { label: "Contact me", opensLetter: true, iconClassName: "fa-solid fa-envelope", accessibleName: "Email" },
+  {
+    label: "Contact me",
+    opensLetter: true,
+    iconClassName: "fa-solid fa-envelope",
+    accessibleName: "Email",
+  },
 ];
 
 // ---------------------------------------------------------------- contact letter
@@ -201,7 +220,8 @@ export const CLOUD_LABEL = {
 // in for Magic's heading. The numbers come from the file (DRAWN_PLAYING_CARD in
 // scripts/scrapbook-assets/constants.mjs): the card runs from (0, 0).
 export const PLAYING_CARD = {
-  source: (toolName) => `/scrapbook/doodles/playing-card-ace-of-diamonds-${toolName}.svg`, // "pen" or "pencil"
+  source: (toolName) =>
+    `/scrapbook/doodles/playing-card-ace-of-diamonds-${toolName}.svg`, // "pen" or "pencil"
   fileViewBox: { left: -8, top: -8, width: 116, height: 156 },
   fileCardWidth: 100,
 };
@@ -221,12 +241,16 @@ export const QUARTER_NOTE = {
 // letter-link-{tool}-{length}.svg, drawn from (0, 0) to (length, 0) with linkMargin all round. The
 // numbers below come from DRAWN_LETTER_CIRCLE in scripts/scrapbook-assets/constants.mjs.
 export const LETTER_CIRCLES = {
-  circleSource: (toolName, variant) => `/scrapbook/banners/letter-circle-${toolName}-${variant}.svg`, // "pen" or "pencil"
-  linkSource: (toolName, fileLength) => `/scrapbook/banners/letter-link-${toolName}-${fileLength}.svg`,
+  circleSource: (toolName, variant) =>
+    `/scrapbook/banners/letter-circle-${toolName}-${variant}.svg`, // "pen" or "pencil"
+  linkSource: (toolName, fileLength) =>
+    `/scrapbook/banners/letter-link-${toolName}-${fileLength}.svg`,
   fileCircleDiameter: 44,
   fileCircleMargin: 7,
   circleVariantCount: 4,
-  fileLinkLengths: [12, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 320], // the line picked is the one closest to the gap, so its stroke matches the circles'
+  fileLinkLengths: [
+    12, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 320,
+  ], // the line picked is the one closest to the gap, so its stroke matches the circles'
   fileLinkMargin: 5,
   fontSizeToDiameter: 0.58, // the letter's font size ÷ the circle's diameter on the page
   linkGapUnits: 1.5, // kept clear between each end of a line and its circle
@@ -240,8 +264,10 @@ export const LETTER_CIRCLES = {
 // about depth below, with margin all round. The numbers come from DRAWN_LETTER_BUNTING in
 // scripts/scrapbook-assets/constants.mjs.
 export const LETTER_BUNTING = {
-  stringSource: (toolName) => `/scrapbook/banners/bunting-string-${toolName}.svg`, // "pen" or "pencil"
-  flagSource: (toolName, colorName) => `/scrapbook/banners/bunting-flag-${toolName}-${colorName}.svg`,
+  stringSource: (toolName) =>
+    `/scrapbook/banners/bunting-string-${toolName}.svg`, // "pen" or "pencil"
+  flagSource: (toolName, colorName) =>
+    `/scrapbook/banners/bunting-flag-${toolName}-${colorName}.svg`,
   fileString: { length: 700, startY: 24, endY: 7, sag: 38, margin: 8 },
   fileFlag: { width: 44, depth: 88, margin: 6, depthJitter: 0.06 },
   flagColors: ["pink", "yellow", "blue", "mint"], // in turn along the line, carrying on past a space
@@ -271,11 +297,7 @@ export const TICKET = {
   grainOpacity: 0.45, // the paper's speckle
   shadow: { offsetXUnits: 1.2, offsetYUnits: 2, blurUnits: 1.6, opacity: 0.28 },
   stubPaddingUnits: 10, // around the stub's writing
-  nameFontSizeUnits: 17, // the project's name on the stub, in the title font
-  smallPrintFontSizeUnits: 6.5, // "KEEP THIS STUB" and the ticket number
-  smallPrintLetterSpacingUnits: 1.6,
-  stubLabel: "KEEP THIS STUB",
-  numberLabel: (number) => `Nº ${String(number).padStart(4, "0")}`,
+  nameFontSizeUnits: 22, // the project's name on the stub, in the plain text font
   // COLORS keys per kit colour: the dotted border, and the darker small print
   colors: {
     pink: { border: "ticketBorderPink", print: "ticketPrintPink" },
@@ -295,7 +317,8 @@ export const TICKET = {
 // fileBubbleDiameter across with fileBubbleMargin all round (DRAWN_BUBBLE in
 // scripts/scrapbook-assets/constants.mjs: change both together).
 export const BUBBLE_TITLE = {
-  bubbleSource: (toolName, fillName, variant) => `/scrapbook/banners/bubble-${toolName}-${fillName}-${variant}.svg`, // "pen" or "pencil"; "empty" or "filled"
+  bubbleSource: (toolName, fillName, variant) =>
+    `/scrapbook/banners/bubble-${toolName}-${fillName}-${variant}.svg`, // "pen" or "pencil"; "empty" or "filled"
   fileBubbleDiameter: 16,
   fileBubbleMargin: 4,
   bubbleVariantCount: 4,
@@ -306,13 +329,27 @@ export const BUBBLE_TITLE = {
   font: "textExtraBold", // a PAGE_FONTS key: bold block capitals
 };
 
+// ---------------------------------------------------------------- line title
+// A title in bold print between two hand-drawn lines, each as wide as the title:
+//   ───────
+//   TITLE
+//   ───────
+// The lines are LETTER_CIRCLES' drawn links (letter-link-{tool}-{length}.svg), so their ink matches.
+export const LINE_TITLE = {
+  fileLineLength: 320, // one of LETTER_CIRCLES.fileLinkLengths: the longest, scaled down to the title's width
+  rowGapUnits: 8, // between each line and the title's letters
+  emptyBelowCapitalsShare: 0.13, // of the font size: the line's space under the capitals, left out so both lines sit equally close
+  font: "textExtraBold", // a PAGE_FONTS key: bold block capitals
+};
+
 // ---------------------------------------------------------------- corner brackets
 // Two drawn strokes crossing at a corner, ┌ at a text block's top-left and the same drawing
 // turned round ┘ at its bottom-right. public/scrapbook/borders/corner-bracket-{tool}-{variant}.svg:
 // the corner at (0, 0), arms up to fileArmLength × (1 + fileArmJitter) long, from
 // DRAWN_CORNER_BRACKET in scripts/scrapbook-assets/constants.mjs.
 export const CORNER_BRACKET = {
-  source: (toolName, variant) => `/scrapbook/borders/corner-bracket-${toolName}-${variant}.svg`,
+  source: (toolName, variant) =>
+    `/scrapbook/borders/corner-bracket-${toolName}-${variant}.svg`,
   fileArmLength: 44,
   fileArmJitter: 0.12,
   fileOvershoot: 2.5,
@@ -326,7 +363,15 @@ export const FLAG_ARROW = {
   pennantSource: (color) => `/scrapbook/banners/pennant-${color}.svg`,
   arrowFile: { width: 400, height: 44, shaftY: 22 },
   // the flag's own box starts at (0, 0) inside the file's viewBox, which has room for its shadow
-  pennantFile: { left: -16, top: -16, width: 132, flagWidth: 100, flagHeight: 96, sleeveHeight: 10, notchDepth: 18 },
+  pennantFile: {
+    left: -16,
+    top: -16,
+    width: 132,
+    flagWidth: 100,
+    flagHeight: 96,
+    sleeveHeight: 10,
+    notchDepth: 18,
+  },
   nameFontSize: 22, // shrunk to fit if the name is too long for the flag
   nameSidePaddingUnits: 4, // kept clear between the name and each side of the flag
   titleCharacterWidthEm: 0.34, // a letter's average width in the title font, measured from "Basketball" on its flag
@@ -345,10 +390,25 @@ export const POLE_FLAG = {
   poleSource: (toolName) => `/scrapbook/banners/flag-pole-${toolName}.svg`, // "pen" or "pencil"
   flagSource: (color) => `/scrapbook/banners/pole-flag-${color}.svg`,
   // the pole runs down x = 0 from its knob, centred on (0, 0), to poleLength
-  poleFile: { left: -10.5, top: -12.5, width: 21, height: 340.5, knobRadius: 4.5, poleLength: 320 },
+  poleFile: {
+    left: -10.5,
+    top: -12.5,
+    width: 21,
+    height: 340.5,
+    knobRadius: 4.5,
+    poleLength: 320,
+  },
   // the flag's own box starts at (0, 0) inside the file's viewBox, which has room for its shadow;
   // its sleeve (the left sleeveWidth) wraps the pole
-  flagFile: { left: -16, top: -16, width: 102, flagWidth: 70, flagHeight: 280, sleeveWidth: 10, notchDepth: 30 },
+  flagFile: {
+    left: -16,
+    top: -16,
+    width: 102,
+    flagWidth: 70,
+    flagHeight: 280,
+    sleeveWidth: 10,
+    notchDepth: 30,
+  },
   flagTopBelowKnob: 6, // in pole-file units: the gap between the knob's bottom and the flag's top
   nameFontSizeToFlagWidth: 0.42, // the name's font size ÷ the flag's width on the page, before shrinking to fit
   nameEndPaddingShare: 0.06, // of the flag's writing length, kept clear at each end of the name
@@ -363,7 +423,15 @@ export const SIDE_FLAG = {
   flagSource: (color) => `/scrapbook/banners/side-flag-${color}.svg`,
   // the flag's own box starts at (0, 0) inside the file's viewBox, which has room for its shadow;
   // its sleeve (the left sleeveWidth) wraps the pole
-  flagFile: { left: -16, top: -16, width: 172, flagWidth: 140, flagHeight: 72, sleeveWidth: 10, notchDepth: 26 },
+  flagFile: {
+    left: -16,
+    top: -16,
+    width: 172,
+    flagWidth: 140,
+    flagHeight: 72,
+    sleeveWidth: 10,
+    notchDepth: 26,
+  },
   nameFontSizeToFlagHeight: 0.4, // the name's font size ÷ the flag's height on the page, before shrinking to fit
   nameSidePaddingShare: 0.06, // of the flag's writing width, kept clear at each side of the name
 };
@@ -376,7 +444,16 @@ export const SIDE_FLAG = {
 export const HANGING_FLAG = {
   flagSource: (color) => `/scrapbook/banners/hanging-flag-${color}.svg`,
   // the flag's own box starts at (0, 0) inside the file's viewBox, which has room for its shadow
-  flagFile: { left: -16, top: -16, width: 102, height: 312, flagWidth: 70, flagHeight: 280, foldHeight: 7, notchDepth: 30 },
+  flagFile: {
+    left: -16,
+    top: -16,
+    width: 102,
+    height: 312,
+    flagWidth: 70,
+    flagHeight: 280,
+    foldHeight: 7,
+    notchDepth: 30,
+  },
   // the fold rises no further above the page than this, so it stays inside the cover's border
   maxFoldAbovePageUnits: COVER_OVERHANG_UNITS - 2,
   nameFontSizeToFlagWidth: 0.42, // the name's font size ÷ the flag's width on the page, before shrinking to fit
@@ -417,34 +494,29 @@ export const DRAPE_BANNER = {
   baselineShiftEm: 0.36, // moves the text down off the centreline so its letters sit centred on it
 };
 
-// ---------------------------------------------------------------- Education page banners
-// Two curved paper bands crossing at opposite angles, made only for the Education page
-// (ONE_OFF_BANNERS in scripts/scrapbook-assets/constants.mjs: change both together).
-// (x, y): where the band's centreline starts (its left end), in page units; the centreline then runs
-// length across and rises by rise, sagging sag below the straight line in the middle. fileViewBox is the file's, measured from that same start.
-// textOffsetPercent: where along the centreline the text is centred, kept clear of the other band.
-const EDUCATION_BANNER_FOLDER = "/scrapbook/banners";
-// Added to the file addresses: bump it after rebuilding these banners, so pages already open
+// ---------------------------------------------------------------- Education page banner
+// One ribbon folded into a Z, drawn in pen with no paper, made only for the Education page
+// (DRAWN_DOUBLE_BANNER in scripts/scrapbook-assets/constants.mjs: change both together). The top band
+// holds "Northeastern" and turns down through a fold at its right end into the bottom band holding
+// "University". File units are page units. Each band's left and top are measured from the top
+// band's top-left corner, the file's (0, 0), as is fileViewBox.
+// (x, y): where that corner sits on the page; the ribbon is 310 wide, so x 45 centres it.
+// Added to the file address: bump it after rebuilding the banner, so pages already open
 // (and the browser's image cache) fetch the new art instead of showing the old one.
-const EDUCATION_BANNER_ART_VERSION = 5;
-export const EDUCATION_BANNERS = {
-  // rises across the whole page; its flat ends sit on both page sides. Drawn on top.
-  northeastern: {
-    text: "Northeastern",
-    source: `${EDUCATION_BANNER_FOLDER}/education-northeastern.svg?v=${EDUCATION_BANNER_ART_VERSION}`,
-    fileViewBox: { left: -16, top: -87, width: 432, height: 147 },
-    x: 0, y: 80, length: PAGE_WIDTH_UNITS, rise: 40, sag: 32, // right end's top edge about 11 below the page top
-    textOffsetPercent: 42, fontSize: 30, font: "school",
-  },
-  // starts hidden under the red band and falls to the right page side
-  university: {
-    text: "University",
-    source: `${EDUCATION_BANNER_FOLDER}/education-university.svg?v=${EDUCATION_BANNER_ART_VERSION}`,
-    fileViewBox: { left: -16, top: -41, width: 332, height: 133 },
-    // starts on the red band's centreline, so its end is covered: at x 100 that's 0.75 × sag − rise / 4 = 14 below the red's start
-    x: 100, y: 94, length: 300, rise: -45, sag: 26,
-    textOffsetPercent: 70, fontSize: 24, font: "school",
-  },
+const EDUCATION_BANNER_ART_VERSION = 2;
+export const EDUCATION_DOUBLE_BANNER = {
+  source: `/scrapbook/banners/education-double-drawn.svg?v=${EDUCATION_BANNER_ART_VERSION}`,
+  fileViewBox: { left: -8, top: -24, width: 326, height: 164 }, // the drawing's bounds plus its 8 margin
+  fileBandHeight: 48,
+  bands: [
+    { text: "Northeastern", left: 0, top: 0, length: 210 },
+    { text: "University", left: 110, top: 68, length: 200 }, // top: the band height plus the 20 gap the fold crosses
+  ],
+  x: 45,
+  y: 30, // the top flap reaches 16 above y and the bottom one 16 below the bottom band, to y 162
+  fontSize: 26,
+  font: "text",
+  fontWeight: FONT_WEIGHTS.extraBold, // Corethan Extra Bold, like the other easy-read headings
 };
 
 // ---------------------------------------------------------------- arrow note
@@ -460,6 +532,23 @@ export const ARROW_NOTE = {
   fileAdhesiveWidth: 26, // the sticky strip at the tail: no text over it
   filePointLength: 30, // the point: no text over it either
   fontSizeToNoteHeight: 0.55,
+};
+
+// ---------------------------------------------------------------- strip note
+// A plain rectangle of sticky-note paper (public/scrapbook/notes/strip-note/{color}-{length}.svg)
+// with one short line written on it. The art is made at several lengths at one height (STRIP_NOTE
+// in scripts/scrapbook-assets/constants.mjs: change both together); a strip uses the file whose
+// proportions are closest to its own and stretches it only by the small remainder, so the outline
+// never looks squashed. Each note runs from (0, 0) to (length, fileNoteHeight) inside a viewBox
+// with filePadding on every side for the shadow.
+export const STRIP_NOTE = {
+  source: (color, length) =>
+    `/scrapbook/notes/strip-note/${color}-${length}.svg`,
+  fileLengths: [192, 256, 320, 384, 448, 512, 576],
+  fileNoteHeight: 64,
+  filePadding: 22,
+  fileAdhesiveWidth: 26, // the sticky strip at the left end: no text over it
+  fontSizeToNoteHeight: 0.55, // like the arrow notes
 };
 
 // ---------------------------------------------------------------- pictures
@@ -483,6 +572,8 @@ export const NAMEPLATE = {
 };
 // A handwritten note under the nameplate, with an arrow pointing up at the email line.
 export const IF_FOUND_NOTE_TEXT = "if found, contact me";
+// A handwritten caption under the About me photo, with an arrow pointing right at the (unheaded) Skills box.
+export const SKILLS_CAPTION_TEXT = "skills";
 
 export const PROFILE_PHOTO_SOURCE = `${HOME_PICTURE_FOLDER}/Ryan%20Chang%20photo.png`;
 export const PROFILE_PHOTO_HOVER_CAPTION = ""; // shown when the photo is hovered; "" shows nothing
@@ -496,7 +587,10 @@ export const DOODLE_GRAY_FILTER = "grayscale(1) opacity(0.55)";
 // the whole clip, drawn behind the photo, and its front loop, drawn on top.
 const CONNECTOR_FOLDER = "/scrapbook/connectors";
 export const CONNECTOR_SOURCES = {
-  paperClip: (finish) => ({ source: `${CONNECTOR_FOLDER}/paper-clip/${finish}.svg`, frontSource: `${CONNECTOR_FOLDER}/paper-clip/${finish}-front.svg` }),
+  paperClip: (finish) => ({
+    source: `${CONNECTOR_FOLDER}/paper-clip/${finish}.svg`,
+    frontSource: `${CONNECTOR_FOLDER}/paper-clip/${finish}-front.svg`,
+  }),
   tape: (style) => ({ source: `${CONNECTOR_FOLDER}/tape/${style}-short.svg` }),
   pushpin: () => ({ source: `${CONNECTOR_FOLDER}/pushpin.svg` }),
 };
@@ -504,9 +598,30 @@ export const CONNECTOR_SOURCES = {
 // centered: x is measured from the photo's centre instead.
 // heightRatio: the image's height over its width (from its viewBox).
 export const CONNECTOR_PLACEMENT = {
-  paperClip: { width: 24, x: 16, y: -30, rotation: -6, centered: false, heightRatio: 190 / 100 }, // sits high, mostly above the photo
-  tape: { width: 66, x: -33, y: -17, rotation: -4, centered: true, heightRatio: 86 / 140 },
-  pushpin: { width: 30, x: -15, y: -16, rotation: 0, centered: true, heightRatio: 1 },
+  paperClip: {
+    width: 24,
+    x: 16,
+    y: -30,
+    rotation: -6,
+    centered: false,
+    heightRatio: 190 / 100,
+  }, // sits high, mostly above the photo
+  tape: {
+    width: 66,
+    x: -33,
+    y: -17,
+    rotation: -4,
+    centered: true,
+    heightRatio: 86 / 140,
+  },
+  pushpin: {
+    width: 30,
+    x: -15,
+    y: -16,
+    rotation: 0,
+    centered: true,
+    heightRatio: 1,
+  },
 };
 
 // ---------------------------------------------------------------- work card borders
@@ -525,8 +640,15 @@ export const WORK_CARD_BORDER = {
 // The sticky-note art is a 300-unit square of paper at (25, 25) inside a
 // 360 × 380 image (the rest is room for its shadow). Stickies crop the art to
 // just the paper square: these are the background size and position that do it.
-const STICKY_ART = { viewWidth: 360, viewHeight: 380, paperOffset: 25, paperSize: 300 };
-export const STICKY_NOTE_SOURCES = ["yellow", "pink", "blue", "mint"].map((color) => `/scrapbook/notes/sticky-note/${color}.svg`);
+const STICKY_ART = {
+  viewWidth: 360,
+  viewHeight: 380,
+  paperOffset: 25,
+  paperSize: 300,
+};
+export const STICKY_NOTE_SOURCES = ["yellow", "pink", "blue", "mint"].map(
+  (color) => `/scrapbook/notes/sticky-note/${color}.svg`,
+);
 const STICKY_BACKGROUND_SIZE = `${(STICKY_ART.viewWidth / STICKY_ART.paperSize) * 100}% ${(STICKY_ART.viewHeight / STICKY_ART.paperSize) * 100}%`;
 const STICKY_BACKGROUND_POSITION = `${(STICKY_ART.paperOffset / (STICKY_ART.viewWidth - STICKY_ART.paperSize)) * 100}% ${(STICKY_ART.paperOffset / (STICKY_ART.viewHeight - STICKY_ART.paperSize)) * 100}%`;
 export const STICKY_FLIP = {
@@ -579,6 +701,22 @@ export const EXPANDABLE_PHOTO = {
   maximumGrownHeightUnits: 460, // a tall photo grows less, so it stays on the page
 };
 
+// ---------------------------------------------------------------- timeline captions
+// The writing beside each photo on the Education and Work timelines (pages 4 and 6), centred
+// on the photo's middle. Fonts are PAGE_FONTS keys.
+export const TIMELINE_CAPTION = {
+  gapUnits: 12, // between a photo's edge and its caption
+  pageMarginUnits: 10, // between a caption and the page's edge
+  // Education: a one-liner in bold print
+  blurbFont: "textExtraBold",
+  blurbFontSize: 24,
+  // Work: the role in bold, its dates underneath in plain text
+  roleFont: "textExtraBold",
+  roleFontSize: 18,
+  dateFont: "text",
+  dateFontSize: 15,
+};
+
 // ---------------------------------------------------------------- activities
 // Stops on the Education timeline (page 4). Each photo flips over to a card
 // with the details below. A null photo source shows a placeholder; empty
@@ -592,15 +730,65 @@ export const ACTIVITIES = [
     name: "Oasis Coding Club",
     hoverCaption: "Oasis Coding Club",
     date: "Fall 2025",
+    blurb: "Built my first full-stack app with a team",
     photoSource: `${EDUCATION_PICTURE_FOLDER}/oasis.jpg`,
-    backPhotoSource: null,
-    links: [{ label: "github", href: "https://github.com/Oasis-NEU/f25-group-11" }],
-    bullets: PLACEHOLDER_BULLETS,
-    tech: PLACEHOLDER_TECH,
+    backPhotoSource: `${EDUCATION_PICTURE_FOLDER}/oasis.jpg`,
+    links: [
+      { label: "github", href: "https://github.com/Oasis-NEU/f25-group-11" },
+    ],
+    bullets: [
+      "Created Healthy Huskies in a team of 5",
+      "Presented product at demo day",
+    ],
+    tech: ["React", "JavaScript", "HTML", "TailwindCSS", "Supabase"],
   },
-  { id: "aces", caption: "ACES", name: "Alliance of Civically Engaged Students", hoverCaption: "Alliance of Civically Engaged Students", date: "Date", photoSource: `${EDUCATION_PICTURE_FOLDER}/aces.png`, backPhotoSource: null, links: [], bullets: PLACEHOLDER_BULLETS, tech: PLACEHOLDER_TECH },
-  { id: "intervarsity", caption: "InterVarsity", name: "InterVarsity", hoverCaption: "InterVarsity", date: "Date", photoSource: `${EDUCATION_PICTURE_FOLDER}/intervarsity.jpg`, photoFit: "contain", backPhotoSource: null, links: [], bullets: PLACEHOLDER_BULLETS, tech: [] },
-  { id: "forge", caption: "Forge", name: "Forge Engineering Club", hoverCaption: "Forge Engineering Club", date: "Date", photoSource: `${EDUCATION_PICTURE_FOLDER}/forge.jpg`, backPhotoSource: null, links: [], bullets: PLACEHOLDER_BULLETS, tech: PLACEHOLDER_TECH },
+  {
+    id: "aces",
+    caption: "ACES",
+    name: "Alliance of Civically Engaged Students",
+    hoverCaption: "Alliance of Civically Engaged Students",
+    date: "Fall 2025 - Present",
+    blurb: "Tutor and volunteer with the community",
+    photoSource: `${EDUCATION_PICTURE_FOLDER}/aces.png`,
+    backPhotoSource: `${EDUCATION_PICTURE_FOLDER}/aces team 1.jpg`,
+    links: [],
+    bullets: [
+      "Tutored subjects such as Math, Physics, and more to high schoolers in Boston",
+      "Mentored team of 9 underclassmen in civic action",
+    ],
+    tech: ["Leadership", "Community Service"],
+  },
+  {
+    id: "intervarsity",
+    caption: "InterVarsity",
+    name: "InterVarsity",
+    hoverCaption: "InterVarsity",
+    date: "Fall 2025 - Present",
+    blurb: "Learn more about the Word",
+    photoSource: `${EDUCATION_PICTURE_FOLDER}/intervarsity.jpg`,
+    photoFit: "contain",
+    backPhotoSource: `${EDUCATION_PICTURE_FOLDER}/intervarsity fall con.jpg`,
+    links: [],
+    bullets: ["Met some great people and learned a lot about faith"],
+    tech: ["Community", "Faith"],
+  },
+  {
+    id: "forge",
+    caption: "Forge",
+    name: "Forge Engineering Club",
+    hoverCaption: "Forge Engineering Club",
+    date: "Fall 2026 - Present",
+    blurb: "Led my own software team",
+    photoSource: `${EDUCATION_PICTURE_FOLDER}/forge.jpg`,
+    backPhotoSource: `${EDUCATION_PICTURE_FOLDER}/forge showcase.png`,
+    links: [],
+    bullets: [
+      "Led team of 6 members to create semester long web project",
+      "Led technical workshops to 30+ members",
+      "Mentored 4 software teams through design reviews, giving code feedback for semester-long projects.",
+    ],
+    tech: ["Git", "REST APIs", "AWS"],
+  },
 ];
 
 // ---------------------------------------------------------------- work experience
@@ -615,7 +803,11 @@ export const WORK_EXPERIENCE = [
   {
     id: "ibm",
     // top card on the page: a bigger clip that sticks up over the page's top edge
-    connector: { type: "paperClip", variant: "steel", placement: { width: 44, y: -60 } },
+    connector: {
+      type: "paperClip",
+      variant: "steel",
+      placement: { width: 44, y: -60 },
+    },
     caption: "IBM",
     name: "IBM",
     hoverCaption: "IBM",
@@ -697,7 +889,9 @@ export const WORK_EXPERIENCE = [
     date: "Jan 2027 – May 2027",
     photoSource: `${WORK_PICTURE_FOLDER}/vestmark.webp`,
     links: [],
-    bullets: ["Will develop Portfolio Trading, Proposal Generation, and Investor Portal using Java, Python, and SQL."],
+    bullets: [
+      "Will develop Portfolio Trading, Proposal Generation, and Investor Portal using Java, Python, and SQL.",
+    ],
     tech: ["Java", "Python", "SQL"],
   },
 ];
@@ -714,8 +908,13 @@ export const PROJECTS = [
     title: "NU Meal Exchange",
     hoverCaption: "Northeastern Meal Exchange",
     imageSource: `${PROJECT_PICTURE_FOLDER}/NUMealExchange.png`,
-    links: [{ label: "demo", href: "https://northeasternmealexchange.vercel.app/" }],
-    bullets: ["A Northeastern meal exchange site to reduce food waste.", "Lets students exchange their meal swipes and dining dollars."],
+    links: [
+      { label: "demo", href: "https://northeasternmealexchange.vercel.app/" },
+    ],
+    bullets: [
+      "A Northeastern meal exchange site to reduce food waste.",
+      "Lets students exchange their meal swipes and dining dollars.",
+    ],
     tech: ["Python", "Flask", "JavaScript", "Supabase"],
   },
   {
@@ -724,7 +923,10 @@ export const PROJECTS = [
     hoverCaption: "Flow Board",
     imageSource: `${PROJECT_PICTURE_FOLDER}/Flow_board.png`,
     links: [{ label: "demo", href: "https://flow-board-home.vercel.app/" }],
-    bullets: ["A comprehensive task planning website for assignments.", "Organizes tasks with labels, due dates, tags, and categories."],
+    bullets: [
+      "A comprehensive task planning website for assignments.",
+      "Organizes tasks with labels, due dates, tags, and categories.",
+    ],
     tech: ["TypeScript", "TailwindCSS", "MaterialUI", "PostgreSQL"],
   },
   {
@@ -732,8 +934,13 @@ export const PROJECTS = [
     title: "Healthy Huskies",
     hoverCaption: "Healthy Huskies",
     imageSource: `${PROJECT_PICTURE_FOLDER}/husky.png`,
-    links: [{ label: "github", href: "https://github.com/Oasis-NEU/f25-group-11" }],
-    bullets: ["A nutritional tracking app integrating the Northeastern dining API.", "Tracks and saves calories and other nutritional data."],
+    links: [
+      { label: "github", href: "https://github.com/Oasis-NEU/f25-group-11" },
+    ],
+    bullets: [
+      "A nutritional tracking app integrating the Northeastern dining API.",
+      "Tracks and saves calories and other nutritional data.",
+    ],
     tech: ["React", "TailwindCSS", "Supabase"],
   },
   {
@@ -741,8 +948,13 @@ export const PROJECTS = [
     title: "EcoVision",
     hoverCaption: "EcoVision",
     imageSource: `${PROJECT_PICTURE_FOLDER}/Home-Page.png`,
-    links: [{ label: "demo", href: "https://devpost.com/software/mata-2zoh1e" }],
-    bullets: ["A mobile app that uses AI to verify and reward users for sustainable activities.", "Makes environmental responsibility fun and engaging."],
+    links: [
+      { label: "demo", href: "https://devpost.com/software/mata-2zoh1e" },
+    ],
+    bullets: [
+      "A mobile app that uses AI to verify and reward users for sustainable activities.",
+      "Makes environmental responsibility fun and engaging.",
+    ],
     tech: ["React Native", "OpenAI", "Firebase"],
   },
   {
@@ -750,8 +962,16 @@ export const PROJECTS = [
     title: "LSTM Stock Predictor",
     hoverCaption: "LSTM Stock Predictor",
     imageSource: `${PROJECT_PICTURE_FOLDER}/stock_prices.png`,
-    links: [{ label: "github", href: "https://github.com/ryanjchang/LSTM-stock-price-predictor" }],
-    bullets: ["Long short-term memory stock price predictor using time series data.", "Trained on 5 years of Microsoft stock prices."],
+    links: [
+      {
+        label: "github",
+        href: "https://github.com/ryanjchang/LSTM-stock-price-predictor",
+      },
+    ],
+    bullets: [
+      "Long short-term memory stock price predictor using time series data.",
+      "Trained on 5 years of Microsoft stock prices.",
+    ],
     tech: ["Python", "TensorFlow", "Sklearn"],
   },
   {
@@ -772,17 +992,24 @@ export const PROJECTS = [
     title: "Fish Fish Game",
     hoverCaption: "Fish Fish Game",
     imageSource: `${PROJECT_PICTURE_FOLDER}/fishing-boat.png`,
-    links: [{ label: "demo", href: "https://razzxx.itch.io/fish-fish-clicker" }],
-    bullets: ["A clicker game with upgrades, purchasable items, abilities, and a save/load system.", "Custom 2D pixel art and custom music soundtrack."],
+    links: [
+      { label: "demo", href: "https://razzxx.itch.io/fish-fish-clicker" },
+    ],
+    bullets: [
+      "A clicker game with upgrades, purchasable items, abilities, and a save/load system.",
+      "Custom 2D pixel art and custom music soundtrack.",
+    ],
     tech: ["C#", "Unity", "Paint.net"],
   },
   {
     id: "cook-your-books",
-    title: "CookYourBooks",
+    title: "Cook Your Books",
     hoverCaption: "CookYourBooks",
     imageSource: `${PROJECT_PICTURE_FOLDER}/CookYourBooks.png`,
-    links: [{ label: "demo", href: "https://www.youtube.com/watch?v=LUKbz8nbTiQ" }],
-    bullets: ["GUI and CLI allowing users to upload, scale, and edit recipes."],
+    links: [
+      { label: "demo", href: "https://www.youtube.com/watch?v=LUKbz8nbTiQ" },
+    ],
+    bullets: ["Recipe app with GUI and CLI allowing users to upload, scale, and edit recipes."],
     tech: ["Java", "JavaFX"],
   },
   {
@@ -791,7 +1018,10 @@ export const PROJECTS = [
     hoverCaption: "CS50 AI Projects",
     imageSource: `${PROJECT_PICTURE_FOLDER}/CS50AI.png`,
     links: [{ label: "github", href: "https://github.com/ryanjchang/CS50AI" }],
-    bullets: ["Harvard's CS50 AI: 7 weeks of projects.", "Search algorithms, optimization, machine learning, probability, neural networks, and natural language processing."],
+    bullets: [
+      "Harvard's CS50 AI: 7 weeks of projects.",
+      "Search algorithms, optimization, machine learning, probability, neural networks, and natural language processing.",
+    ],
     tech: ["Python", "TensorFlow", "OpenCV", "NLTK", "Sk-learn"],
   },
   {
@@ -800,7 +1030,10 @@ export const PROJECTS = [
     hoverCaption: "CS50 Projects",
     imageSource: `${PROJECT_PICTURE_FOLDER}/CS50.jpg`,
     links: [{ label: "github", href: "https://github.com/ryanjchang/CS50" }],
-    bullets: ["Harvard's CS50: 10 weeks of projects.", "Image manipulation, navigating databases, and building full-stack websites."],
+    bullets: [
+      "Harvard's CS50: 10 weeks of projects.",
+      "Image manipulation, navigating databases, and building full-stack websites.",
+    ],
     tech: ["C", "Python", "JavaScript", "HTML", "CSS", "SQL"],
   },
 ];
@@ -814,12 +1047,16 @@ export const PROJECTS = [
 // "" shows nothing). A picture is looked up by its file name without the extension, dashes
 // turned to camelCase: "junior-team-photo.jpg" → pictures.juniorTeamPhoto, which is
 // { source, hoverCaption }.
-const camelCaseFromDashed = (dashedName) => dashedName.replace(/-(\w)/g, (_, letter) => letter.toUpperCase());
+const camelCaseFromDashed = (dashedName) =>
+  dashedName.replace(/-(\w)/g, (_, letter) => letter.toUpperCase());
 const hobbyPictures = (folderName, hoverCaptionsByFileName) =>
   Object.fromEntries(
     Object.entries(hoverCaptionsByFileName).map(([fileName, hoverCaption]) => [
       camelCaseFromDashed(fileName.replace(/\.\w+$/, "")),
-      { source: `${HOBBY_PICTURE_FOLDER}/${folderName}/${fileName}`, hoverCaption },
+      {
+        source: `${HOBBY_PICTURE_FOLDER}/${folderName}/${fileName}`,
+        hoverCaption,
+      },
     ]),
   );
 
@@ -857,7 +1094,7 @@ export const HOBBIES = {
       "hawaii-turtle.jpg": "Hawaii",
       "maine-waterfall.jpg": "Maine",
       "spain-sagrada-familia.jpg": "Barcelona, Spain - La Sagrada Familia",
-      "san-diego-sunset.jpg": "San Diego",
+      "san-diego-sunset.jpg": "San Diego, California",
       "rome-colosseum.jpg": "Rome, Italy - The Colosseum",
     }),
   },
@@ -890,14 +1127,15 @@ export const HOBBIES = {
 };
 
 // ---------------------------------------------------------------- work page
-export const WORK_TITLE = "Experience"; // between rows of bubbles (BUBBLE_TITLE); the tab still says Work
+export const WORK_TITLE = "Experience"; // between two drawn lines (LINE_TITLE); the tab still says Work
 
 // ---------------------------------------------------------------- projects page
 export const PROJECTS_TITLE = "Projects"; // hung on the bunting, one letter per flag
 export const MORE_PROJECTS_NOTE_TEXT = "Development in progress..."; // under the last tickets, on page 10
 export const MORE_TO_COME_NOTE_TEXT = "more to come!"; // in cursive on the inside back cover
-export const WORK_INTRO_TEXT = "I'm looking for summer internships anywhere in the U.S! Open to software engineering, data science, and product management.";
-export const VINE_DIVIDER_SOURCE = "/scrapbook/dividers/pen-vine.svg";
+export const WORK_INTRO_TEXT =
+  "I'm looking for summer internships anywhere in the U.S! Open to software engineering, data science, and product management.";
+export const DOTS_DIVIDER_SOURCE = "/scrapbook/dividers/pen-dots.svg";
 
 // ---------------------------------------------------------------- to-do list
 // The checklist on the Work page (page 5). done: true draws a check mark.
@@ -909,22 +1147,33 @@ export const TODO_LIST = [
 // ---------------------------------------------------------------- education
 export const EDUCATION = {
   school: "Northeastern University",
+  schoolLines: "Northeastern\nUniversity", // on the Education page's rounded name card, one word a line
   location: "Boston, MA",
   graduation: "May 2029",
   degree: "B.S. Computer Science & Mathematics",
   honors: "John Martinson Honors College",
   gpa: "GPA: 3.98 / 4.0",
-  // shorter versions for the arrow notes on the Education page
-  shortDegree: "CS & Math",
-  shortGpa: "GPA: 3.98",
+  // shorter versions for the paper strips on the Education page (which also show graduation and honors)
+  stripDegree: "Computer Science & Math",
+  stripGpa: "GPA: 3.98",
 };
 
 // ---------------------------------------------------------------- skills
 // Rows of the Skills table on the About me page.
 export const SKILL_GROUPS = [
-  { label: "Languages & Markup", value: "Python, Java, SQL, JavaScript, TypeScript, HTML, CSS, C#" },
-  { label: "Frameworks & Libraries", value: "React, Next.js, Node.js, Flask, FastAPI, Pandas, NumPy" },
-  { label: "Tools & Technologies", value: "PostgreSQL, AWS, GCP, Azure, Supabase, Docker, Git, CI/CD, REST APIs, Claude Code" },
+  {
+    label: "Languages & Markup",
+    value: "Python, Java, SQL, JavaScript, TypeScript, HTML, CSS, C#",
+  },
+  {
+    label: "Frameworks & Libraries",
+    value: "React, Next.js, Node.js, Flask, FastAPI, Pandas, NumPy",
+  },
+  {
+    label: "Tools & Technologies",
+    value:
+      "PostgreSQL, AWS, GCP, Azure, Supabase, Docker, Git, CI/CD, REST APIs, Claude Code",
+  },
 ];
 
 // ---------------------------------------------------------------- colours
@@ -962,6 +1211,7 @@ export const COLORS = {
   computerScience: "#bfe3ff",
   math: "#ffb3b3",
   tape: "rgba(250, 244, 160, 0.9)",
+  tapeRed: "rgba(190, 74, 74, 0.82)", // a muted, see-through school red: the tape holding up the Education name card
   mutedNote: "#6b6258",
 
   nameplateInk: "#6b706c", // printed grey heading and link text
@@ -976,7 +1226,7 @@ export const COLORS = {
   textBoxHoverText: "#000000", // a hoverable table row under the pointer
   bannerText: "#ffffff", // writing on the red and black draping banners
   arrowNoteInk: "#2c3c6b", // navy, like the sticky-note outline (Image-Generation-Guidelines.md)
-  captionGray: "#8a8278", // side captions beside arrows
+  captionGray: "#8a8278", // side captions beside arrows and timeline photos, and the timeline string
   ticketPaper: "#fbf5e4", // the project tickets' cream card
   ticketName: "#2c3c6b", // a project's name on its ticket stub, in navy ink
   ticketPhotoBackground: "#ffffff", // around a screenshot that doesn't fill its box
@@ -1036,11 +1286,16 @@ export const COURSEWORK = [
     id: "math",
     label: "Math",
     color: COLORS.math,
-    courses: ["Probability and Statistics", "Calculus III", "Differential Equations", "Linear Algebra"],
+    courses: [
+      "Probability and Statistics",
+      "Calculus III",
+      "Differential Equations",
+      "Linear Algebra",
+    ],
   },
 ];
 export const COURSEWORK_PREVIEW = {
-  courseCount: 3,
+  courseCount: 5, // a box with no more courses than this shows no "more" arrow (Math has 4)
   moreLabel: "and more!",
   // Opened (clicked), a box lists every course, laid out this wide (page units, before it is
   // scaled up to EXPANDABLE_TEXT_BOX.grownWidthUnits) and as tall as the list needs.
@@ -1144,7 +1399,9 @@ export const PAGE_LAYOUT_UNITS = {
   nameplateLinkLift: 5, // how far text sits above its line
   nameplateLinkIndent: 8,
   textBoxPadding: 14,
+  roundedTextBoxRadius: 14, // corner radius of a text box with isRounded (the Education name card)
   textBoxHeadingFontSize: 20,
+  aboutMeHeadingFontSize: 28, // the About me box's heading, larger than other text box headings
   textBoxHeadingMarginBottom: 6,
   textBoxBodyFontSize: 19,
   textBoxShadowOffsetY: 3,
@@ -1155,8 +1412,8 @@ export const PAGE_LAYOUT_UNITS = {
   textBoxTableCellPaddingX: 7,
   textBoxTableCellPaddingY: 5,
   textBoxTableRuleWidth: 1,
-  textBoxStackedLabelFontSize: 12, // stacked table: label above value, for narrow cards
-  textBoxStackedValueFontSize: 11,
+  textBoxStackedLabelFontSize: 14, // stacked table: label above value, for narrow cards
+  textBoxStackedValueFontSize: 13,
   textBoxStackedRowPaddingY: 3,
   textBoxStackedLabelGap: 2, // between a label and the rule under it, and that rule and the value
   photoPlaceholderFontSize: 22,
@@ -1173,6 +1430,9 @@ export const PAGE_LAYOUT_UNITS = {
   compactChecklistBoxSize: 11,
   compactChecklistBoxColumnWidth: 20,
   compactChecklistRowPaddingY: 3,
+  // a bulleted list (isBulletedList): a round ink dot in place of each checkbox
+  checklistBulletSize: 6,
+  compactChecklistBulletSize: 5,
   textBoxTabPaddingX: 10, // a heading written on a coloured tab
   textBoxTabRotation: -2, // degrees
   textBoxMoreFontSize: 17, // "and more!" under a shortened list
@@ -1196,7 +1456,6 @@ export const PAGE_LAYOUT_UNITS = {
   flipBackTechGap: 14, // between tags
   flipBackTechStemHeight: 12, // from the top line down to a tag
   flipBackTechDotSize: 5,
-  flipBackTechIndent: 10, // room for the trunk when the tags take more than one row
   stickyFrontTitleSizePercent: 13, // name on a sticky's front, as a share of the sticky's width (scales as it grows)
   stickyFrontPaddingPercent: 10,
   stickyBackPadding: 30,
@@ -1218,7 +1477,8 @@ export const PAGE_LAYOUT_UNITS = {
 export const TEXT_BOX_ROW_HOVER_DURATION_MS = 150;
 
 // ---------------------------------------------------------------- CSS custom properties
-const kebabCase = (name) => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+const kebabCase = (name) =>
+  name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 
 export const NOTEBOOK_CSS_VARIABLES = {
   "--notebook-shadow-rgb": SHADOW_RGB,
@@ -1241,11 +1501,37 @@ export const NOTEBOOK_CSS_VARIABLES = {
   "--hover-caption-fade-duration": `${HOVER_CAPTION.fadeDurationMs}ms`,
   "--text-box-row-hover-duration": `${TEXT_BOX_ROW_HOVER_DURATION_MS}ms`,
   "--contact-letter-message-rows": CONTACT_LETTER.messageRowCount,
-  "--contact-letter-send-arrow-width-to-length": CONTACT_LETTER.sendArrowWidthToLength,
+  "--contact-letter-send-arrow-width-to-length":
+    CONTACT_LETTER.sendArrowWidthToLength,
   "--cover-contact-shadow": `0 ${COVER_CONTACT_SHADOW.offsetYPx}px ${COVER_CONTACT_SHADOW.blurPx}px rgba(${SHADOW_RGB}, ${COVER_CONTACT_SHADOW.opacity})`,
-  ...Object.fromEntries(Object.entries(FONT_FAMILIES).map(([name, value]) => [`--font-${kebabCase(name)}`, value])),
-  ...Object.fromEntries(Object.entries(FONT_WEIGHTS).map(([name, value]) => [`--font-weight-${kebabCase(name)}`, value])),
-  ...Object.fromEntries(Object.entries(COLORS).map(([name, value]) => [`--color-${kebabCase(name)}`, value])),
-  ...Object.fromEntries(Object.entries(LAYOUT).map(([name, value]) => [`--layout-${kebabCase(name)}`, value])),
-  ...Object.fromEntries(Object.entries(PAGE_LAYOUT_UNITS).map(([name, value]) => [`--page-${kebabCase(name)}`, value])),
+  ...Object.fromEntries(
+    Object.entries(FONT_FAMILIES).map(([name, value]) => [
+      `--font-${kebabCase(name)}`,
+      value,
+    ]),
+  ),
+  ...Object.fromEntries(
+    Object.entries(FONT_WEIGHTS).map(([name, value]) => [
+      `--font-weight-${kebabCase(name)}`,
+      value,
+    ]),
+  ),
+  ...Object.fromEntries(
+    Object.entries(COLORS).map(([name, value]) => [
+      `--color-${kebabCase(name)}`,
+      value,
+    ]),
+  ),
+  ...Object.fromEntries(
+    Object.entries(LAYOUT).map(([name, value]) => [
+      `--layout-${kebabCase(name)}`,
+      value,
+    ]),
+  ),
+  ...Object.fromEntries(
+    Object.entries(PAGE_LAYOUT_UNITS).map(([name, value]) => [
+      `--page-${kebabCase(name)}`,
+      value,
+    ]),
+  ),
 };

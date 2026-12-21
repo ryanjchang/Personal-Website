@@ -84,6 +84,426 @@
     "group": "Notes"
   },
   {
+    "name": "notes/arrow-note/periwinkle",
+    "file": "notes/arrow-note/periwinkle.svg",
+    "width": 344,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/arrow-note/blush",
+    "file": "notes/arrow-note/blush.svg",
+    "width": 344,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/arrow-note/sage",
+    "file": "notes/arrow-note/sage.svg",
+    "width": 344,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/arrow-note/gray",
+    "file": "notes/arrow-note/gray.svg",
+    "width": 344,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/yellow-192",
+    "file": "notes/strip-note/yellow-192.svg",
+    "width": 236,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/yellow-256",
+    "file": "notes/strip-note/yellow-256.svg",
+    "width": 300,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/yellow-320",
+    "file": "notes/strip-note/yellow-320.svg",
+    "width": 364,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/yellow-384",
+    "file": "notes/strip-note/yellow-384.svg",
+    "width": 428,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/yellow-448",
+    "file": "notes/strip-note/yellow-448.svg",
+    "width": 492,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/yellow-512",
+    "file": "notes/strip-note/yellow-512.svg",
+    "width": 556,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/yellow-576",
+    "file": "notes/strip-note/yellow-576.svg",
+    "width": 620,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/pink-192",
+    "file": "notes/strip-note/pink-192.svg",
+    "width": 236,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/pink-256",
+    "file": "notes/strip-note/pink-256.svg",
+    "width": 300,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/pink-320",
+    "file": "notes/strip-note/pink-320.svg",
+    "width": 364,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/pink-384",
+    "file": "notes/strip-note/pink-384.svg",
+    "width": 428,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/pink-448",
+    "file": "notes/strip-note/pink-448.svg",
+    "width": 492,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/pink-512",
+    "file": "notes/strip-note/pink-512.svg",
+    "width": 556,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/pink-576",
+    "file": "notes/strip-note/pink-576.svg",
+    "width": 620,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blue-192",
+    "file": "notes/strip-note/blue-192.svg",
+    "width": 236,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blue-256",
+    "file": "notes/strip-note/blue-256.svg",
+    "width": 300,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blue-320",
+    "file": "notes/strip-note/blue-320.svg",
+    "width": 364,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blue-384",
+    "file": "notes/strip-note/blue-384.svg",
+    "width": 428,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blue-448",
+    "file": "notes/strip-note/blue-448.svg",
+    "width": 492,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blue-512",
+    "file": "notes/strip-note/blue-512.svg",
+    "width": 556,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blue-576",
+    "file": "notes/strip-note/blue-576.svg",
+    "width": 620,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/mint-192",
+    "file": "notes/strip-note/mint-192.svg",
+    "width": 236,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/mint-256",
+    "file": "notes/strip-note/mint-256.svg",
+    "width": 300,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/mint-320",
+    "file": "notes/strip-note/mint-320.svg",
+    "width": 364,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/mint-384",
+    "file": "notes/strip-note/mint-384.svg",
+    "width": 428,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/mint-448",
+    "file": "notes/strip-note/mint-448.svg",
+    "width": 492,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/mint-512",
+    "file": "notes/strip-note/mint-512.svg",
+    "width": 556,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/mint-576",
+    "file": "notes/strip-note/mint-576.svg",
+    "width": 620,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/periwinkle-192",
+    "file": "notes/strip-note/periwinkle-192.svg",
+    "width": 236,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/periwinkle-256",
+    "file": "notes/strip-note/periwinkle-256.svg",
+    "width": 300,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/periwinkle-320",
+    "file": "notes/strip-note/periwinkle-320.svg",
+    "width": 364,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/periwinkle-384",
+    "file": "notes/strip-note/periwinkle-384.svg",
+    "width": 428,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/periwinkle-448",
+    "file": "notes/strip-note/periwinkle-448.svg",
+    "width": 492,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/periwinkle-512",
+    "file": "notes/strip-note/periwinkle-512.svg",
+    "width": 556,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/periwinkle-576",
+    "file": "notes/strip-note/periwinkle-576.svg",
+    "width": 620,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blush-192",
+    "file": "notes/strip-note/blush-192.svg",
+    "width": 236,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blush-256",
+    "file": "notes/strip-note/blush-256.svg",
+    "width": 300,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blush-320",
+    "file": "notes/strip-note/blush-320.svg",
+    "width": 364,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blush-384",
+    "file": "notes/strip-note/blush-384.svg",
+    "width": 428,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blush-448",
+    "file": "notes/strip-note/blush-448.svg",
+    "width": 492,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blush-512",
+    "file": "notes/strip-note/blush-512.svg",
+    "width": 556,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/blush-576",
+    "file": "notes/strip-note/blush-576.svg",
+    "width": 620,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/sage-192",
+    "file": "notes/strip-note/sage-192.svg",
+    "width": 236,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/sage-256",
+    "file": "notes/strip-note/sage-256.svg",
+    "width": 300,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/sage-320",
+    "file": "notes/strip-note/sage-320.svg",
+    "width": 364,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/sage-384",
+    "file": "notes/strip-note/sage-384.svg",
+    "width": 428,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/sage-448",
+    "file": "notes/strip-note/sage-448.svg",
+    "width": 492,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/sage-512",
+    "file": "notes/strip-note/sage-512.svg",
+    "width": 556,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/sage-576",
+    "file": "notes/strip-note/sage-576.svg",
+    "width": 620,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/gray-192",
+    "file": "notes/strip-note/gray-192.svg",
+    "width": 236,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/gray-256",
+    "file": "notes/strip-note/gray-256.svg",
+    "width": 300,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/gray-320",
+    "file": "notes/strip-note/gray-320.svg",
+    "width": 364,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/gray-384",
+    "file": "notes/strip-note/gray-384.svg",
+    "width": 428,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/gray-448",
+    "file": "notes/strip-note/gray-448.svg",
+    "width": 492,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/gray-512",
+    "file": "notes/strip-note/gray-512.svg",
+    "width": 556,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
+    "name": "notes/strip-note/gray-576",
+    "file": "notes/strip-note/gray-576.svg",
+    "width": 620,
+    "height": 108,
+    "group": "Notes"
+  },
+  {
     "name": "banners/strip-red",
     "file": "banners/strip-red.svg",
     "width": 552,
@@ -476,20 +896,6 @@
     "group": "Banners"
   },
   {
-    "name": "banners/education-northeastern",
-    "file": "banners/education-northeastern.svg",
-    "width": 432,
-    "height": 147,
-    "group": "Banners"
-  },
-  {
-    "name": "banners/education-university",
-    "file": "banners/education-university.svg",
-    "width": 332,
-    "height": 133,
-    "group": "Banners"
-  },
-  {
     "name": "connectors/tape/washi-yellow-solid-short",
     "file": "connectors/tape/washi-yellow-solid-short.svg",
     "width": 140,
@@ -844,6 +1250,13 @@
     "file": "banners/folded-drawn-pencil.svg",
     "width": 440,
     "height": 88,
+    "group": "Banners"
+  },
+  {
+    "name": "banners/education-double-drawn",
+    "file": "banners/education-double-drawn.svg",
+    "width": 326,
+    "height": 164,
     "group": "Banners"
   },
   {
@@ -1477,6 +1890,13 @@
     "group": "Dividers"
   },
   {
+    "name": "dividers/pen-dots",
+    "file": "dividers/pen-dots.svg",
+    "width": 320,
+    "height": 40,
+    "group": "Dividers"
+  },
+  {
     "name": "dividers/pencil-wave",
     "file": "dividers/pencil-wave.svg",
     "width": 320,
@@ -1516,6 +1936,13 @@
     "file": "dividers/pencil-bunting.svg",
     "width": 320,
     "height": 50,
+    "group": "Dividers"
+  },
+  {
+    "name": "dividers/pencil-dots",
+    "file": "dividers/pencil-dots.svg",
+    "width": 320,
+    "height": 40,
     "group": "Dividers"
   },
   {

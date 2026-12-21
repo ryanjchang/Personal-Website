@@ -10,7 +10,7 @@
 <feComposite in="c" in2="a1" operator="in" result="s1"/><feComposite in="c" in2="a2" operator="in" result="s2"/>
 <feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="430" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2" xChannelSelector="R" yChannelSelector="G"/></filter>
-<linearGradient id="bannerGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f19bb0" stop-opacity="1"/><stop offset="1" stop-color="#f6b3c3" stop-opacity="1"/></linearGradient>
+<linearGradient id="bannerGrad-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f19bb0" stop-opacity="1"/><stop offset="1" stop-color="#f6b3c3" stop-opacity="1"/></linearGradient>
 <clipPath id="bannerClip0" clipPathUnits="userSpaceOnUse"><path d="M20 16 L6.3 16.2 L-7.3 16.1 L-21 15.8 L-34.7 16 L-48.3 16.1 L-62 16 L-46 44 L-62 72 L-48.3 72 L-34.7 71.9 L-21 71.8 L-7.3 71.9 L6.3 72 L20 72 Z"/></clipPath>
 <clipPath id="bannerClip1" clipPathUnits="userSpaceOnUse"><path d="M280 16 L293.7 16.2 L307.3 16.1 L321 15.8 L334.7 16 L348.3 16.1 L362 16 L346 44 L362 72 L348.3 72 L334.7 71.9 L321 71.8 L307.3 71.9 L293.7 72 L280 72 Z"/></clipPath>
 <clipPath id="bannerClip2" clipPathUnits="userSpaceOnUse"><path d="M0 56 L20 56 L20 72 L10.1 63.9 Z"/></clipPath>
@@ -24,35 +24,35 @@
 </defs>
 <g filter="url(#sh)">
 <g clip-path="url(#bannerClip0)"><g filter="url(#tex)">
-  <rect x="-62" y="0" width="424" height="72" fill="url(#bannerGrad)"/>
+  <rect x="-62" y="0" width="424" height="72" fill="url(#bannerGrad-pink)"/>
   <rect x="-62" y="0" width="424" height="72" fill="#2a1d10" fill-opacity="0.16"/>
   
 </g></g>
 
 <path d="M20 16 L6.3 16.2 L-7.3 16.1 L-21 15.8 L-34.7 16 L-48.3 16.1 L-62 16 L-46 44 L-62 72 L-48.3 72 L-34.7 71.9 L-21 71.8 L-7.3 71.9 L6.3 72 L20 72 Z" fill="none" stroke="#24211f" stroke-opacity="0.55" stroke-width="1.2" stroke-linejoin="round" filter="url(#wobble)"/>
 <g clip-path="url(#bannerClip1)"><g filter="url(#tex)">
-  <rect x="-62" y="0" width="424" height="72" fill="url(#bannerGrad)"/>
+  <rect x="-62" y="0" width="424" height="72" fill="url(#bannerGrad-pink)"/>
   <rect x="-62" y="0" width="424" height="72" fill="#2a1d10" fill-opacity="0.16"/>
   
 </g></g>
 
 <path d="M280 16 L293.7 16.2 L307.3 16.1 L321 15.8 L334.7 16 L348.3 16.1 L362 16 L346 44 L362 72 L348.3 72 L334.7 71.9 L321 71.8 L307.3 71.9 L293.7 72 L280 72 Z" fill="none" stroke="#24211f" stroke-opacity="0.55" stroke-width="1.2" stroke-linejoin="round" filter="url(#wobble)"/>
 <g clip-path="url(#bannerClip2)"><g filter="url(#tex)">
-  <rect x="-62" y="0" width="424" height="72" fill="url(#bannerGrad)"/>
+  <rect x="-62" y="0" width="424" height="72" fill="url(#bannerGrad-pink)"/>
   <rect x="-62" y="0" width="424" height="72" fill="#2a1d10" fill-opacity="0.42"/>
   
 </g></g>
 
 <path d="M0 56 L20 56 L20 72 L10.1 63.9 Z" fill="none" stroke="#24211f" stroke-opacity="0.55" stroke-width="1.2" stroke-linejoin="round" filter="url(#wobble)"/>
 <g clip-path="url(#bannerClip3)"><g filter="url(#tex)">
-  <rect x="-62" y="0" width="424" height="72" fill="url(#bannerGrad)"/>
+  <rect x="-62" y="0" width="424" height="72" fill="url(#bannerGrad-pink)"/>
   <rect x="-62" y="0" width="424" height="72" fill="#2a1d10" fill-opacity="0.42"/>
   
 </g></g>
 
 <path d="M300 56 L280 56 L280 72 L289.9 63.9 Z" fill="none" stroke="#24211f" stroke-opacity="0.55" stroke-width="1.2" stroke-linejoin="round" filter="url(#wobble)"/>
 <g clip-path="url(#bannerClip4)"><g filter="url(#tex)">
-  <rect x="-62" y="0" width="424" height="72" fill="url(#bannerGrad)"/>
+  <rect x="-62" y="0" width="424" height="72" fill="url(#bannerGrad-pink)"/>
   
   
 </g></g>

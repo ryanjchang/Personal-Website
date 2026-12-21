@@ -24,6 +24,7 @@ export const FOLDERS = {
   borders: "borders",
   banners: "banners",
   arrowNotes: "notes/arrow-note",
+  stripNotes: "notes/strip-note",
   doodles: "doodles",
 };
 
@@ -46,6 +47,16 @@ export const STICKY_NOTE = {
   liftShading: { start: 0.65, opacity: 0.08 }, // bottom 35% darkens as it tilts away from the light
 };
 
+// Muted colours made only as arrow notes and strip notes, on top of the sticky-note ones: the
+// section tabs' colours (COLORS.tab* in src/notebook/constants.js), each a touch lighter toward
+// the bottom. New colours go at the end, so the notes already made keep their seeds.
+export const NOTE_TAB_COLORS = {
+  periwinkle: { top: "#9aafd6", bottom: "#b0c1e0" },
+  blush: { top: "#e6c4b6", bottom: "#eed3c8" },
+  sage: { top: "#93b39a", bottom: "#a8c3ae" },
+  gray: { top: "#aab1bc", bottom: "#bcc2cb" }, // the slate tab (#8a94a3), lightened so navy writing reads on it
+};
+
 // ---------------------------------------------------------------- arrow sticky note (hybrid, same paper as the sticky note)
 // Sticky-note paper cut into an arrow pointing right (flip it to point left). The adhesive
 // strip runs along the flat tail end, so the pointed end is the part that lifts off the page.
@@ -58,7 +69,24 @@ export const ARROW_NOTE = {
   // the same colours, texture, outline and contact shadow as STICKY_NOTE
   lift: { drop: 6, spread: 3, blur: 4, tailOpacity: 0.04, middleOpacity: 0.12, tipOpacity: 0.5 },
   liftShading: { start: 0.6, opacity: 0.08 }, // the part toward the tip darkens as it tilts away from the light
+  // colours: the sticky-note ones, then NOTE_TAB_COLORS
   firstSeed: 450,
+};
+
+// ---------------------------------------------------------------- strip sticky note (hybrid, same paper as the sticky note)
+// A plain rectangle of sticky-note paper, stuck along its left end; the right end lifts a little.
+// Made at several lengths at one height (notes/strip-note/{color}-{length}.svg), so a strip of any
+// proportions uses the closest file and is stretched only by the small remainder. Change the
+// numbers together with STRIP_NOTE in src/notebook/constants.js.
+export const STRIP_NOTE = {
+  lengths: [192, 256, 320, 384, 448, 512, 576], // 3 to 9 times the height
+  height: 64,
+  padding: 22, // room around the note for the cast shadow
+  adhesiveBand: { width: 26, color: "#6b5000", opacity: 0.05 },
+  // the same colours, texture, outline and contact shadow as the arrow note; a gentler lift
+  lift: { drop: 4, spread: 2, blur: 4, tailOpacity: 0.03, middleOpacity: 0.08, tipOpacity: 0.3 },
+  liftShading: { start: 0.7, opacity: 0.06 },
+  firstSeed: 470,
 };
 
 // ---------------------------------------------------------------- banners (hybrid: printed paper, pen outline)
@@ -109,17 +137,6 @@ export const BANNER = {
   },
   firstSeed: 400,
 };
-
-// Banners made for one spot on one page, each in a single colour. settings override the shape's
-// BANNER.shapes values. Coordinates: the band's centreline starts at (0, 0), left end.
-export const ONE_OFF_BANNERS = [
-  // Education page: two curved bands, sagging a little, crossing at opposite angles. "Northeastern" rises across the
-  // whole page (its flat ends sit on both page sides); "University" starts hidden under it, 100 in from
-  // the left (narrower than the red band, because it leaves at a steeper angle and its end corners reach further), and falls to the right page side. Red lies on top. The site places them (EDUCATION_BANNERS
-  // in src/notebook/constants.js), so change both together.
-  { name: "education-northeastern", shape: "drape", color: "red", settings: { length: 400, height: 56, sag: 32, steepness: 2, rise: 40 }, seed: 480 },
-  { name: "education-university", shape: "drape", color: "black", settings: { length: 300, height: 44, sag: 26, steepness: 2, rise: -45 }, seed: 481 },
-];
 
 // ---------------------------------------------------------------- tape (realistic, no outline)
 export const TAPE = {
@@ -237,6 +254,28 @@ export const DRAWN_BANNER = {
   margin: 8, // around the drawing, for the stroke and its wobble
   cornerJitter: 1.2, // each corner lands up to this far from where it should, like a freehand drawing
   firstSeed: 470,
+};
+
+// The Education page's heading: one ribbon folded into a Z, drawn in pen as an outline with no
+// paper, like DRAWN_BANNER. The top band holds "Northeastern"; at its right end it turns down
+// through a slanted fold into the bottom band, which holds "University". Only the lines you'd see
+// are drawn: both bands, the fold's two edges between them, and a small flap of the ribbon's end
+// above the top band's left corner and below the bottom band's right corner.
+// The top band's top-left corner is (0, 0). The bottom band starts topLength − foldWidth − foldShift
+// in from the top band's left. foldWidth and foldShift are picked so the fold is about 90% as thick
+// as the bands, measured square to its slant: foldWidth × gap ÷ hypot(gap, foldShift) ≈ 0.9 × height.
+// flapApexShare: how far along a flap's base its point sits. The site places it
+// (EDUCATION_DOUBLE_BANNER in src/notebook/constants.js), so change both together.
+export const DRAWN_DOUBLE_BANNER = {
+  name: "education-double-drawn",
+  tool: "pen",
+  // Drawn in the pen's stroke but a warm muted gray instead of its near-black ink, so the heading
+  // sits softly on the cream paper. Close to captionGray (#8a8278), a touch darker to stay readable.
+  inkColor: "#857e75",
+  topLength: 210, bottomLength: 200, height: 48, gap: 20, foldWidth: 73, foldShift: 27,
+  flapWidth: 24, flapHeight: 16, flapApexShare: 0.8,
+  margin: 8, // around the drawing, for the stroke and its wobble
+  seed: 480,
 };
 
 // A scroll banner drawn in one pen or pencil line: the top edge runs between two ends that roll
@@ -411,6 +450,8 @@ export const DIVIDER_SHAPES = {
     viewBox: [0, 0, 320, 50], kind: "bunting", top: 8, sag: 6, flagCount: 7, flagGap: 6, flagDepth: 26,
     depthJitter: 0.1, tipLeanJitter: 3, hatchEvery: 2,
   },
+  // A row of small inked dots, each a little lumpy and a little off from where a ruler would put it.
+  dots: { viewBox: [0, 0, 320, 40], kind: "dots", baseline: 20, dotCount: 21, radius: 2.4, radiusJitter: 0.15, spacingJitter: 0.12, heightJitter: 0.8 },
 };
 export const DIVIDER_FIRST_SEED = 141;
 

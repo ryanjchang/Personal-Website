@@ -11,6 +11,7 @@ import {
   PAGE_LAYOUT_UNITS,
   PAGE_WIDTH_UNITS,
   PAGE_HEIGHT_UNITS,
+  STRIP_NOTE,
   PAGE_FONTS,
   FONT_FAMILIES,
   DEFAULT_FONT_SIZE_UNITS,
@@ -67,29 +68,36 @@ function DrapeBannerItem({ item }) {
   );
 }
 
-// A paper band placed anywhere on the page (straight, or sagging into a curve), its text written along the band.
-// Drawn in a page-sized SVG in page units, so whatever reaches past the page edges is cut off.
-function BandBannerItem({ item }) {
-  const centrelineId = useId();
-  const { fileViewBox, x, y, length, rise, sag = 0 } = item;
-  // The band's centreline is a parabola from (x, y) to (x + length, y − rise) that sags sag below the
-  // straight line in the middle; as a quadratic curve, its control point sits twice the sag below the midpoint.
-  const centrelinePath = `M ${x} ${y} Q ${x + length / 2} ${y - rise / 2 + 2 * sag} ${x + length} ${y - rise}`;
+// A pen-drawn ribbon folded into a Z (EDUCATION_DOUBLE_BANNER), each band's text centred on it.
+// Drawn in a page-sized SVG in page units (the file's units are page units too), so whatever
+// reaches past the page edges is cut off.
+function DoubleBannerItem({ item }) {
+  const { fileViewBox, fileBandHeight, bands, x, y } = item;
   return (
     <svg
-      className="page-band-banner"
+      className="page-double-banner"
       viewBox={`0 0 ${PAGE_WIDTH_UNITS} ${PAGE_HEIGHT_UNITS}`}
       role="img"
-      aria-label={item.text}
-      style={item.font ? { "--band-banner-font": FONT_FAMILIES[item.font] } : undefined} // a FONT_FAMILIES key; the title font if unset
+      aria-label={bands.map((band) => band.text).join(" ")}
+      style={item.font ? { "--double-banner-font": FONT_FAMILIES[item.font] } : undefined} // a FONT_FAMILIES key; the title font if unset
     >
       <image href={item.source} x={x + fileViewBox.left} y={y + fileViewBox.top} width={fileViewBox.width} height={fileViewBox.height} />
-      <path id={centrelineId} d={centrelinePath} fill="none" />
-      <text fontSize={item.fontSize} letterSpacing={DRAPE_BANNER.letterSpacingUnits} fill={item.textColor || COLORS.bannerText} dy={`${DRAPE_BANNER.baselineShiftEm}em`} aria-hidden="true">
-        <textPath href={`#${centrelineId}`} startOffset={`${item.textOffsetPercent}%`} textAnchor="middle">
-          {item.text}
-        </textPath>
-      </text>
+      {bands.map((band) => (
+        <text
+          key={band.text}
+          x={x + band.left + band.length / 2}
+          y={y + band.top + fileBandHeight / 2}
+          textAnchor="middle"
+          fontSize={item.fontSize}
+          fontWeight={item.fontWeight}
+          letterSpacing={DRAPE_BANNER.letterSpacingUnits}
+          fill={item.textColor || COLORS.bannerText}
+          dy={`${DRAPE_BANNER.baselineShiftEm}em`}
+          aria-hidden="true"
+        >
+          {band.text}
+        </text>
+      ))}
     </svg>
   );
 }
@@ -131,7 +139,6 @@ function TicketItem({ item }) {
   const { geometry, stubTilt, stubNudge, colorName } = item;
   const { shadow } = TICKET;
   const borderColor = COLORS[TICKET.colors[colorName].border];
-  const printColor = COLORS[TICKET.colors[colorName].print];
   const stubCenterX = geometry.stubBox.x + geometry.stubBox.width / 2;
   const stubCenterY = geometry.stubBox.y + geometry.stubBox.height / 2;
   const dottedBorder = (box) => {
@@ -172,16 +179,11 @@ function TicketItem({ item }) {
           "--label-shift-x": stubNudge.x,
           "--label-shift-y": stubNudge.y,
           "--label-rotation": stubTilt,
-          "--ticket-print-color": printColor,
           "--ticket-name-color": COLORS.ticketName,
           "--ticket-name-font-size": TICKET.nameFontSizeUnits,
-          "--ticket-print-font-size": TICKET.smallPrintFontSizeUnits,
-          "--ticket-print-letter-spacing": TICKET.smallPrintLetterSpacingUnits,
         }}
       >
-        <span className="page-ticket-print" aria-hidden="true">{TICKET.stubLabel}</span>
         <span className="page-ticket-name">{item.name}</span>
-        <span className="page-ticket-print" aria-hidden="true">{TICKET.numberLabel(item.number)}</span>
       </div>
     </div>
   );
@@ -210,6 +212,36 @@ function ArrowNoteItem({ item, positionStyle }) {
     >
       <img className="page-arrow-note-paper" src={ARROW_NOTE.source(item.color)} alt="" draggable={false} />
       <span className="page-arrow-note-text">{item.text}</span>
+    </div>
+  );
+}
+
+// A plain strip of sticky-note paper, item.width × item.height, with one line of writing
+// between its sticky strip and its right end. The art comes in several lengths: the one whose
+// proportions are closest to the strip's is used, stretched by the small remainder.
+function StripNoteItem({ item, positionStyle }) {
+  const { fileLengths, fileNoteHeight, filePadding, fileAdhesiveWidth, fontSizeToNoteHeight } = STRIP_NOTE;
+  const wantedLength = (item.width / item.height) * fileNoteHeight;
+  const fileLength = fileLengths.reduce((closest, length) =>
+    Math.abs(length - wantedLength) < Math.abs(closest - wantedLength) ? length : closest);
+  const horizontalScale = item.width / fileLength;
+  const verticalScale = item.height / fileNoteHeight;
+  return (
+    <div
+      className="page-item page-strip-note"
+      style={{
+        ...positionStyle,
+        "--item-height": item.height,
+        "--strip-note-paper-left": -filePadding * horizontalScale,
+        "--strip-note-paper-top": -filePadding * verticalScale,
+        "--strip-note-paper-width": (fileLength + 2 * filePadding) * horizontalScale,
+        "--strip-note-paper-height": (fileNoteHeight + 2 * filePadding) * verticalScale,
+        "--strip-note-text-left": fileAdhesiveWidth * horizontalScale,
+        "--strip-note-font-size": item.height * fontSizeToNoteHeight,
+      }}
+    >
+      <img className="page-strip-note-paper" src={STRIP_NOTE.source(item.color, fileLength)} alt="" draggable={false} />
+      <span className="page-strip-note-text">{item.text}</span>
     </div>
   );
 }
@@ -295,18 +327,28 @@ function NameplateItem({ item, positionStyle }) {
   );
 }
 
-const fontForItem = (item) => PAGE_FONTS[item.font || "scribble"].replace("{size}", item.fontSize || DEFAULT_FONT_SIZE_UNITS);
+// "400 40px 'Runethia', cursive" → weight / size / family as inline styles, the size in page units.
+function fontStyleFor(font, fontSize) {
+  const fontText = PAGE_FONTS[font || "scribble"].replace("{size}", fontSize || DEFAULT_FONT_SIZE_UNITS);
+  const [, fontWeight, fontSizeUnits, fontFamily] = fontText.match(/^(?:(\d+) )?(\d+)px (.+)$/);
+  return { fontFamily, fontWeight: fontWeight || 400, fontSize: `calc(${fontSizeUnits} * var(--page-unit))` };
+}
 
 /**
  * What a text box holds: a title-font heading and body text, a
  * two-column table of label / value rows, or a checklist.
  */
 function TextBoxContent({ item }) {
+  // headingFontSize (page units) overrides the shared heading size for this box only
+  const headingStyle = {
+    ...(item.headingColor && { background: item.headingColor }),
+    ...(item.headingFontSize && { "--page-text-box-heading-font-size": item.headingFontSize }),
+  };
   return (
     <>
       {item.heading && (
         // headingColor: the heading is written on a coloured tab, like a subject divider
-        <div className={`page-text-box-heading${item.headingColor ? " page-text-box-heading-tab" : ""}`} style={item.headingColor ? { background: item.headingColor } : undefined}>
+        <div className={`page-text-box-heading${item.headingColor ? " page-text-box-heading-tab" : ""}`} style={headingStyle}>
           {item.heading}
         </div>
       )}
@@ -317,14 +359,19 @@ function TextBoxContent({ item }) {
             {item.checklist.map((task) => (
               <tr key={task.text} className={task.done ? "page-checklist-done" : undefined}>
                 <td className="page-checklist-box-cell">
-                  {/* a hand-drawn box, with a check that pokes out past it when done */}
-                  <span className="page-checklist-box" role="img" aria-label={task.done ? "done" : "not done"}>
-                    {task.done && (
-                      <svg viewBox="0 0 16 16" aria-hidden="true">
-                        <path d="M2.5 8.5 L6.5 13 L17 0" />
-                      </svg>
-                    )}
-                  </span>
+                  {item.isBulletedList ? (
+                    // isBulletedList: a plain inked dot instead of a box, for lists that aren't to-dos
+                    <span className="page-checklist-bullet" aria-hidden="true" />
+                  ) : (
+                    // a hand-drawn box, with a check that pokes out past it when done
+                    <span className="page-checklist-box" role="img" aria-label={task.done ? "done" : "not done"}>
+                      {task.done && (
+                        <svg viewBox="0 0 16 16" aria-hidden="true">
+                          <path d="M2.5 8.5 L6.5 13 L17 0" />
+                        </svg>
+                      )}
+                    </span>
+                  )}
                 </td>
                 <td>{task.text}</td>
               </tr>
@@ -392,22 +439,21 @@ function PageItem({ item }) {
         </div>
       );
     case "text": {
-      // "400 40px 'Runethia', cursive" → weight / size / family, re-expressed in page units.
-      const [, fontWeight, fontSize, fontFamily] = fontForItem(item).match(/^(?:(\d+) )?(\d+)px (.+)$/);
+      // subtext: an optional second line in its own font (e.g. a date under a role).
+      // isVerticallyCentered: y is the middle of the text, so wrapped lines grow up and down evenly
       return (
         <div
-          className="page-item page-text"
+          className={`page-item page-text ${item.isVerticallyCentered ? "page-text-vertically-centered" : ""}`}
           style={{
             ...positionStyle,
-            fontFamily,
-            fontWeight: fontWeight || 400,
-            fontSize: `calc(${fontSize} * var(--page-unit))`,
+            ...fontStyleFor(item.font, item.fontSize),
             lineHeight: TEXT_LINE_HEIGHT,
             color: item.color,
             textAlign: item.align || "left",
           }}
         >
           {item.text}
+          {item.subtext && <div style={fontStyleFor(item.subtextFont, item.subtextFontSize)}>{item.subtext}</div>}
         </div>
       );
     }
@@ -429,10 +475,10 @@ function PageItem({ item }) {
         </div>
       );
     case "doodle":
-      // A hand-drawn image (arrow, star…). mirrored flips it left-right; gray tints it pencil grey.
+      // A hand-drawn image (arrow, star…). mirrored flips it left-right; flippedVertically flips it upside down; gray tints it pencil grey.
       return (
         <img
-          className={`page-item page-doodle${item.mirrored ? " page-doodle-mirrored" : ""}${item.gray ? " page-doodle-gray" : ""}`}
+          className={`page-item page-doodle${item.mirrored ? " page-doodle-mirrored" : ""}${item.flippedVertically ? " page-doodle-flipped-vertically" : ""}${item.gray ? " page-doodle-gray" : ""}`}
           style={positionStyle}
           src={item.src}
           alt=""
@@ -443,7 +489,7 @@ function PageItem({ item }) {
       // A paper card with a title-font heading and body text, a
       // two-column table of label / value rows, or a checklist.
       return (
-        <div className="page-item page-text-box" style={{ ...positionStyle, "--item-height": item.height }}>
+        <div className={`page-item page-text-box${item.isRounded ? " page-text-box-rounded" : ""}`} style={{ ...positionStyle, "--item-height": item.height }}>
           <TextBoxContent item={item} />
         </div>
       );
@@ -451,13 +497,15 @@ function PageItem({ item }) {
       return <NameplateItem item={item} positionStyle={positionStyle} />;
     case "curvedBanner":
       return <CurvedBannerItem item={item} positionStyle={positionStyle} />;
-    case "bandBanner":
-      return <BandBannerItem item={item} />;
+    case "doubleBanner":
+      return <DoubleBannerItem item={item} />;
     case "drapeBanner":
       // Spans the whole page width; only y is used.
       return <DrapeBannerItem item={item} />;
     case "arrowNote":
       return <ArrowNoteItem item={item} positionStyle={positionStyle} />;
+    case "stripNote":
+      return <StripNoteItem item={item} positionStyle={positionStyle} />;
     case "ticket":
       return <TicketItem item={item} />;
     case "path":
@@ -480,12 +528,12 @@ const stopEvent = (event) => event.stopPropagation();
 
 /**
  * Tech tags in rows that fit across the card, in order. Widths are estimated
- * from letter counts, leaving room for the trunk a multi-row list draws.
+ * from letter counts.
  */
 function splitTechIntoRows(tech) {
   const unitsPerLetter = PAGE_LAYOUT_UNITS.flipBackTechFontSize * FLIP_PHOTO.techCharacterWidthEm;
   const tagFrameUnits = 2 * (PAGE_LAYOUT_UNITS.flipBackTechPaddingX + PAGE_LAYOUT_UNITS.flipBackBorderWidth);
-  const availableUnits = FLIP_PHOTO.grownWidthUnits - 2 * PAGE_LAYOUT_UNITS.flipBackPadding - PAGE_LAYOUT_UNITS.flipBackTechIndent;
+  const availableUnits = FLIP_PHOTO.grownWidthUnits - 2 * PAGE_LAYOUT_UNITS.flipBackPadding;
   const rows = [];
   let rowWidthUnits = 0;
   for (const technology of tech) {
@@ -500,6 +548,95 @@ function splitTechIntoRows(tech) {
     }
   }
   return rows;
+}
+
+const EMPTY_TECH_LINES = { rowLines: [], branches: [] };
+
+/**
+ * Where the tech tree's lines go, in pixels, from the rendered tags. Each row's
+ * line runs between its outer tags' centres. A row after the first hangs from a
+ * branch dropped from between the first two tags of the row above (or from the
+ * middle of a lone tag), and its line reaches over to meet that branch.
+ */
+function measureTechLines(tree) {
+  const rows = [...tree.querySelectorAll(".flip-back-tech-row")];
+  const firstTag = rows[0]?.firstElementChild;
+  if (!firstTag) return EMPTY_TECH_LINES;
+  const borderWidth = parseFloat(getComputedStyle(firstTag).borderTopWidth) || 0;
+  const tagCentre = (tag) => tag.offsetLeft + tag.offsetWidth / 2;
+  const rowLines = [];
+  const branches = [];
+  rows.forEach((row, rowIndex) => {
+    const tags = [...row.children];
+    let lineLeft = tagCentre(tags[0]);
+    let lineRight = tagCentre(tags[tags.length - 1]);
+    if (rowIndex > 0) {
+      const rowAbove = rows[rowIndex - 1];
+      const tagsAbove = [...rowAbove.children];
+      const branchXInRowAbove = tagsAbove.length > 1
+        ? (tagsAbove[0].offsetLeft + tagsAbove[0].offsetWidth + tagsAbove[1].offsetLeft) / 2
+        : tagCentre(tagsAbove[0]);
+      const branchX = rowAbove.offsetLeft + branchXInRowAbove;
+      branches.push({ left: branchX, top: rowAbove.offsetTop, height: row.offsetTop - rowAbove.offsetTop + borderWidth });
+      const branchXInRow = branchX - row.offsetLeft;
+      lineLeft = Math.min(lineLeft, branchXInRow);
+      lineRight = Math.max(lineRight, branchXInRow);
+    }
+    rowLines.push({ left: lineLeft, width: lineRight - lineLeft });
+  });
+  return { rowLines, branches };
+}
+
+/**
+ * Tech tags in rows, each tag hanging from its row's line on a short stem with
+ * a dot. Lower rows branch off the row above from between its first two tags.
+ * The lines depend on how wide the tags render, so they are measured after
+ * layout, and again whenever a tag or the tree changes size.
+ */
+function TechTree({ techRows }) {
+  const treeRef = useRef(null);
+  const [techLines, setTechLines] = useState(EMPTY_TECH_LINES);
+  const rowsKey = techRows.map((row) => row.join()).join("|");
+
+  useLayoutEffect(() => {
+    const tree = treeRef.current;
+    const updateLines = () => {
+      const measuredLines = measureTechLines(tree);
+      setTechLines((previousLines) => (JSON.stringify(previousLines) === JSON.stringify(measuredLines) ? previousLines : measuredLines));
+    };
+    updateLines();
+    const resizeObserver = new ResizeObserver(updateLines);
+    resizeObserver.observe(tree);
+    tree.querySelectorAll(".flip-back-tech-row > li").forEach((tag) => resizeObserver.observe(tag));
+    return () => resizeObserver.disconnect();
+  }, [rowsKey]);
+
+  return (
+    <div ref={treeRef} className="flip-back-tech" role="group" aria-label="Technologies">
+      {techRows.map((row, rowIndex) => {
+        const rowLine = techLines.rowLines[rowIndex];
+        const rowStyle = rowLine && { "--tech-line-left": `${rowLine.left}px`, "--tech-line-width": `${rowLine.width}px` };
+        return (
+          <ul key={row.join()} className="flip-back-tech-row" style={rowStyle}>
+            {row.map((technology) => (
+              <li key={technology}>
+                <span className="flip-back-tech-dot" aria-hidden="true" />
+                {technology}
+              </li>
+            ))}
+          </ul>
+        );
+      })}
+      {techLines.branches.map((branch) => (
+        <span
+          key={`${branch.left},${branch.top}`}
+          className="flip-back-tech-branch"
+          aria-hidden="true"
+          style={{ left: `${branch.left}px`, top: `${branch.top}px`, height: `${branch.height}px` }}
+        />
+      ))}
+    </div>
+  );
 }
 
 /**
@@ -539,22 +676,7 @@ function FlipPhotoBack({ back, isInteractive }) {
           {back.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
         </ul>
       )}
-      {techRows.length > 0 && (
-        // Tags hang from a line along the top, each on a short stem with a dot.
-        // More than one row: a trunk down the left, each row branching off it.
-        <div className={`flip-back-tech${techRows.length > 1 ? " flip-back-tech-branched" : ""}`} role="group" aria-label="Technologies">
-          {techRows.map((row) => (
-            <ul key={row.join()} className="flip-back-tech-row">
-              {row.map((technology) => (
-                <li key={technology}>
-                  <span className="flip-back-tech-dot" aria-hidden="true" />
-                  {technology}
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      )}
+      {techRows.length > 0 && <TechTree techRows={techRows} />}
     </div>
   );
 }
@@ -738,7 +860,7 @@ function ExpandableTextBox({ item, stage, onOpen, onClose }) {
       role="button"
       tabIndex={0}
       aria-expanded={isOpen}
-      aria-label={isOpen ? `${item.heading}, enlarged. Press Escape or click to shrink` : `${item.heading}: show larger`}
+      aria-label={isOpen ? `${item.heading || item.label}, enlarged. Press Escape or click to shrink` : `${item.heading || item.label}: show larger`}
       onClick={() => activate(false)}
       onKeyDown={handleKeyDown}
     >
