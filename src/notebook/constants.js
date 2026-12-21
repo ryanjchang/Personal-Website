@@ -841,7 +841,7 @@ export const WORK_EXPERIENCE = [
     links: [],
     bullets: [
       "Integrated Salesforce API to automate data mapping from Give Lively, processing $60,000+ in annual donations.",
-      "Migrated 20,000+ contacts to production and tested donation processing, contact matching, and Salesforce Flows.",
+      "Migrated contacts to production and tested donation processing, contact matching, and Salesforce Flows.",
       "Authored 10-page documentation detailing architecture, debugging, and maintenance for future development.",
     ],
     tech: ["Salesforce API", "Salesforce Flows"],
@@ -858,7 +858,7 @@ export const WORK_EXPERIENCE = [
     photoSource: `${WORK_PICTURE_FOLDER}/pison.jpg`,
     links: [],
     bullets: [
-      "Saved team 10+ hours weekly by building a Python pipeline processing 100k+ cognitive tests from fitness device.",
+      "Saved team hours weekly by building a Python pipeline processing 100k+ cognitive tests from fitness device.",
       "Deployed email automation on Google Cloud Platform to send personalized performance reports to 1,500+ users.",
       "Designed user dashboard displaying 10+ health metrics for analysis in JavaScript, HTML, and CSS.",
     ],
@@ -1146,7 +1146,7 @@ export const WORK_TITLE = "Experience"; // between two drawn lines (LINE_TITLE);
 
 // ---------------------------------------------------------------- projects page
 export const PROJECTS_TITLE = "Projects"; // hung on the bunting, one letter per flag
-export const MORE_PROJECTS_NOTE_TEXT = "Development in progress..."; // under the last tickets, on page 10
+export const MORE_PROJECTS_NOTE_TEXT = "Development in progress"; // under the last tickets, on page 10
 export const MORE_TO_COME_NOTE_TEXT = "more to come!"; // in cursive on the inside back cover
 export const WORK_INTRO_TEXT =
   "I'm looking for summer internships anywhere in the U.S! Open to software engineering, data science, and product management.";
