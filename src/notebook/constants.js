@@ -1194,8 +1194,14 @@ export const SKILL_GROUPS = [
 // ---------------------------------------------------------------- colours
 export const SHADOW_RGB = "40, 28, 14"; // warm brown used for every shadow and shade
 
+// Shown by ErrorBoundary (src/ErrorBoundary.jsx) in place of the site if rendering crashes.
+export const APP_ERROR_MESSAGE = {
+  heading: "Something went wrong loading this page.",
+  reloadLabel: "Reload",
+};
+
 export const COLORS = {
-  background: "#efe8da",
+  background: "#efe8da", // also the page colour before the JS loads: keep index.html's inline style in step
   ink: "#3a332b",
   darkInk: "#2b2b2b",
   coverTitle: "#1c1c1f",
