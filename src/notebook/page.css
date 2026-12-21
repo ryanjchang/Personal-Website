@@ -467,7 +467,7 @@ a.page-photo * { pointer-events: none; }
 }
 .page-text-box-body {
   font: var(--font-weight-regular) calc(var(--page-text-box-body-font-size) * var(--page-unit)) / 1.2 var(--font-text);
-  color: var(--color-text-box-body);
+  color: var(--color-text-box-text);
   white-space: pre-line;
 }
 /* Label / value rows with thin ruled lines between rows and columns. */
@@ -495,7 +495,7 @@ a.page-photo * { pointer-events: none; }
 .page-text-box-table-row-colored th { padding-left: calc(var(--page-text-box-table-cell-padding-x) * var(--page-unit)); }
 .page-text-box-table td {
   font: var(--font-weight-regular) calc(var(--page-text-box-table-value-font-size) * var(--page-unit)) / 1.2 var(--font-text);
-  color: var(--color-text-box-body);
+  color: var(--color-text-box-text);
 }
 /* Stacked: each label sits above its value, for a narrow card. */
 .page-text-box-table-stacked tr {
@@ -622,10 +622,20 @@ a.page-photo * { pointer-events: none; }
   .page-hover-caption { transition: none; }
 }
 
-/* Hoverable: the row under the pointer goes from dark grey to black (finished to-dos stay faded). */
+/* Hoverable text: a soft glow behind the writing, like a muted version of the clickable photos'
+   (table rows under the pointer, the About me paragraph, the nameplate links). Finished to-dos don't glow. */
 .page-text-box-table-hoverable th,
-.page-text-box-table-hoverable td { transition: color var(--text-box-row-hover-duration) ease; }
-.page-text-box-table-hoverable tr:not(.page-checklist-done):hover > * { color: var(--color-text-box-hover-text); }
+.page-text-box-table-hoverable td,
+.page-text-box-body-hoverable,
+.page-nameplate-link { transition: text-shadow var(--text-hover-glow-duration) ease; }
+.page-text-box-table-hoverable tr:not(.page-checklist-done):hover > *,
+.page-text-box-body-hoverable:hover,
+.page-nameplate-link:hover,
+.page-nameplate-link:focus-visible {
+  text-shadow:
+    0 0 calc(var(--text-hover-glow-inner-blur) * var(--page-unit)) var(--color-text-hover-glow),
+    0 0 calc(var(--text-hover-glow-outer-blur) * var(--page-unit)) var(--color-text-hover-glow);
+}
 
 /* ---------------------------------------------------------------- placeholder items */
 .page-box {
@@ -650,7 +660,7 @@ a.page-photo * { pointer-events: none; }
 .page-nameplate svg { display: block; width: 100%; height: auto; overflow: visible; }
 .page-nameplate-heading {
   font-family: var(--font-text);
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-extra-bold);
   fill: currentColor;
 }
 .page-nameplate-name {
@@ -672,35 +682,23 @@ a.page-photo * { pointer-events: none; }
   align-items: center;
   gap: calc(var(--page-nameplate-link-gap) * var(--page-unit));
   font: var(--font-weight-regular) calc(var(--page-nameplate-link-font-size) * var(--page-unit)) / 1.2 var(--font-text);
-  color: inherit;
+  color: var(--color-nameplate-link-ink);
   text-decoration: none;
   white-space: nowrap;
-  transition: color 0.15s, transform 0.15s;
 }
 .page-nameplate-link-icon {
   width: calc(var(--page-nameplate-link-icon-width) * var(--page-unit));
   font-size: calc(var(--page-nameplate-link-icon-size) * var(--page-unit));
   text-align: center;
 }
-.page-nameplate-link:hover,
-.page-nameplate-link:focus-visible {
-  color: var(--color-nameplate-ink-hover);
-  transform: translateX(calc(2 * var(--page-unit)));
-}
 .page-nameplate-link:focus-visible { outline: 1px dashed var(--color-nameplate-rule); outline-offset: 2px; }
 
-/* The letter line: a button that reads like the other lines, and glows like the photos you can click. */
+/* The letter line: a button that reads like the other lines and glows like them (Hoverable text above). */
 .page-nameplate-letter-button {
   padding: 0;
   border: none;
   background: none;
   cursor: pointer;
-}
-.page-nameplate-letter-button:hover,
-.page-nameplate-letter-button:focus-visible {
-  text-shadow:
-    0 0 calc(6 * var(--page-unit)) var(--color-interactive-highlight),
-    0 0 calc(14 * var(--page-unit)) var(--color-interactive-highlight);
 }
 
 .page-path { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -766,8 +764,8 @@ a.page-photo * { pointer-events: none; }
   width: calc(var(--page-compact-checklist-box-size) * var(--page-unit));
   height: calc(var(--page-compact-checklist-box-size) * var(--page-unit));
 }
-/* Bulleted (isBulletedList): a round inked dot in the box column, in the row's text colour
-   so it darkens with the row on hover; slightly squashed, as if dotted by pen. */
+/* Bulleted (isBulletedList): a round inked dot in the box column, in the row's text colour;
+   slightly squashed, as if dotted by pen. */
 .page-checklist-bullet {
   display: block;
   width: calc(var(--page-checklist-bullet-size) * var(--page-unit));

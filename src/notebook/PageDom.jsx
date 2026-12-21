@@ -352,7 +352,8 @@ function TextBoxContent({ item }) {
           {item.heading}
         </div>
       )}
-      {item.text && <div className="page-text-box-body">{item.text}</div>}
+      {/* glowsTextOnHover: the body text glows while the pointer is over it, like the hoverable rows */}
+      {item.text && <div className={`page-text-box-body${item.glowsTextOnHover ? " page-text-box-body-hoverable" : ""}`}>{item.text}</div>}
       {item.checklist?.length > 0 && (
         <table className={`page-text-box-table page-checklist${item.isCompactChecklist ? " page-checklist-compact" : ""}${item.highlightsRowOnHover ? " page-text-box-table-hoverable" : ""}`}>
           <tbody>

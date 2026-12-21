@@ -115,7 +115,7 @@ const roleAndDateCaption = (job) => ({
 });
 
 /**
- * Photos on a swooping line, alternating left and right, each with a grey caption on the
+ * Photos on a swooping grey line, alternating left and right, each with a black caption on the
  * other side, centred on the photo. captionFor(activity) gives the caption's text item fields.
  */
 function photoTimeline(activities, { captionFor, top = 34, rowStep = 120, leftX = 40, rightX = 240, photoWidth = 120, imageHeight = 84, grownHeightUnits, isFramed = true } = {}) {
@@ -138,7 +138,7 @@ function photoTimeline(activities, { captionFor, top = 34, rowStep = 120, leftX 
       const captionRight = isLeft ? PAGE_WIDTH_UNITS - pageMarginUnits : photoX - gapUnits;
       return [
         { type: "flipPhoto", src: activity.photoSource, photoFit: activity.photoFit, photoBackground: activity.photoBackground, label: activity.caption, hoverCaption: activity.hoverCaption, back: flipCardBack(activity), grownHeightUnits, isFramed, connector: connectorFor(activity.connector, photoWidth), border: borderFor(activity.border, photoWidth), x: photoX, y: photoY, width: photoWidth, height: imageHeight, rotation: tilts[index % tilts.length] },
-        { type: "text", ...captionFor(activity), x: captionLeft, y: centerY, isVerticallyCentered: true, width: captionRight - captionLeft, color: COLORS.captionGray, align: isLeft ? "left" : "right" },
+        { type: "text", ...captionFor(activity), x: captionLeft, y: centerY, isVerticallyCentered: true, width: captionRight - captionLeft, color: COLORS.timelineCaptionInk, align: isLeft ? "left" : "right" },
       ];
     }),
   ];
@@ -791,8 +791,8 @@ const pageList = [
       { type: "nameplate", heading: NAMEPLATE.heading, ownerName: NAMEPLATE.ownerName, links: SOCIAL_LINKS, x: 50, y: 110, width: 300 },
       // the email is on the nameplate's third line (y ≈ 342) and the last rule ends at y ≈ 376;
       // the note sits below the rules and the arrow curls up-left from it to the email
-      { type: "doodle", src: CURVED_ARROW_SOURCE, x: 165, y: 330, width: 100, rotation: 25, mirrored: true, gray: true },
-      { type: "text", text: IF_FOUND_NOTE_TEXT, x: 215, y: 392, width: 130, fontSize: 26, font: "textExtraBold", color: COLORS.captionGray, align: "center", rotation: -4 },
+      { type: "doodle", src: CURVED_ARROW_SOURCE, x: 163, y: 328, width: 100, rotation: 25, mirrored: true, gray: true },
+      { type: "text", text: IF_FOUND_NOTE_TEXT, x: 215, y: 384, width: 130, fontSize: 26, font: "textExtraBold", color: COLORS.captionGray, align: "center", rotation: -4 },
     ],
   },
 
@@ -806,9 +806,9 @@ const pageList = [
       // No heading, to leave room for the skills; the caption and arrow under the photo name it instead.
       textBox(null, null, 182, 36, 196, 230, 2, { label: "Skills", rows: SKILL_GROUPS, isStacked: true, highlightsRowOnHover: true, isExpandable: true }),
       // the caption sits under the photo; the arrow dips under, then rises right onto the Skills box's bottom-left corner
-      { type: "text", text: SKILLS_CAPTION_TEXT, x: 104, y: 249, width: 60, fontSize: 20, font: "textExtraBold", color: COLORS.captionGray, align: "center", rotation: -4 },
-      { type: "doodle", src: CURVED_ARROW_SOURCE, x: 131, y: 252, width: 70, rotation: -20, flippedVertically: true, gray: true },
-      textBox("About me", "I'm a developer who loves learning anything from web development to data automation. Apart from technical work, I enjoy music, sports, art, and traveling. I'm always looking to meet new people and expand my comfort zone so reach out!", 30, 284, 340, 208, -1, { headingFontSize: PAGE_LAYOUT_UNITS.aboutMeHeadingFontSize }),
+      { type: "text", text: SKILLS_CAPTION_TEXT, x: 94, y: 257, width: 60, fontSize: 20, font: "textExtraBold", color: COLORS.captionGray, align: "center", rotation: -4 },
+      { type: "doodle", src: CURVED_ARROW_SOURCE, x: 124, y: 258, width: 70, rotation: -20, flippedVertically: true, gray: true },
+      textBox("About me", "I'm a developer who loves learning anything from web development to data automation. Apart from technical work, I enjoy music, sports, art, and traveling. I'm always looking to meet new people and expand my comfort zone so reach out!", 30, 284, 340, 208, -1, { headingFontSize: PAGE_LAYOUT_UNITS.aboutMeHeadingFontSize, glowsTextOnHover: true }),
     ],
   },
 
@@ -851,7 +851,7 @@ const pageList = [
       ...cornerBrackets({ x: 52, y: 142, width: 296, height: 104, toolName: "pen" }),
       { type: "text", text: WORK_INTRO_TEXT, x: 52, y: 142, width: 296, fontSize: 24, font: "textExtraBold", color: COLORS.textBoxBody, rotation: -1 },
       { type: "doodle", src: DOTS_DIVIDER_SOURCE, x: 50, y: 278, width: 300 },
-      textBox("To do", null, 40, 352, 320, 140, -1, { checklist: TODO_LIST, highlightsRowOnHover: true }),
+      textBox("To do", null, 40, 352, 320, 140, -1, { checklist: TODO_LIST, highlightsRowOnHover: true, headingFontSize: PAGE_LAYOUT_UNITS.todoHeadingFontSize }),
     ],
   },
 

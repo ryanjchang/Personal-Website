@@ -1235,8 +1235,8 @@ export const COLORS = {
   tapeRed: "rgba(190, 74, 74, 0.82)", // a muted, see-through school red: the tape holding up the Education name card
   mutedNote: "#6b6258",
 
-  nameplateInk: "#6b706c", // printed grey heading and link text
-  nameplateInkHover: "#2f3431", // a link under the pointer
+  nameplateInk: "#000000", // the printed "This journal belongs to" heading
+  nameplateLinkInk: "#000000", // the GitHub, LinkedIn and Contact me lines
   nameplateRule: "rgba(107, 112, 108, 0.6)",
   nameplateMarker: "#1c1c1f", // the owner's name, in black Sharpie
 
@@ -1244,7 +1244,8 @@ export const COLORS = {
   textBoxHeading: "#2f2a24",
   textBoxBody: "#4a4238",
   textBoxRule: "rgba(74, 66, 56, 0.3)", // table lines
-  textBoxHoverText: "#000000", // a hoverable table row under the pointer
+  textBoxText: "#000000", // About me, skill groups, coursework and to-do rows
+  timelineCaptionInk: "#000000", // the blurb (Education) or role and dates (Work) beside each timeline photo
   bannerText: "#ffffff", // writing on the red and black draping banners
   arrowNoteInk: "#2c3c6b", // navy, like the sticky-note outline (Image-Generation-Guidelines.md)
   stripNoteInk: "#000000", // the writing on the paper strips (Education: degree, graduation, honors, GPA)
@@ -1265,6 +1266,7 @@ export const COLORS = {
   checkMark: "#2f2a24",
   flipBackdrop: "rgba(40, 28, 14, 0.28)", // dims the page behind a grown photo
   interactiveHighlight: "rgba(255, 196, 92, 0.85)", // glow around a photo you can click
+  textHoverGlow: "rgba(255, 196, 92, 0.45)", // softer glow behind hoverable text (links, Contact me, table rows)
   letterFieldFocus: "rgba(255, 196, 92, 0.16)", // behind the contact letter field being typed in
   letterError: "#b5483a", // "couldn't send" beside the letter's Send
   selectionText: "#8a8278", // highlighted (selected) text in the notebook: grey, not the site's white
@@ -1419,18 +1421,19 @@ export const PAGE_LAYOUT_UNITS = {
   nameplateNameMarginBottom: 10,
   nameplateRuleGap: 34, // distance between ruled lines
   nameplateRuleThickness: 0.9,
-  nameplateLinkFontSize: 15,
-  nameplateLinkIconSize: 15,
+  nameplateLinkFontSize: 20,
+  nameplateLinkIconSize: 20,
   nameplateLinkIconWidth: 22,
   nameplateLinkGap: 10, // between icon and label
-  nameplateLinkLift: 5, // how far text sits above its line
+  nameplateLinkLift: 1, // how far text sits above its line
   nameplateLinkIndent: 8,
   textBoxPadding: 14,
   roundedTextBoxRadius: 14, // corner radius of a text box with isRounded (the Education name card)
   textBoxHeadingFontSize: 20,
   aboutMeHeadingFontSize: 28, // the About me box's heading, larger than other text box headings
+  todoHeadingFontSize: 28, // the Experience page's "To do" heading, matching About me
   textBoxHeadingMarginBottom: 6,
-  textBoxBodyFontSize: 19,
+  textBoxBodyFontSize: 20,
   textBoxShadowOffsetY: 3,
   textBoxShadowBlur: 8,
   textBoxTableLabelWidth: 92,
@@ -1439,8 +1442,8 @@ export const PAGE_LAYOUT_UNITS = {
   textBoxTableCellPaddingX: 7,
   textBoxTableCellPaddingY: 5,
   textBoxTableRuleWidth: 1,
-  textBoxStackedLabelFontSize: 14, // stacked table: label above value, for narrow cards
-  textBoxStackedValueFontSize: 13,
+  textBoxStackedLabelFontSize: 15, // stacked table: label above value, for narrow cards
+  textBoxStackedValueFontSize: 14,
   textBoxStackedRowPaddingY: 3,
   textBoxStackedLabelGap: 2, // between a label and the rule under it, and that rule and the value
   photoPlaceholderFontSize: 22,
@@ -1500,8 +1503,12 @@ export const PAGE_LAYOUT_UNITS = {
   letterCloseInset: 10,
 };
 
-/** How long a hoverable table row takes to darken under the pointer. */
-export const TEXT_BOX_ROW_HOVER_DURATION_MS = 150;
+/** The glow behind hoverable text: two blurred text shadows (page units) and how long it takes to fade in. */
+export const TEXT_HOVER_GLOW = {
+  innerBlurUnits: 4,
+  outerBlurUnits: 9,
+  fadeDurationMs: 150,
+};
 
 // ---------------------------------------------------------------- CSS custom properties
 const kebabCase = (name) =>
@@ -1527,7 +1534,9 @@ export const NOTEBOOK_CSS_VARIABLES = {
   "--hover-caption-maximum-width": HOVER_CAPTION.maximumWidthUnits,
   "--hover-caption-maximum-width-share": `${HOVER_CAPTION.maximumWidthShareOfPicture * 100}%`,
   "--hover-caption-fade-duration": `${HOVER_CAPTION.fadeDurationMs}ms`,
-  "--text-box-row-hover-duration": `${TEXT_BOX_ROW_HOVER_DURATION_MS}ms`,
+  "--text-hover-glow-inner-blur": TEXT_HOVER_GLOW.innerBlurUnits,
+  "--text-hover-glow-outer-blur": TEXT_HOVER_GLOW.outerBlurUnits,
+  "--text-hover-glow-duration": `${TEXT_HOVER_GLOW.fadeDurationMs}ms`,
   "--contact-letter-message-rows": CONTACT_LETTER.messageRowCount,
   "--contact-letter-send-arrow-width-to-length":
     CONTACT_LETTER.sendArrowWidthToLength,
