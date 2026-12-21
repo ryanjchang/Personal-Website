@@ -1479,34 +1479,37 @@ function playingCardOutline(random) {
   return [...points, ...points.slice(1, ARROW_SAMPLES.perLine)]; // run on along the top edge
 }
 
-/** The ace of diamonds on a white card, outlined in pen or pencil. */
-function drawnPlayingCard(toolName, seed) {
+/** A diamonds card (faceName, from DRAWN_PLAYING_CARD.faces) on a white card, outlined in pen or pencil. */
+function drawnPlayingCard(faceName, toolName, seed) {
   const tool = ARROW_TOOLS[toolName];
   const card = DRAWN_PLAYING_CARD;
+  const face = card.faces[faceName];
   const outline = playingCardOutline(rng(seed));
   const outlineStroke = (strokeSeed) => `<path d="${taperedOutline(outline, tool, ARROW_TAPERS.outline, strokeSeed)}"/>`;
   const secondPass = tool.secondPass
     ? `<g transform="translate(${tool.secondPass.offset.join(" ")})" opacity="${tool.secondPass.opacity}">${outlineStroke(seed + 500)}</g>`
     : "";
-  // the corner index: "A" over a small diamond, in the suit's red
+  // the corner index: the rank over a small diamond, in the suit's red
   const cornerIndex = (indexSeed) =>
-    handwriting("A", { x: card.indexCenterX, y: card.indexLetterBaseline, size: card.indexFontSize, anchor: "middle", seed: indexSeed, tilt: 3, bounce: 0.6 }) +
+    handwriting(face.indexText, { x: card.indexCenterX, y: card.indexLetterBaseline, size: card.indexFontSize, anchor: "middle", seed: indexSeed, tilt: 3, bounce: 0.6 }) +
     `<path d="${diamondPath(card.indexCenterX, card.indexDiamondCenterY, card.indexDiamond, card.sideCurve)}"/>`;
   const out = `<path d="${closedPath(outline.slice(0, -ARROW_SAMPLES.perLine + 1))}" fill="${card.cardColor}"/>
 <g filter="url(#tool)" fill="${card.suitColor}" fill-opacity="${card.suitFillOpacity}">
 ${cornerIndex(seed + 1)}
 <g transform="rotate(180 ${card.width / 2} ${card.height / 2})">${cornerIndex(seed + 2)}</g>
-<path d="${diamondPath(card.width / 2, card.bigDiamondCenterY, card.bigDiamond, card.sideCurve)}"/>
+${face.pips.map((pip) => `<path d="${diamondPath(pip.centerX, pip.centerY, pip.size, card.sideCurve)}"/>`).join("\n")}
 </g>
 <g filter="url(#tool)" fill="${tool.color}" opacity="${tool.opacity}">
 ${outlineStroke(seed)}
 ${secondPass}
 </g>`;
   const { width, height, margin } = card;
-  write(`${FOLDERS.doodles}/playing-card-ace-of-diamonds-${toolName}`, [-margin, -margin, width + 2 * margin, height + 2 * margin], drawingToolFilter(tool, seed), out);
+  write(`${FOLDERS.doodles}/playing-card-${faceName}-${toolName}`, [-margin, -margin, width + 2 * margin, height + 2 * margin], drawingToolFilter(tool, seed), out);
 }
 
-Object.keys(ARROW_TOOLS).forEach((toolName, index) => drawnPlayingCard(toolName, DRAWN_PLAYING_CARD.firstSeed + index));
+Object.entries(DRAWN_PLAYING_CARD.faces).forEach(([faceName, face]) =>
+  Object.keys(ARROW_TOOLS).forEach((toolName, index) => drawnPlayingCard(faceName, toolName, face.firstSeed + index)),
+);
 
 /** A quarter note: a filled, tilted oval head and a stem rising from its right side. */
 function drawnQuarterNote(toolName, seed) {

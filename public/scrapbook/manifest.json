@@ -1358,6 +1358,20 @@
     "group": "Doodles"
   },
   {
+    "name": "doodles/playing-card-five-of-diamonds-pen",
+    "file": "doodles/playing-card-five-of-diamonds-pen.svg",
+    "width": 116,
+    "height": 156,
+    "group": "Doodles"
+  },
+  {
+    "name": "doodles/playing-card-five-of-diamonds-pencil",
+    "file": "doodles/playing-card-five-of-diamonds-pencil.svg",
+    "width": 116,
+    "height": 156,
+    "group": "Doodles"
+  },
+  {
     "name": "doodles/quarter-note-pen",
     "file": "doodles/quarter-note-pen.svg",
     "width": 30,

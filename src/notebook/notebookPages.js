@@ -8,7 +8,7 @@
 // cover aren't numbered.
 // Coordinates are page units on a PAGE_WIDTH_UNITS × PAGE_HEIGHT_UNITS page.
 
-import { ACTIVITIES, CLOUD_LABEL, PLAYING_CARD, QUARTER_NOTE, COLORS, LETTER_CIRCLES, FLAG_ARROW, TITLE_CHARACTER_WIDTH_EM, FRONT_COVER_PAGE_NUMBER, HEADING_BANNER, NAMEPLATE, POLE_FLAG, SIDE_FLAG, HANGING_FLAG, PAGE_WIDTH_UNITS, PROJECTS, CONNECTOR_PLACEMENT, CONNECTOR_SOURCES, PAGE_LAYOUT_UNITS, COURSEWORK, COURSEWORK_PREVIEW, CURVED_ARROW_SOURCE, RIBBON_BANNER, SCROLL_BANNER, EDUCATION, IF_FOUND_NOTE_TEXT, SKILLS_CAPTION_TEXT, PROFILE_PHOTO_SOURCE, PROFILE_PHOTO_HOVER_CAPTION, SKILL_GROUPS, SOCIAL_LINKS, TAPE_WIDTH_UNITS, TAPE_HEIGHT_UNITS, TEXT_LINE_HEIGHT, TODO_LIST, WORK_CARD_BORDER, WORK_CARD_GROWN_HEIGHT_UNITS, WORK_EXPERIENCE, LETTER_BUNTING, BUBBLE_TITLE, LINE_TITLE, CORNER_BRACKET, WORK_TITLE, WORK_INTRO_TEXT, DOTS_DIVIDER_SOURCE, PROJECTS_TITLE, MORE_PROJECTS_NOTE_TEXT, MORE_TO_COME_NOTE_TEXT, HOBBIES, TICKET, TIMELINE_CAPTION } from "./constants";
+import { ACTIVITIES, CLOUD_LABEL, PLAYING_CARD, QUARTER_NOTE, COLORS, LETTER_CIRCLES, FLAG_ARROW, TITLE_CHARACTER_WIDTH_EM, FRONT_COVER_PAGE_NUMBER, HEADING_BANNER, NAMEPLATE, POLE_FLAG, SIDE_FLAG, HANGING_FLAG, PAGE_WIDTH_UNITS, PROJECTS, CONNECTOR_PLACEMENT, CONNECTOR_SOURCES, PAGE_LAYOUT_UNITS, COURSEWORK, COURSEWORK_PREVIEW, CURVED_ARROW_SOURCE, RIBBON_BANNER, SCROLL_BANNER, EDUCATION, IF_FOUND_NOTE_TEXT, SKILLS_CAPTION_TEXT, PROFILE_PHOTO_SOURCE, PROFILE_PHOTO_HOVER_CAPTION, SKILL_GROUPS, SOCIAL_LINKS, TAPE_WIDTH_UNITS, TAPE_HEIGHT_UNITS, TAPE_LABEL, TEXT_LINE_HEIGHT, TODO_LIST, WORK_CARD_BORDER, WORK_CARD_GROWN_HEIGHT_UNITS, WORK_EXPERIENCE, LETTER_BUNTING, BUBBLE_TITLE, LINE_TITLE, CORNER_BRACKET, WORK_TITLE, WORK_INTRO_TEXT, DOTS_DIVIDER_SOURCE, PROJECTS_TITLE, MORE_PROJECTS_NOTE_TEXT, MORE_TO_COME_NOTE_TEXT, HOBBIES, TICKET, TIMELINE_CAPTION } from "./constants";
 import { ticketGeometry, stubNudge } from "./ticketShape";
 
 
@@ -251,14 +251,14 @@ function cloudLabel(name, { centerX, centerY, width, toolName }) {
 }
 
 /**
- * The ace of diamonds drawn in pen or pencil (toolName) on a white card, its top-left corner at
- * (x, y) and width page units across, tilted by rotation degrees.
+ * A playing card (faceName, one of PLAYING_CARD.faces) drawn in pen or pencil (toolName) on a
+ * white card, its top-left corner at (x, y) and width page units across, tilted by rotation degrees.
  */
-function playingCard({ x, y, width, rotation = 0, toolName = "pen" }) {
+function playingCard({ faceName, x, y, width, rotation = 0, toolName = "pen" }) {
   const { fileViewBox, fileCardWidth } = PLAYING_CARD;
   const scale = width / fileCardWidth;
   // the file's (0, 0) is the card's top-left corner; its viewBox starts a margin before that
-  return { type: "doodle", src: PLAYING_CARD.source(toolName), x: x + fileViewBox.left * scale, y: y + fileViewBox.top * scale, width: fileViewBox.width * scale, rotation };
+  return { type: "doodle", src: PLAYING_CARD.source(faceName, toolName), x: x + fileViewBox.left * scale, y: y + fileViewBox.top * scale, width: fileViewBox.width * scale, rotation };
 }
 
 /**
@@ -609,18 +609,34 @@ const TRAVEL_PAGE = [
 // Far enough from the spine that on page 15 it clears the notebook's paper clip.
 const HOBBIES_HANGING_FLAG = { left: 96, flagWidth: 60, color: "blue" };
 const HOBBIES_HANGING_FLAG_BACK = { ...HOBBIES_HANGING_FLAG, left: PAGE_WIDTH_UNITS - HOBBIES_HANGING_FLAG.left - HOBBIES_HANGING_FLAG.flagWidth };
-// Page 14: Gym on the hanging flag beside its photo; below, a Magic photo with the ace of diamonds
-// laid over its top-right corner (the card says "magic" on its own, so no name is written).
+/**
+ * A strip of yellow tape width page units wide with text written across it, centred on
+ * (centerX, centerY) and tilted by rotation degrees; the text tilts with the tape.
+ */
+function tapeLabel(text, { centerX, centerY, width, rotation = 0 }) {
+  const { height, font, fontSize } = TAPE_LABEL;
+  const left = centerX - width / 2;
+  return [
+    { type: "tape", x: left, y: centerY - height / 2, width, height, rotation, color: COLORS.tape },
+    { type: "text", text, x: left, y: centerY - (fontSize * TEXT_LINE_HEIGHT) / 2, width, fontSize, font, color: COLORS.textBoxHeading, align: "center", rotation },
+  ];
+}
+
+// Page 14: Gym on the hanging flag beside its photo; below, two drawn cards fanned out like a hand,
+// the five of diamonds under and to the left of the ace (the pair reaches down to about y 456),
+// with "Magic Tricks" on a strip of tape below them, its right end tucked under the five's corner.
+// Later items lie on top, so the tape comes first.
 const GYM_AND_MAGIC_PAGE = [
   ...hangingFlag(HOBBIES.gym.name, HOBBIES_HANGING_FLAG),
   framedPhoto(HOBBIES.gym.pictures.muscleUp, 196, 30, 124, 196, 1.5),
-  framedPhoto(null, 24, 270, 200, 200, -1), // magic
-  playingCard({ x: 200, y: 250, width: 120, rotation: -6, toolName: "pen" }), // last, so it lies on the photo
+  ...tapeLabel(HOBBIES.magic.tapeLabel, { centerX: 108, centerY: 445, width: 164, rotation: -2 }),
+  playingCard({ faceName: PLAYING_CARD.faces.fiveOfDiamonds, x: 156, y: 274, width: 120, rotation: -18, toolName: "pen" }),
+  playingCard({ faceName: PLAYING_CARD.faces.aceOfDiamonds, x: 216, y: 262, width: 120, rotation: -6, toolName: "pen" }), // after the five, so it lies on top
 ];
 // Page 15, the back of page 14: Violin on the back of the hanging flag, with a quarter note beside it,
 // next to a photo; below, Guitar in lettered circles over a wide photo.
 const VIOLIN_AND_GUITAR_PAGE = [
-  framedPhoto(null, 28, 30, 180, 190, -1.5), // violin
+  framedPhoto(HOBBIES.violin.pictures.violin, 28, 30, 180, 190, -1.5),
   ...hangingFlag(HOBBIES.violin.name, HOBBIES_HANGING_FLAG_BACK), // the back of page 14's Gym flag
   // right of the flag, halfway to the page's edge, level with the name written down it
   quarterNote({ centerX: HOBBIES_HANGING_FLAG_BACK.left + HOBBIES_HANGING_FLAG_BACK.flagWidth + 50, top: 98, height: 36, rotation: 5, toolName: "pen" }),
@@ -877,7 +893,7 @@ const pageList = [
   // // 17 — page 17: blank, the back of Game's sheet (also keeps the page count even, so the book
   // // closes on its back cover)
   // { kind: "plain", items: [] },
-  // 16 — inside back cover, with a note that more is on the way
+  // 16 — page 16: inside back cover, with a note that more is on the way
   {
     kind: "inside",
     items: [{ type: "text", text: MORE_TO_COME_NOTE_TEXT, x: 50, y: 236, width: 300, fontSize: 40, font: "scribble", color: COLORS.captionGray, align: "center", rotation: -3 }],
@@ -886,7 +902,7 @@ const pageList = [
   { kind: "backcover", items: [] },
 ];
 
-const LAST_NUMBERED_PAGE_INDEX = pageList.length - 3; // the inside back cover and back cover aren't numbered
+const LAST_NUMBERED_PAGE_INDEX = pageList.length - 2; // the inside back cover is numbered; the back cover isn't
 
 export const pages = pageList.map((page, index) => {
   const isNumbered = index <= LAST_NUMBERED_PAGE_INDEX;

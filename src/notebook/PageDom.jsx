@@ -431,7 +431,7 @@ function PageItem({ item }) {
       );
     }
     case "tape":
-      return <div className="page-item page-tape" style={{ ...positionStyle, "--item-height": TAPE_HEIGHT_UNITS, background: item.color }} />;
+      return <div className="page-item page-tape" style={{ ...positionStyle, "--item-height": item.height || TAPE_HEIGHT_UNITS, background: item.color }} />;
     case "note":
       return (
         <div className="page-item page-note" style={{ ...positionStyle, "--item-height": item.height, background: item.color }}>

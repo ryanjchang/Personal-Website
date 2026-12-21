@@ -51,6 +51,13 @@
 .notebook-mobile-controls {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+}
+
+/* The current page and the page count between the arrows: shown, not editable. */
+.notebook-mobile-pager {
+  font-size: var(--layout-pager-font-size);
+  color: var(--color-ink);
 }
 
 .notebook-mobile-arrow {

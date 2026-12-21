@@ -325,19 +325,30 @@ export const DRAWN_BOX = { width: 150, height: 80, cornerJitter: 3, overshoot: 5
 // round again past its start, the way a hand-drawn loop closes.
 export const DRAWN_CLOUD = { width: 160, height: 90, bumpCount: 11, bumpHeight: 10, bumpJitter: 0.25, closingOverlap: 0.03, margin: 8, firstSeed: 480 };
 
-// The ace of diamonds, drawn in pen or pencil on a white card: width × height is the card from
+// Playing cards (diamonds), drawn in pen or pencil on a white card: width × height is the card from
 // (0, 0), its corners rounded by cornerRadius, each corner nudged by up to cornerJitter so the
-// outline looks hand-drawn. The corner index ("A" over a small diamond) sits at indexCenterX from
+// outline looks hand-drawn. The corner index (the rank over a small diamond) sits at indexCenterX from
 // the left, the letter's baseline at indexLetterBaseline, the small diamond centred at
-// indexDiamondCenterY; the bottom-right index is the same turned half round. The big diamond is
-// centred at (width / 2, bigDiamondCenterY). Diamonds are half-width × half-height; their sides
+// indexDiamondCenterY; the bottom-right index is the same turned half round. Each face lists its
+// own diamonds below. Diamonds are half-width × half-height; their sides
 // curve in by sideCurve of that.
 export const DRAWN_PLAYING_CARD = {
   width: 100, height: 140, cornerRadius: 9, cornerJitter: 1.2,
   cardColor: "#fcfaf3", suitColor: "#c0392b", suitFillOpacity: 0.85,
   indexCenterX: 13, indexLetterBaseline: 24, indexFontSize: 18, indexDiamondCenterY: 33, indexDiamond: { halfWidth: 5, halfHeight: 7 },
-  bigDiamondCenterY: 58, bigDiamond: { halfWidth: 17, halfHeight: 24 }, sideCurve: 0.18,
-  margin: 8, firstSeed: 540,
+  sideCurve: 0.18,
+  margin: 8,
+  // One file per face and tool, named playing-card-{face}-{tool}: the corner index text, the
+  // diamonds in the middle (centre and size each), and its first seed (one more per tool).
+  faces: {
+    "ace-of-diamonds": { indexText: "A", pips: [{ centerX: 50, centerY: 58, size: { halfWidth: 17, halfHeight: 24 } }], firstSeed: 540 },
+    // four diamonds near the corners and one in the middle, clear of the corner indices
+    "five-of-diamonds": {
+      indexText: "5",
+      pips: [[34, 42], [66, 42], [50, 70], [34, 98], [66, 98]].map(([centerX, centerY]) => ({ centerX, centerY, size: { halfWidth: 9, halfHeight: 13 } })),
+      firstSeed: 542,
+    },
+  },
 };
 
 // A quarter note drawn in pen or pencil: a filled oval head (headRadiusX × headRadiusY, tilted by

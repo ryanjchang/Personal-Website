@@ -44,6 +44,8 @@ export const DEFAULT_PATH_STROKE_WIDTH_UNITS = 1.5;
 export const TEXT_LINE_HEIGHT = 1.15;
 export const TAPE_HEIGHT_UNITS = 22;
 export const TAPE_WIDTH_UNITS = 70;
+// A wider strip of tape with a word written on it (Magic's heading): its height and lettering.
+export const TAPE_LABEL = { height: 36, font: "title", fontSize: 26 };
 
 // Warm paper grain drawn once into a canvas tile (see paperNoise.js).
 export const PAPER_NOISE = {
@@ -216,12 +218,13 @@ export const CLOUD_LABEL = {
   fontSizeToCloudHeight: 0.36, // the name's font size ÷ the cloud's height on the page
 };
 
-// The ace of diamonds drawn on a white card (doodles/playing-card-ace-of-diamonds-*.svg), standing
-// in for Magic's heading. The numbers come from the file (DRAWN_PLAYING_CARD in
+// Diamonds cards drawn on white cards (doodles/playing-card-{face}-*.svg), fanned out on Magic's
+// page. The numbers come from the file (DRAWN_PLAYING_CARD in
 // scripts/scrapbook-assets/constants.mjs): the card runs from (0, 0).
 export const PLAYING_CARD = {
-  source: (toolName) =>
-    `/scrapbook/doodles/playing-card-ace-of-diamonds-${toolName}.svg`, // "pen" or "pencil"
+  faces: { aceOfDiamonds: "ace-of-diamonds", fiveOfDiamonds: "five-of-diamonds" },
+  source: (faceName, toolName) =>
+    `/scrapbook/doodles/playing-card-${faceName}-${toolName}.svg`, // toolName: "pen" or "pencil"
   fileViewBox: { left: -8, top: -8, width: 116, height: 156 },
   fileCardWidth: 100,
 };
@@ -1104,7 +1107,11 @@ export const HOBBIES = {
       "muscle-up.jpg": "First muscle up",
     }),
   },
-  magic: { name: "Magic", pictures: {} },
+  magic: {
+    name: "Magic",
+    tapeLabel: "Magic Tricks", // written on the tape beneath the playing cards
+    pictures: {},
+  },
   guitar: {
     name: "Guitar",
     pictures: hobbyPictures("guitar", {
@@ -1121,7 +1128,12 @@ export const HOBBIES = {
       "minecraft.jpg": "Minecraft",
     }),
   },
-  violin: { name: "Violin", pictures: {} },
+  violin: {
+    name: "Violin",
+    pictures: hobbyPictures("violin", {
+      "violin.jpg": "",
+    }),
+  },
   chess: { name: "Chess", pictures: {} },
   communityService: { name: "Community Service", pictures: {} },
 };
