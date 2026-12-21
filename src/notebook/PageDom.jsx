@@ -1,12 +1,18 @@
-import { useContext, useEffect, useId, useRef, useState } from "react";
+import { useContext, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { ContactLetterContext } from "./ContactLetter";
 import {
+  ARROW_NOTE,
+  CURVED_ARROW_SOURCE,
+  DRAPE_BANNER,
+  EXPANDABLE_PHOTO,
+  EXPANDABLE_TEXT_BOX,
   FLIP_PHOTO,
   NAMEPLATE,
   PAGE_LAYOUT_UNITS,
   PAGE_WIDTH_UNITS,
   PAGE_HEIGHT_UNITS,
   PAGE_FONTS,
+  FONT_FAMILIES,
   DEFAULT_FONT_SIZE_UNITS,
   DEFAULT_BOX_FONT_SIZE_UNITS,
   DEFAULT_PATH_STROKE_WIDTH_UNITS,
@@ -18,6 +24,111 @@ import { paperNoiseUrl } from "./paperNoise";
 
 // Renders one page as DOM. Sizes use --page-unit (one page unit), defined in
 // page.css from the page's container width, so the page scales to any size.
+
+// A paper band hanging in a U across the whole page, its text written along the curve.
+// One SVG in the file's own units: its viewBox is cropped to x = 0…fileLength (the page
+// width), so neither the file's side padding nor its shadow can reach past the page edges.
+function DrapeBannerItem({ item }) {
+  const centrelineId = useId();
+  const { fileViewBox, fileLength, fileSag, fileBandHeight, fontSizeToBandHeight, letterSpacingUnits, baselineShiftEm } = DRAPE_BANNER;
+  // A quadratic curve dips halfway to its control point, so the control sits at twice the sag.
+  const centrelinePath = `M 0 0 Q ${fileLength / 2} ${2 * fileSag} ${fileLength} 0`;
+  return (
+    <svg
+      className="page-drape-banner"
+      style={{ "--item-y": item.y }}
+      viewBox={`0 ${fileViewBox.top} ${fileLength} ${fileViewBox.height}`}
+      role="img"
+      aria-label={item.text}
+    >
+      <image href={DRAPE_BANNER.source(item.color)} x={fileViewBox.left} y={fileViewBox.top} width={fileViewBox.width} height={fileViewBox.height} />
+      <path id={centrelineId} d={centrelinePath} fill="none" />
+      <text fontSize={fileBandHeight * fontSizeToBandHeight} letterSpacing={letterSpacingUnits} fill={item.textColor || COLORS.bannerText} dy={`${baselineShiftEm}em`} aria-hidden="true">
+        <textPath href={`#${centrelineId}`} startOffset="50%" textAnchor="middle">
+          {item.text}
+        </textPath>
+      </text>
+    </svg>
+  );
+}
+
+// A paper band placed anywhere on the page (straight, or sagging into a curve), its text written along the band.
+// Drawn in a page-sized SVG in page units, so whatever reaches past the page edges is cut off.
+function BandBannerItem({ item }) {
+  const centrelineId = useId();
+  const { fileViewBox, x, y, length, rise, sag = 0 } = item;
+  // The band's centreline is a parabola from (x, y) to (x + length, y − rise) that sags sag below the
+  // straight line in the middle; as a quadratic curve, its control point sits twice the sag below the midpoint.
+  const centrelinePath = `M ${x} ${y} Q ${x + length / 2} ${y - rise / 2 + 2 * sag} ${x + length} ${y - rise}`;
+  return (
+    <svg
+      className="page-band-banner"
+      viewBox={`0 0 ${PAGE_WIDTH_UNITS} ${PAGE_HEIGHT_UNITS}`}
+      role="img"
+      aria-label={item.text}
+      style={item.font ? { "--band-banner-font": FONT_FAMILIES[item.font] } : undefined} // a FONT_FAMILIES key; the title font if unset
+    >
+      <image href={item.source} x={x + fileViewBox.left} y={y + fileViewBox.top} width={fileViewBox.width} height={fileViewBox.height} />
+      <path id={centrelineId} d={centrelinePath} fill="none" />
+      <text fontSize={item.fontSize} letterSpacing={DRAPE_BANNER.letterSpacingUnits} fill={item.textColor || COLORS.bannerText} dy={`${DRAPE_BANNER.baselineShiftEm}em`} aria-hidden="true">
+        <textPath href={`#${centrelineId}`} startOffset={`${item.textOffsetPercent}%`} textAnchor="middle">
+          {item.text}
+        </textPath>
+      </text>
+    </svg>
+  );
+}
+
+// A banner image with its text written along a curve, both in the image file's own units
+// (viewBox = fileViewBox), so the text bends with the banner at any size.
+function CurvedBannerItem({ item, positionStyle }) {
+  const centrelineId = useId();
+  const { fileViewBox } = item;
+  return (
+    <svg
+      className="page-item page-curved-banner"
+      style={positionStyle}
+      viewBox={`${fileViewBox.left} ${fileViewBox.top} ${fileViewBox.width} ${fileViewBox.height}`}
+      role="img"
+      aria-label={item.text}
+    >
+      <image href={item.source} x={fileViewBox.left} y={fileViewBox.top} width={fileViewBox.width} height={fileViewBox.height} />
+      <path id={centrelineId} d={item.centrelinePath} fill="none" />
+      <text fontSize={item.fileFontSize} fill={item.textColor || COLORS.textBoxHeading} dy={`${DRAPE_BANNER.baselineShiftEm}em`} aria-hidden="true">
+        <textPath href={`#${centrelineId}`} startOffset="50%" textAnchor="middle">
+          {item.text}
+        </textPath>
+      </text>
+    </svg>
+  );
+}
+
+// Sticky-note paper cut into an arrow, with one line of handwriting between its sticky
+// strip and its point. pointsLeft mirrors the paper (its viewBox padding is even on both
+// sides, so the note stays in place) and moves the text area to match.
+function ArrowNoteItem({ item, positionStyle }) {
+  const { fileViewBox, fileNoteWidth, fileNoteHeight, fileAdhesiveWidth, filePointLength, fontSizeToNoteHeight } = ARROW_NOTE;
+  const scale = item.width / fileNoteWidth;
+  const textLeft = item.pointsLeft ? filePointLength : fileAdhesiveWidth;
+  return (
+    <div
+      className={`page-item page-arrow-note${item.pointsLeft ? " page-arrow-note-points-left" : ""}`}
+      style={{
+        ...positionStyle,
+        "--item-height": fileNoteHeight * scale,
+        "--arrow-note-paper-left": fileViewBox.left * scale,
+        "--arrow-note-paper-top": fileViewBox.top * scale,
+        "--arrow-note-paper-width": fileViewBox.width * scale,
+        "--arrow-note-text-left": textLeft * scale,
+        "--arrow-note-text-width": (fileNoteWidth - fileAdhesiveWidth - filePointLength) * scale,
+        "--arrow-note-font-size": fileNoteHeight * scale * fontSizeToNoteHeight,
+      }}
+    >
+      <img className="page-arrow-note-paper" src={ARROW_NOTE.source(item.color)} alt="" draggable={false} />
+      <span className="page-arrow-note-text">{item.text}</span>
+    </div>
+  );
+}
 
 // The inside cover's ownership plate: an arced heading, the owner's name in
 // black marker, and one ruled line per link (plus blank lines under them). A
@@ -100,7 +211,65 @@ function NameplateItem({ item, positionStyle }) {
   );
 }
 
-const fontForItem = (item) => PAGE_FONTS[item.font || "hand"].replace("{size}", item.fontSize || DEFAULT_FONT_SIZE_UNITS);
+const fontForItem = (item) => PAGE_FONTS[item.font || "scribble"].replace("{size}", item.fontSize || DEFAULT_FONT_SIZE_UNITS);
+
+/**
+ * What a text box holds: a title-font heading and body text, a
+ * two-column table of label / value rows, or a checklist.
+ */
+function TextBoxContent({ item }) {
+  return (
+    <>
+      {item.heading && (
+        // headingColor: the heading is written on a coloured tab, like a subject divider
+        <div className={`page-text-box-heading${item.headingColor ? " page-text-box-heading-tab" : ""}`} style={item.headingColor ? { background: item.headingColor } : undefined}>
+          {item.heading}
+        </div>
+      )}
+      {item.text && <div className="page-text-box-body">{item.text}</div>}
+      {item.checklist?.length > 0 && (
+        <table className={`page-text-box-table page-checklist${item.isCompactChecklist ? " page-checklist-compact" : ""}${item.highlightsRowOnHover ? " page-text-box-table-hoverable" : ""}`}>
+          <tbody>
+            {item.checklist.map((task) => (
+              <tr key={task.text} className={task.done ? "page-checklist-done" : undefined}>
+                <td className="page-checklist-box-cell">
+                  {/* a hand-drawn box, with a check that pokes out past it when done */}
+                  <span className="page-checklist-box" role="img" aria-label={task.done ? "done" : "not done"}>
+                    {task.done && (
+                      <svg viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M2.5 8.5 L6.5 13 L17 0" />
+                      </svg>
+                    )}
+                  </span>
+                </td>
+                <td>{task.text}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      {item.hasMoreArrow && (
+        // under a shortened list: an arrow pointing on to the rest, with an optional label
+        <div className="page-text-box-more">
+          {item.moreLabel && <span>{item.moreLabel}</span>}
+          <img className="page-text-box-more-arrow" src={CURVED_ARROW_SOURCE} alt="" draggable={false} />
+        </div>
+      )}
+      {item.rows?.length > 0 && (
+        <table className={`page-text-box-table${item.isStacked ? " page-text-box-table-stacked" : ""}${item.highlightsRowOnHover ? " page-text-box-table-hoverable" : ""}`}>
+          <tbody>
+            {item.rows.map((row) => (
+              <tr key={row.label} className={row.color ? "page-text-box-table-row-colored" : undefined} style={row.color ? { background: row.color } : undefined}>
+                <th scope="row">{row.label}</th>
+                <td>{row.value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </>
+  );
+}
 
 function PageItem({ item }) {
   const positionStyle = {
@@ -138,7 +307,7 @@ function PageItem({ item }) {
         </div>
       );
     case "text": {
-      // "600 40px Caveat" → weight / size / family, re-expressed in page units.
+      // "400 40px 'Runethia', cursive" → weight / size / family, re-expressed in page units.
       const [, fontWeight, fontSize, fontFamily] = fontForItem(item).match(/^(?:(\d+) )?(\d+)px (.+)$/);
       return (
         <div
@@ -186,49 +355,24 @@ function PageItem({ item }) {
         />
       );
     case "textBox":
-      // A paper card with a marker heading and handwritten body text, a
+      // A paper card with a title-font heading and body text, a
       // two-column table of label / value rows, or a checklist.
       return (
         <div className="page-item page-text-box" style={{ ...positionStyle, "--item-height": item.height }}>
-          {item.heading && <div className="page-text-box-heading">{item.heading}</div>}
-          {item.text && <div className="page-text-box-body">{item.text}</div>}
-          {item.checklist?.length > 0 && (
-            <table className="page-text-box-table page-checklist">
-              <tbody>
-                {item.checklist.map((task) => (
-                  <tr key={task.text} className={task.done ? "page-checklist-done" : undefined}>
-                    <td className="page-checklist-box-cell">
-                      {/* a hand-drawn box, with a check that pokes out past it when done */}
-                      <span className="page-checklist-box" role="img" aria-label={task.done ? "done" : "not done"}>
-                        {task.done && (
-                          <svg viewBox="0 0 16 16" aria-hidden="true">
-                            <path d="M2.5 8.5 L6.5 13 L17 0" />
-                          </svg>
-                        )}
-                      </span>
-                    </td>
-                    <td>{task.text}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-          {item.rows?.length > 0 && (
-            <table className="page-text-box-table">
-              <tbody>
-                {item.rows.map((row) => (
-                  <tr key={row.label} className={row.color ? "page-text-box-table-row-colored" : undefined} style={row.color ? { background: row.color } : undefined}>
-                    <th scope="row">{row.label}</th>
-                    <td>{row.value}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
+          <TextBoxContent item={item} />
         </div>
       );
     case "nameplate":
       return <NameplateItem item={item} positionStyle={positionStyle} />;
+    case "curvedBanner":
+      return <CurvedBannerItem item={item} positionStyle={positionStyle} />;
+    case "bandBanner":
+      return <BandBannerItem item={item} />;
+    case "drapeBanner":
+      // Spans the whole page width; only y is used.
+      return <DrapeBannerItem item={item} />;
+    case "arrowNote":
+      return <ArrowNoteItem item={item} positionStyle={positionStyle} />;
     case "path":
       // Free-form line (e.g. a curvy timeline), in page units.
       return (
@@ -452,6 +596,126 @@ function FlipPhoto({ item, stage, onOpen, onClose }) {
 }
 
 /**
+ * A text box that, on click, straightens and scales up to the middle of the
+ * page; its layout stays the same, only bigger. stage: "rest" | "open" |
+ * "closing", as for FlipPhoto, and the page (PageDom) owns it the same way.
+ *
+ * item.openContent (optional): fields that replace the item's while it is open,
+ * such as a longer checklist and a wider layout width. The box is then as tall
+ * as that content needs: it is measured before the browser paints, so it can
+ * be centred and scaled to fit the page.
+ */
+function ExpandableTextBox({ item, stage, onOpen, onClose }) {
+  const isOpen = stage === "open";
+  const boxElement = useRef(null);
+  const [openHeightUnits, setOpenHeightUnits] = useState(null);
+  const hasOpenContent = isOpen && Boolean(item.openContent);
+  const shownItem = hasOpenContent ? { ...item, ...item.openContent } : item;
+  useLayoutEffect(() => {
+    if (!hasOpenContent) {
+      setOpenHeightUnits(null);
+      return;
+    }
+    const element = boxElement.current;
+    const pixelsPerUnit = element.offsetWidth / shownItem.width;
+    setOpenHeightUnits(element.offsetHeight / pixelsPerUnit);
+  }, [hasOpenContent, shownItem.width]);
+  const height = hasOpenContent ? openHeightUnits ?? item.height : item.height;
+  const scale = Math.min(EXPANDABLE_TEXT_BOX.grownWidthUnits / shownItem.width, EXPANDABLE_TEXT_BOX.maximumGrownHeightUnits / height);
+  const style = {
+    "--item-x": item.x,
+    "--item-y": item.y,
+    "--item-width": shownItem.width,
+    "--item-height": height,
+    "--item-rotation": isOpen ? 0 : item.rotation || 0,
+    // open: move the box's centre to the page's centre, then scale it up about that centre
+    "--expand-shift-x": isOpen ? PAGE_WIDTH_UNITS / 2 - (item.x + shownItem.width / 2) : 0,
+    "--expand-shift-y": isOpen ? PAGE_HEIGHT_UNITS / 2 - (item.y + height / 2) : 0,
+    "--expand-scale": isOpen ? scale : 1,
+    // open content is as tall as it needs until measured
+    height: hasOpenContent && openHeightUnits === null ? "auto" : undefined,
+  };
+  const activate = (isKeyboard) => (stage === "rest" ? onOpen(isKeyboard) : isOpen && onClose());
+  const handleKeyDown = (keyEvent) => {
+    if (keyEvent.key === "Enter" || keyEvent.key === " ") {
+      keyEvent.preventDefault();
+      activate(true);
+    }
+  };
+  return (
+    <div
+      ref={boxElement}
+      className={`page-item page-text-box page-text-box-expandable page-text-box-expandable-${stage}`}
+      style={style}
+      role="button"
+      tabIndex={0}
+      aria-expanded={isOpen}
+      aria-label={isOpen ? `${item.heading}, enlarged. Press Escape or click to shrink` : `${item.heading}: show larger`}
+      onClick={() => activate(false)}
+      onKeyDown={handleKeyDown}
+    >
+      <TextBoxContent item={shownItem} />
+    </div>
+  );
+}
+
+/**
+ * A framed photo that, on click, straightens and scales up to the middle of the
+ * page, frame and all. stage: "rest" | "open" | "closing", as for FlipPhoto,
+ * and the page (PageDom) owns it the same way.
+ */
+function ExpandablePhoto({ item, stage, onOpen, onClose }) {
+  const isOpen = stage === "open";
+  // item.height counts only the image; the frame adds its padding above and below
+  const outerHeight = item.height + 2 * PAGE_LAYOUT_UNITS.photoPadding;
+  const scale = Math.min(EXPANDABLE_PHOTO.grownWidthUnits / item.width, EXPANDABLE_PHOTO.maximumGrownHeightUnits / outerHeight);
+  const style = {
+    "--item-x": item.x,
+    "--item-y": item.y,
+    "--item-width": item.width,
+    "--item-rotation": isOpen ? 0 : item.rotation || 0,
+    // open: move the photo's centre to the page's centre, then scale it up about that centre
+    "--expand-shift-x": isOpen ? PAGE_WIDTH_UNITS / 2 - (item.x + item.width / 2) : 0,
+    "--expand-shift-y": isOpen ? PAGE_HEIGHT_UNITS / 2 - (item.y + outerHeight / 2) : 0,
+    "--expand-scale": isOpen ? scale : 1,
+  };
+  const activate = (isKeyboard) => (stage === "rest" ? onOpen(isKeyboard) : isOpen && onClose());
+  const handleKeyDown = (keyEvent) => {
+    if (keyEvent.key === "Enter" || keyEvent.key === " ") {
+      keyEvent.preventDefault();
+      activate(true);
+    }
+  };
+  const label = item.caption || "Photo";
+  const imageHeightStyle = { height: `calc(${item.height} * var(--page-unit))` };
+  return (
+    <figure
+      className={`page-item page-photo page-photo-expandable page-photo-expandable-${stage}`}
+      style={style}
+      role="button"
+      tabIndex={0}
+      aria-expanded={isOpen}
+      aria-label={isOpen ? `${label}, enlarged. Press Escape or click to shrink` : `${label}: show larger`}
+      onClick={() => activate(false)}
+      onKeyDown={handleKeyDown}
+    >
+      {item.src ? (
+        <img src={item.src} alt={item.caption || ""} draggable={false} style={imageHeightStyle} />
+      ) : (
+        // No image yet: a grey placeholder the same size the photo will be.
+        <div className="page-photo-placeholder" style={imageHeightStyle}>{item.placeholderLabel || "photo"}</div>
+      )}
+    </figure>
+  );
+}
+
+/** The parts of a page that open over it: flip photos, expandable text boxes and expandable photos. */
+const OPENABLE_ITEM_COMPONENTS = { flipPhoto: FlipPhoto };
+// item types that open only when marked isExpandable
+const EXPANDABLE_ITEM_COMPONENTS = { textBox: ExpandableTextBox, photo: ExpandablePhoto };
+const openableComponentFor = (item) => (item.isExpandable ? EXPANDABLE_ITEM_COMPONENTS[item.type] : OPENABLE_ITEM_COMPONENTS[item.type]);
+
+/**
  * isActive: the page is on the spread being shown. Hidden pages are inert (no
  * focus, no clicks), and an open photo snaps shut when its page is turned away.
  *
@@ -523,9 +787,10 @@ export function PageDom({ page, isActive = true, onFlipOpenChange, isDimmed = fa
       style={{ aspectRatio: `${PAGE_WIDTH_UNITS} / ${PAGE_HEIGHT_UNITS}`, "--paper-noise": `url(${paperNoiseUrl()})` }}
       inert={!isActive}
     >
-      {page.items.map((item, itemIndex) =>
-        item.type === "flipPhoto" ? (
-          <FlipPhoto
+      {page.items.map((item, itemIndex) => {
+        const OpenableItem = openableComponentFor(item);
+        return OpenableItem ? (
+          <OpenableItem
             key={itemIndex}
             item={item}
             stage={openFlip?.itemIndex === itemIndex ? openFlip.stage : "rest"}
@@ -534,8 +799,8 @@ export function PageDom({ page, isActive = true, onFlipOpenChange, isDimmed = fa
           />
         ) : (
           <PageItem key={itemIndex} item={item} />
-        )
-      )}
+        );
+      })}
       {isFlipOpen && <div className="page-flip-backdrop" onClick={closeFlipPhoto} />}
       {isDimmed && !isFlipOpen && <div className="page-flip-backdrop" onClick={onDimmedClick} />}
       {page.pageNumber != null && page.showPageNumber && (

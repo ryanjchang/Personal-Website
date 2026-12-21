@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 56 105.28" width="56" height="105.28">
+<defs>
+<filter id="tool" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="610" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2" xChannelSelector="R" yChannelSelector="G" result="moved"/></filter>
+</defs>
+<path d="M0 0 L20.7 83.7 L44 0 Z" fill="#f6dc4a" fill-opacity="0.55" style="mix-blend-mode: multiply"/>
+<g filter="url(#tool)" fill="#24211f" opacity="0.92">
+<path d="M-1.05 0.26 L0.04 6.34 L1.52 12.31 L2.99 18.3 L4.38 24.3 L5.89 30.27 L7.42 36.24 L8.79 42.24 L10.28 48.22 L11.81 54.19 L13.27 60.17 L14.66 66.17 L16.21 72.14 L17.78 78.09 L20.71 85.17 L23.79 78.13 L25.5 72.16 L27.12 66.17 L28.81 60.2 L30.41 54.2 L32.11 48.23 L33.82 42.26 L35.46 36.28 L37.15 30.31 L38.77 24.31 L40.49 18.35 L42.15 12.37 L43.87 6.41 L44.93 0.26 L43.07 -0.26 L40.8 5.55 L39.2 11.55 L37.53 17.53 L35.92 23.52 L34.22 29.49 L32.58 35.48 L30.89 41.45 L29.27 47.44 L27.65 53.43 L25.92 59.39 L24.29 65.38 L22.57 71.35 L20.96 77.34 L20.71 82.25 L20.69 77.37 L19.3 71.37 L17.89 65.37 L16.32 59.42 L14.82 53.44 L13.39 47.45 L11.92 41.47 L10.34 35.52 L8.91 29.52 L7.45 23.54 L5.89 17.58 L4.4 11.6 L2.92 5.62 L1.05 -0.26 Z"/>
+
+</g>
+</svg>

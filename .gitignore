@@ -25,3 +25,8 @@ dist-ssr
 
 #
 .env
+
+# Full-size hobby photos; the site uses the resized copies in public/ (scripts/resize-hobby-pictures.ps1)
+originals/
+# Source fonts for the scrapbook drawing generator (some are licensed for personal use only)
+scripts/scrapbook-assets/fonts/

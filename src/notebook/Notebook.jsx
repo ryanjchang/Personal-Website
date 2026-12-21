@@ -4,6 +4,7 @@ import { ContactLetter, ContactLetterContext } from "./ContactLetter";
 import { Chevron } from "./Chevron";
 import { MobileNotebook } from "./MobileNotebook";
 import { useIsNarrowScreen } from "./useIsNarrowScreen";
+import { playNotebookSound, preloadNotebookSounds } from "./notebookSounds";
 import { pages, SECTIONS, PAGE_COUNT, leftPageIndexForPageNumber, pageNumberForLeftPageIndex } from "./notebookPages";
 import {
   SPRING_STIFFNESS,
@@ -26,9 +27,12 @@ import {
   DRAG_VELOCITY_PROJECTION_SECONDS,
   PAGE_NUMBER_INPUT_MAX_DIGITS,
   PAGE_TURN_KEYS,
+  COVER_JUMP_KEYS,
+  ENLARGED_ITEM_SELECTOR,
   PAGE_WIDTH_UNITS,
   NOTEBOOK_CSS_VARIABLES,
 } from "./constants";
+import "./fonts.css";
 import "./page.css";
 import "./notebook.css";
 
@@ -49,6 +53,17 @@ const OPEN_ANGLE_DEGREES = 180;
 const HALF_OPEN_ANGLE_DEGREES = OPEN_ANGLE_DEGREES / 2;
 
 const isCoverSheet = (sheetIndex) => sheetIndex === 0 || sheetIndex === SHEET_COUNT - 1;
+
+/** The sound for a sheet setting off toward restingAngle: paper flips, a cover thuds shut, a cover opening is silent. */
+const playSheetTurnSound = (sheetIndex, restingAngle) => {
+  if (!isCoverSheet(sheetIndex)) {
+    playNotebookSound("pageFlip");
+    return;
+  }
+  const isFrontCoverClosing = sheetIndex === 0 && restingAngle === 0;
+  const isBackCoverClosing = sheetIndex === SHEET_COUNT - 1 && restingAngle === OPEN_ANGLE_DEGREES;
+  if (isFrontCoverClosing || isBackCoverClosing) playNotebookSound("coverClose");
+};
 
 // A section's tab rides on the back of the sheet you turn to reach that section.
 const tabsBySheetIndex = {};
@@ -215,6 +230,7 @@ function BookNotebook({ initialPageIndex, onShownPageChange, isLetterOpen, onClo
   // First paint: place every sheet once, then stop the loop on unmount.
   useEffect(() => {
     sheetStates.current.forEach((_, sheetIndex) => renderSheet(sheetIndex));
+    preloadNotebookSounds();
     return () => {
       cancelAnimationFrame(animationFrameId.current);
       riffleTimers.current.forEach(clearTimeout);
@@ -226,30 +242,29 @@ function BookNotebook({ initialPageIndex, onShownPageChange, isLetterOpen, onClo
     const targetCount = Math.max(0, Math.min(SHEET_COUNT, requestedCount));
     riffleTimers.current.forEach(clearTimeout);
     riffleTimers.current = [];
-    const startCount = turnedSheetCountRef.current;
     const states = sheetStates.current;
     states.forEach((sheetState) => (sheetState.hoverLift = 0));
-    // Sheets in between start one after another, like riffling through a book.
+    // Plan from where each sheet is actually headed, not the last target: a riffle cut short
+    // leaves sheets that never set off, and they still need to turn (and sound) here.
+    const sheetsTurningForward = [];
+    const sheetsTurningBack = [];
+    states.forEach((sheetState, sheetIndex) => {
+      const restingAngle = sheetIndex < targetCount ? OPEN_ANGLE_DEGREES : 0;
+      if (sheetState.restingAngle === restingAngle) return; // already on the correct side: stays put, silent
+      (restingAngle === OPEN_ANGLE_DEGREES ? sheetsTurningForward : sheetsTurningBack).push(sheetIndex);
+    });
+    sheetsTurningBack.reverse(); // turning back, the top of the left stack (highest sheet) goes first
+    // Sheets start one after another, like riffling through a book; each plays its own sound as
+    // it sets off, so a riffle layers several flips.
     const setRestingAngleLater = (sheetIndex, restingAngle, delayMs) =>
       riffleTimers.current.push(setTimeout(() => {
         states[sheetIndex].restingAngle = restingAngle;
+        playSheetTurnSound(sheetIndex, restingAngle);
         startAnimation();
       }, delayMs));
-    if (targetCount > startCount) {
-      for (let sheetIndex = startCount; sheetIndex < targetCount; sheetIndex++) {
-        setRestingAngleLater(sheetIndex, OPEN_ANGLE_DEGREES, (sheetIndex - startCount) * RIFFLE_DELAY_MS);
-      }
-    } else {
-      for (let sheetIndex = startCount - 1; sheetIndex >= targetCount; sheetIndex--) {
-        setRestingAngleLater(sheetIndex, 0, (startCount - 1 - sheetIndex) * RIFFLE_DELAY_MS);
-      }
-    }
-    // Sheets already on the correct side stay put; make sure the rest agree.
-    states.forEach((sheetState, sheetIndex) => {
-      if (sheetIndex < Math.min(startCount, targetCount)) sheetState.restingAngle = OPEN_ANGLE_DEGREES;
-      if (sheetIndex >= Math.max(startCount, targetCount)) sheetState.restingAngle = 0;
-    });
-    const riffleDurationMs = Math.abs(targetCount - startCount) * RIFFLE_DELAY_MS;
+    sheetsTurningForward.forEach((sheetIndex, riffleOrder) => setRestingAngleLater(sheetIndex, OPEN_ANGLE_DEGREES, riffleOrder * RIFFLE_DELAY_MS));
+    sheetsTurningBack.forEach((sheetIndex, riffleOrder) => setRestingAngleLater(sheetIndex, 0, riffleOrder * RIFFLE_DELAY_MS));
+    const riffleDurationMs = Math.max(sheetsTurningForward.length, sheetsTurningBack.length) * RIFFLE_DELAY_MS;
     riffleEndTime.current = performance.now() + riffleDurationMs + RIFFLE_SETTLE_MS;
     // Closing: the book slides to centre only after the last sheet has turned.
     const isClosing = targetCount === 0 || targetCount === SHEET_COUNT;
@@ -277,19 +292,24 @@ function BookNotebook({ initialPageIndex, onShownPageChange, isLetterOpen, onClo
 
   const goToSection = (section) => goToTurnedCount(turnedCountForLeftPageIndex(section.leftPageIndex));
 
-  // ------------------------------------------------------------ keyboard: arrow keys turn one page
+  // ------------------------------------------------------------ keyboard: left/right turn one page, up/down jump to a cover
   // Re-subscribed each render so the handler always calls the current goToTurnedCount.
   useEffect(() => {
     const handleKeyDown = (keyEvent) => {
-      const turnDirection = { [PAGE_TURN_KEYS.previous]: -1, [PAGE_TURN_KEYS.next]: 1 }[keyEvent.key];
-      if (!turnDirection) return;
+      const targetTurnedCount = {
+        [PAGE_TURN_KEYS.previous]: turnedSheetCountRef.current - 1,
+        [PAGE_TURN_KEYS.next]: turnedSheetCountRef.current + 1,
+        [COVER_JUMP_KEYS.frontCover]: 0,
+        [COVER_JUMP_KEYS.backCover]: SHEET_COUNT,
+      }[keyEvent.key];
+      if (targetTurnedCount === undefined) return;
       if (keyEvent.altKey || keyEvent.ctrlKey || keyEvent.metaKey || keyEvent.shiftKey) return; // Alt+Left is browser Back
       const focusedElement = keyEvent.target;
       if (focusedElement.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(focusedElement.tagName)) return; // let text fields move the caret
-      if (document.querySelector(".page-flip-photo-open")) return; // don't turn the page under an enlarged photo
+      if (document.querySelector(ENLARGED_ITEM_SELECTOR)) return; // don't turn the page under an enlarged photo or card
       if (isLetterOpen) return; // nor under the contact letter
-      keyEvent.preventDefault(); // no horizontal scroll
-      goToTurnedCount(turnedSheetCountRef.current + turnDirection);
+      keyEvent.preventDefault(); // no page scroll
+      goToTurnedCount(targetTurnedCount);
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
@@ -398,7 +418,9 @@ function BookNotebook({ initialPageIndex, onShownPageChange, isLetterOpen, onClo
     const targetCount = drag.sheetIndex + (isTurned ? 1 : 0);
     riffleTimers.current.forEach(clearTimeout);
     riffleTimers.current = [];
-    sheetState.restingAngle = isTurned ? OPEN_ANGLE_DEGREES : 0;
+    const restingAngle = isTurned ? OPEN_ANGLE_DEGREES : 0;
+    if (restingAngle !== sheetState.restingAngle) playSheetTurnSound(drag.sheetIndex, restingAngle); // silent when it falls back
+    sheetState.restingAngle = restingAngle;
     const isClosing = targetCount === 0 || targetCount === SHEET_COUNT;
     setCloseShiftDelayMs(isClosing ? SHEET_TURN_DURATION_MS : 0);
     turnedSheetCountRef.current = targetCount;

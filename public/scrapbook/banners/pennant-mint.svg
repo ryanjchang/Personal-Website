@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 132 128" width="132" height="128">
+<defs>
+<filter id="tex" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="435" result="t1"/><feColorMatrix in="t1" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="g1"/><feComponentTransfer in="g1" result="n1"><feFuncR type="linear" slope="0.3" intercept="0.8200000000000001"/><feFuncG type="linear" slope="0.3" intercept="0.8200000000000001"/><feFuncB type="linear" slope="0.3" intercept="0.8200000000000001"/></feComponentTransfer><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4" seed="438" result="t2"/><feColorMatrix in="t2" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="g2"/><feComponentTransfer in="g2" result="n2"><feFuncR type="linear" slope="0.12" intercept="0.9199999999999999"/><feFuncG type="linear" slope="0.16000000000000003" intercept="0.89"/><feFuncB type="linear" slope="0.22000000000000003" intercept="0.84"/></feComponentTransfer><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="4" seed="440" result="t3"/><feDiffuseLighting in="t3" surfaceScale="2" diffuseConstant="1" lighting-color="#fff" result="l3"><feDistantLight azimuth="235" elevation="55"/></feDiffuseLighting><feComponentTransfer in="l3" result="n3"><feFuncR type="linear" slope="0.1" intercept="0.915"/><feFuncG type="linear" slope="0.1" intercept="0.915"/><feFuncB type="linear" slope="0.1" intercept="0.915"/></feComponentTransfer><feBlend in="SourceGraphic" in2="n1" mode="multiply" result="m0"/><feBlend in="m0" in2="n2" mode="multiply" result="m1"/><feBlend in="m1" in2="n3" mode="multiply" result="m2"/><feComposite in="m2" in2="SourceGraphic" operator="in"/></filter>
+<filter id="sh" x="-40%" y="-40%" width="180%" height="190%" color-interpolation-filters="sRGB">
+<feFlood flood-color="#2a1d10" result="c"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="0.8" result="b1"/><feOffset in="b1" dx="0" dy="0.8" result="o1"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b2"/><feOffset in="b2" dx="1.2" dy="2" result="o2"/>
+<feComponentTransfer in="o1" result="a1"><feFuncA type="linear" slope="0.3"/></feComponentTransfer>
+<feComponentTransfer in="o2" result="a2"><feFuncA type="linear" slope="0.14"/></feComponentTransfer>
+<feComposite in="c" in2="a1" operator="in" result="s1"/><feComposite in="c" in2="a2" operator="in" result="s2"/>
+<feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="wobble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="442" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+<linearGradient id="bannerGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5dba0" stop-opacity="1"/><stop offset="1" stop-color="#c8e6b7" stop-opacity="1"/></linearGradient>
+<clipPath id="bannerClip0" clipPathUnits="userSpaceOnUse"><path d="M0 0 L14.3 -0.2 L28.6 -0.2 L42.9 0 L57.1 0.2 L71.4 0.1 L85.7 -0.2 L100 0 L99.8 13.7 L100.1 27.4 L99.9 41.1 L100.1 54.9 L99.8 68.6 L100 82.3 L100 96 L50 78 L0 96 L0.1 82.3 L0 68.6 L0 54.9 L-0.2 41.1 L-0.1 27.4 L0 13.7 Z"/></clipPath>
+<clipPath id="bannerClip1" clipPathUnits="userSpaceOnUse"><path d="M0 0 L14.3 -0.2 L28.6 -0.2 L42.9 0 L57.1 0.2 L71.4 0.1 L85.7 -0.2 L100 0 L100 10 L85.7 9.9 L71.4 9.9 L57.1 10.2 L42.9 9.9 L28.6 10 L14.3 10.2 L0 10 Z"/></clipPath>
+
+
+</defs>
+<g filter="url(#sh)">
+<g clip-path="url(#bannerClip0)"><g filter="url(#tex)">
+  <rect x="0" y="0" width="100" height="96" fill="url(#bannerGrad)"/>
+  
+  
+</g></g>
+<path d="M0 0 L14.3 -0.2 L28.6 -0.2 L42.9 0 L57.1 0.2 L71.4 0.1 L85.7 -0.2 L100 0" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M0 0 L14.3 -0.2 L28.6 -0.2 L42.9 0 L57.1 0.2 L71.4 0.1 L85.7 -0.2 L100 0 L99.8 13.7 L100.1 27.4 L99.9 41.1 L100.1 54.9 L99.8 68.6 L100 82.3 L100 96 L50 78 L0 96 L0.1 82.3 L0 68.6 L0 54.9 L-0.2 41.1 L-0.1 27.4 L0 13.7 Z" fill="none" stroke="#24211f" stroke-opacity="0.55" stroke-width="1.2" stroke-linejoin="round" filter="url(#wobble)"/>
+<g clip-path="url(#bannerClip1)"><g filter="url(#tex)">
+  <rect x="0" y="0" width="100" height="96" fill="url(#bannerGrad)"/>
+  <rect x="0" y="0" width="100" height="96" fill="#2a1d10" fill-opacity="0.14"/>
+  
+</g></g>
+
+<path d="M0 0 L14.3 -0.2 L28.6 -0.2 L42.9 0 L57.1 0.2 L71.4 0.1 L85.7 -0.2 L100 0 L100 10 L85.7 9.9 L71.4 9.9 L57.1 10.2 L42.9 9.9 L28.6 10 L14.3 10.2 L0 10 Z" fill="none" stroke="#24211f" stroke-opacity="0.55" stroke-width="1.2" stroke-linejoin="round" filter="url(#wobble)"/>
+</g>
+</svg>

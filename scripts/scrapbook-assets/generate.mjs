@@ -8,16 +8,16 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import opentype from "opentype.js";
 import {
-  ARROW_BLOCK, ARROW_DASHES, ARROW_FIRST_SEED, ARROW_HEAD, ARROW_SAMPLES, ARROW_SHAPES, ARROW_TAPERS, ARROW_TOOLS,
-  DIVIDER_FIRST_SEED, DIVIDER_MARGIN, DIVIDER_SAMPLES, DIVIDER_SHAPES, DIVIDER_TAPERS, BORDER, BORDER_MOTIFS, FOLDERS, HIGHLIGHTER, KIT_COLOR_NAMES, NAVY_INK, PAPER_CLIP, SHADOW_COLOR, STICKY_NOTE, TAPE,
+  ARROW_BLOCK, ARROW_DASHES, ARROW_FLETCHING, ARROW_NOTE, BANNER, ONE_OFF_BANNERS, DRAWN_BANNER, DRAWN_SCROLL, DRAWN_RIBBON, DRAWN_FLAG_POLE, DRAWN_CLOUD,DRAWN_BOX, DRAWN_PLAYING_CARD, DRAWN_QUARTER_NOTE, DRAWN_LETTER_CIRCLE, DRAWN_LETTER_BUNTING, DRAWN_CORNER_BRACKET, DRAWN_BUBBLE, ARROW_FIRST_SEED, ARROW_HEAD, ARROW_SAMPLES, ARROW_SHAPES, ARROW_TAPERS, ARROW_TOOLS,
+  TITLE_FONT_FILE, DIVIDER_FIRST_SEED, DIVIDER_MARGIN, DIVIDER_SAMPLES, DIVIDER_SHAPES, DIVIDER_TAPERS, BORDER, BORDER_MOTIFS, FOLDERS, HIGHLIGHTER, KIT_COLOR_NAMES, NAVY_INK, PAPER_CLIP, SHADOW_COLOR, STICKY_NOTE, TAPE,
 } from "./constants.mjs";
 
-// Permanent Marker (Apache 2.0, see fonts/LICENSE.txt). Text is converted to
-// outlines so it looks identical everywhere, with no font needed at view time.
-const MARKER = opentype.loadSync(fileURLToPath(new URL("./fonts/PermanentMarker-Regular.ttf", import.meta.url)));
+// The title font (Rustyne). Text is converted to outlines so it looks identical
+// everywhere, with no font needed at view time.
+const TITLE_FONT = opentype.loadSync(fileURLToPath(new URL(TITLE_FONT_FILE, import.meta.url)));
 
 /** Handwritten text as SVG paths: each letter gets a tiny random tilt and baseline shift. */
-function handwriting(text, { x, y, size, anchor = "start", seed = 1, font = MARKER, tilt = 4, bounce = 1.2 }) {
+function handwriting(text, { x, y, size, anchor = "start", seed = 1, font = TITLE_FONT, tilt = 4, bounce = 1.2 }) {
   const r = rng(seed);
   const width = font.getAdvanceWidth(text, size);
   const x0 = anchor === "end" ? x - width : anchor === "middle" ? x - width / 2 : x;
@@ -308,6 +308,316 @@ function stickyNote(colorName) {
 }
 KIT_COLOR_NAMES.forEach(stickyNote);
 
+/** An ink-wobble filter for outlines: the line drifts slightly, like it was traced by hand. */
+const outlineWobble = (id, { wobbleFrequency, wobbleScale }, seed) =>
+  `<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="${wobbleFrequency}" numOctaves="2" seed="${seed}" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="${wobbleScale}" xChannelSelector="R" yChannelSelector="G"/></filter>`;
+
+/** Sticky-note paper cut into an arrow pointing right. Stuck along its flat tail; the tip lifts off the page. */
+function arrowNote(colorName, colorIndex) {
+  const { width, height, pointLength, padding, adhesiveBand, lift, liftShading, firstSeed } = ARROW_NOTE;
+  const { texture: textureOptions, ink: inkOutline, contactShadow } = STICKY_NOTE;
+  const { top, bottom } = STICKY_NOTE.colors[colorName];
+  const seed = firstSeed + colorIndex;
+  const pointStart = width - pointLength;
+  const corners = [[0, 0], [pointStart, 0], [width, height / 2], [pointStart, height], [0, height]];
+  const body = poly(corners);
+  // The cast shadow grows from nothing at the stuck tail to a full drop and spread at the tip.
+  const castShadow = poly(corners.map(([x, y]) => {
+    const liftShare = x / width;
+    const spreadDirection = y < height / 2 ? -1 : y > height / 2 ? 1 : 0;
+    return [x + lift.spread * liftShare, y + lift.drop * liftShare + spreadDirection * lift.spread * liftShare];
+  }));
+  const liftShadingLeft = width * liftShading.start;
+  const defs = [
+    texture("tex", { ...textureOptions, seed }),
+    shadow("sh", contactShadow),
+    blur("liftBlur", lift.blur),
+    outlineWobble("wobble", inkOutline, seed + 7),
+    `<clipPath id="noteClip"><path d="${body}"/></clipPath>`,
+    grad("noteGrad", [[0, top], [1, bottom]]),
+    grad("liftShadowGrad", [[0, PAL.shadow, lift.tailOpacity], [0.6, PAL.shadow, lift.middleOpacity], [1, PAL.shadow, lift.tipOpacity]], [0, 0, 1, 0]),
+    grad("liftShadingGrad", [[0, PAL.shadow, 0], [1, PAL.shadow, liftShading.opacity]], [0, 0, 1, 0]),
+  ].join("\n");
+  const out = `<path d="${castShadow}" fill="url(#liftShadowGrad)" filter="url(#liftBlur)"/>
+<g filter="url(#sh)">
+<g clip-path="url(#noteClip)"><g filter="url(#tex)">
+  <rect width="${width}" height="${height}" fill="url(#noteGrad)"/>
+  <rect width="${adhesiveBand.width}" height="${height}" fill="${adhesiveBand.color}" opacity="${adhesiveBand.opacity}"/>
+  <rect x="${liftShadingLeft}" width="${width - liftShadingLeft}" height="${height}" fill="url(#liftShadingGrad)"/>
+</g></g>
+<path d="${body}" fill="none" stroke="${inkOutline.color}" stroke-opacity="${inkOutline.opacity}" stroke-width="${inkOutline.strokeWidth}" stroke-linejoin="round" filter="url(#wobble)"/>
+</g>`;
+  write(`${FOLDERS.arrowNotes}/${colorName}`, [-padding, -padding, width + 2 * padding, height + 2 * padding], defs, out);
+}
+KIT_COLOR_NAMES.forEach(arrowNote);
+
+// ================================================================ BANNERS
+GROUP = "Banners";
+
+/** Points along a hand-cut edge from start to end: nearly straight, wandering a little to either side. */
+function scissorCutEdge([startX, startY], [endX, endY], random) {
+  const { wander, step } = BANNER.scissorCut;
+  const length = Math.hypot(endX - startX, endY - startY);
+  const normalX = (endY - startY) / length, normalY = -(endX - startX) / length;
+  const stepCount = Math.max(1, Math.round(length / step));
+  return Array.from({ length: stepCount + 1 }, (_, index) => {
+    const share = index / stepCount;
+    const offset = index === 0 || index === stepCount ? 0 : (random() * 2 - 1) * wander;
+    return [startX + (endX - startX) * share + normalX * offset, startY + (endY - startY) * share + normalY * offset];
+  });
+}
+
+/** Joins edges (each a list of points) into one outline, dropping the point each edge shares with the next. */
+const joinEdges = (edges) => edges.flatMap((edge) => edge.slice(0, -1));
+
+// A banner is built from pieces, drawn in order (back to front). Each piece is a hand-cut
+// outline, optionally darkened (shadeOpacity) or shaded along its length (bendShadeStops),
+// and gets the light sheen along topEdge when it has one.
+
+/** Strip: a long straight band with both ends cut at an angle. */
+function stripShape(shape, random) {
+  const { length, height, endSlant } = shape;
+  const topEdge = scissorCutEdge([endSlant, 0], [length, 0], random);
+  const outline = joinEdges([topEdge, scissorCutEdge([length, 0], [length - endSlant, height], random), scissorCutEdge([length - endSlant, height], [0, height], random), scissorCutEdge([0, height], [endSlant, 0], random)]);
+  return { pieces: [{ outline, topEdge }], bounds: [0, 0, length, height] };
+}
+
+/** Ribbon: a gently waving band with notched ends; the parts that slope away from the light are shaded. */
+function ribbonShape(shape, random) {
+  const { length, height, waveAmplitude, waves, notchDepth, bendShadeOpacity } = shape;
+  const { step, wander } = BANNER.scissorCut;
+  const centreY = (x) => height / 2 + waveAmplitude * Math.sin((2 * Math.PI * waves * x) / length);
+  const stepCount = Math.round(length / step);
+  const edgeAt = (side) => Array.from({ length: stepCount + 1 }, (_, index) => {
+    const x = (length * index) / stepCount;
+    const offset = index === 0 || index === stepCount ? 0 : (random() * 2 - 1) * wander;
+    return [x, centreY(x) + side * height / 2 + offset];
+  });
+  const topEdge = edgeAt(-1);
+  const bottomEdge = edgeAt(1).reverse();
+  const outline = [
+    ...topEdge,
+    [length - notchDepth, centreY(length)], // right notch
+    ...bottomEdge,
+    [notchDepth, centreY(0)], // left notch
+  ];
+  // Where the ribbon slopes downward it faces away from the top-left light, so it's darker there.
+  const stopCount = 16;
+  const bendShadeStops = Array.from({ length: stopCount + 1 }, (_, index) => {
+    const share = index / stopCount;
+    const slope = Math.cos(2 * Math.PI * waves * share);
+    return [share, PAL.shadow, f((bendShadeOpacity * (slope + 1)) / 2 * 100) / 100];
+  });
+  return { pieces: [{ outline, topEdge, bendShadeStops }], bounds: [0, -waveAmplitude, length, height + 2 * waveAmplitude] };
+}
+
+/**
+ * Folded: a front band with a tail behind each end. Each tail hangs tailDrop lower, sticks
+ * out tailLength past the band and is cut with a notch; where it turns under the band, a
+ * dark triangle of the paper's back shows below the band's corner.
+ * Drawn for the left end, then mirrored across the band's centre for the right.
+ */
+function foldedShape(shape, random) {
+  const { length, height, tailLength, tailDrop, tailInset, notchDepth, tailShadeOpacity, foldShadeOpacity } = shape;
+  const cut = (from, to) => scissorCutEdge(from, to, random);
+  const mirror = (points) => points.map(([x, y]) => [length - x, y]);
+  const tailTop = tailDrop, tailBottom = tailDrop + height, tailMiddle = tailDrop + height / 2;
+  // tail: runs from under the band (tailInset) out to the notched end (-tailLength)
+  const leftTail = joinEdges([
+    cut([tailInset, tailTop], [-tailLength, tailTop]),
+    [[-tailLength, tailTop], [-tailLength + notchDepth, tailMiddle]],
+    [[-tailLength + notchDepth, tailMiddle], [-tailLength, tailBottom]],
+    cut([-tailLength, tailBottom], [tailInset, tailBottom]),
+    [[tailInset, tailBottom], [tailInset, tailTop]],
+  ]);
+  // fold: from the band's bottom corner, across under the band to where the tail starts
+  const leftFold = joinEdges([
+    [[0, height], [tailInset, height]],
+    cut([tailInset, height], [tailInset, tailBottom]),
+    cut([tailInset, tailBottom], [0, height]),
+  ]);
+  const bandTop = cut([0, 0], [length, 0]);
+  const band = joinEdges([bandTop, cut([length, 0], [length, height]), cut([length, height], [0, height]), cut([0, height], [0, 0])]);
+  return {
+    pieces: [
+      { outline: leftTail, shadeOpacity: tailShadeOpacity },
+      { outline: mirror(leftTail), shadeOpacity: tailShadeOpacity },
+      { outline: leftFold, shadeOpacity: foldShadeOpacity },
+      { outline: mirror(leftFold), shadeOpacity: foldShadeOpacity },
+      { outline: band, topEdge: bandTop },
+    ],
+    bounds: [-tailLength, 0, length + 2 * tailLength, tailBottom],
+  };
+}
+
+/** Where a polyline crosses the vertical line at x, interpolated between the two points either side. */
+function crossingAtX(points, x) {
+  const index = points.findIndex(([pointX], pointIndex) => pointIndex > 0 && (points[pointIndex - 1][0] - x) * (pointX - x) <= 0);
+  const [[startX, startY], [endX, endY]] = [points[index - 1], points[index]];
+  const share = endX === startX ? 0 : (x - startX) / (endX - startX);
+  return [x, startY + (endY - startY) * share];
+}
+
+/** Keeps the part of a left-to-right polyline between x = 0 and x = length, ending exactly on both lines. */
+function trimToWidth(points, length) {
+  const inside = points.filter(([x]) => x > 0 && x < length);
+  return [crossingAtX(points, 0), ...inside, crossingAtX(points, length)];
+}
+
+/**
+ * Drape: a band of even thickness hanging in a U, ends cut straight up and down at x = 0 and
+ * x = length so they line up with the page sides. The centreline is sampled a little past both
+ * ends, each edge is offset along its normal (so the band keeps its thickness on the steep
+ * sides), and then both edges are trimmed back to the two vertical cuts.
+ */
+function drapeShape(shape, random) {
+  // rise: how much higher the right end is than the left, so with no sag the band is a straight, tilted strip
+  const { length, height, sag, steepness, rise = 0 } = shape;
+  const { step, wander } = BANNER.scissorCut;
+  const overrun = height; // sampled past each end, so the trimmed edges still reach the cut
+  const centreY = (x) => sag * (1 - Math.abs((2 * x) / length - 1) ** steepness) - (rise * x) / length;
+  const sampleCount = Math.round((length + 2 * overrun) / step);
+  const centreline = Array.from({ length: sampleCount + 1 }, (_, index) => {
+    const x = -overrun + ((length + 2 * overrun) * index) / sampleCount;
+    return [x, centreY(x)];
+  });
+  const edgeAt = (side) => centreline.map(([x, y], index) => {
+    const [previousX, previousY] = centreline[Math.max(0, index - 1)];
+    const [nextX, nextY] = centreline[Math.min(sampleCount, index + 1)];
+    const tangentLength = Math.hypot(nextX - previousX, nextY - previousY);
+    const normalX = -(nextY - previousY) / tangentLength, normalY = (nextX - previousX) / tangentLength; // points down, toward the bottom edge
+    const offset = (side * height) / 2 + (random() * 2 - 1) * wander;
+    return [x + normalX * offset, y + normalY * offset];
+  });
+  const topEdge = trimToWidth(edgeAt(-1), length);
+  const bottomEdge = trimToWidth(edgeAt(1), length);
+  const outline = [...topEdge, ...bottomEdge.reverse()]; // the closing segments are the two straight end cuts
+  // Bounds from the shape's settings, not its random edges, so every colour has the same viewBox and
+  // the site can place any of them with one set of numbers: each edge's furthest reach along the
+  // band, where a slope stretches the half-height measured straight up and down.
+  const edgeReach = (side) => Array.from({ length: sampleCount + 1 }, (_, index) => {
+    const x = (length * index) / sampleCount;
+    const slope = (centreY(x + 0.5) - centreY(x - 0.5));
+    return centreY(x) + side * (height / 2) * Math.hypot(1, slope);
+  });
+  const boundsTop = Math.floor(Math.min(...edgeReach(-1)) - wander);
+  const boundsBottom = Math.ceil(Math.max(...edgeReach(1)) + wander);
+  return { pieces: [{ outline, topEdge }], bounds: [0, boundsTop, length, boundsBottom - boundsTop] };
+}
+
+/**
+ * Pennant: a vertical flag with a V cut out of its bottom. The top sleeveHeight is the paper
+ * folded over the arrow it hangs from, drawn as its own slightly darker piece on top.
+ */
+function pennantShape(shape, random) {
+  const { width, height, notchDepth, sleeveHeight, sleeveShadeOpacity } = shape;
+  const cut = (from, to) => scissorCutEdge(from, to, random);
+  const topEdge = cut([0, 0], [width, 0]);
+  const flag = joinEdges([
+    topEdge,
+    cut([width, 0], [width, height]),
+    [[width, height], [width / 2, height - notchDepth]],
+    [[width / 2, height - notchDepth], [0, height]],
+    cut([0, height], [0, 0]),
+  ]);
+  const sleeveBottom = cut([width, sleeveHeight], [0, sleeveHeight]);
+  const sleeve = joinEdges([topEdge, [[width, 0], [width, sleeveHeight]], sleeveBottom, [[0, sleeveHeight], [0, 0]]]);
+  return {
+    pieces: [{ outline: flag, topEdge }, { outline: sleeve, shadeOpacity: sleeveShadeOpacity }],
+    bounds: [0, 0, width, height],
+  };
+}
+
+/**
+ * Pole flag: a tall, narrow flag hanging down a pole on its left, with a V cut out of its bottom.
+ * The left sleeveWidth is the paper folded round the pole, drawn as its own slightly darker piece
+ * on top; its bottom follows the notch's slope. The pole runs down the sleeve's middle.
+ */
+function poleFlagShape(shape, random) {
+  const { width, height, notchDepth, sleeveWidth, sleeveShadeOpacity } = shape;
+  const cut = (from, to) => scissorCutEdge(from, to, random);
+  const notchTip = [width / 2, height - notchDepth];
+  const sleeveBottom = [sleeveWidth, height - (notchDepth * sleeveWidth) / (width / 2)]; // on the notch's left slope
+  const sleeveTopEdge = cut([0, 0], [sleeveWidth, 0]);
+  const leftEdge = cut([0, height], [0, 0]);
+  const flag = joinEdges([
+    sleeveTopEdge,
+    cut([sleeveWidth, 0], [width, 0]),
+    cut([width, 0], [width, height]),
+    [[width, height], notchTip],
+    [notchTip, [0, height]],
+    leftEdge,
+  ]);
+  const topEdge = joinEdges([sleeveTopEdge, [[sleeveWidth, 0], [width, 0]]]);
+  const sleeve = joinEdges([sleeveTopEdge, cut([sleeveWidth, 0], sleeveBottom), [sleeveBottom, [0, height]], leftEdge]);
+  return {
+    pieces: [{ outline: flag, topEdge }, { outline: sleeve, shadeOpacity: sleeveShadeOpacity }],
+    bounds: [0, 0, width, height],
+  };
+}
+
+/**
+ * Side flag: a wide flag flying to the right from a pole on its left, with a V cut out of its right
+ * end. The left sleeveWidth is the paper folded round the pole, drawn as its own slightly darker
+ * piece on top. The pole runs down the sleeve's middle.
+ */
+function sideFlagShape(shape, random) {
+  const { width, height, notchDepth, sleeveWidth, sleeveShadeOpacity } = shape;
+  const cut = (from, to) => scissorCutEdge(from, to, random);
+  const notchTip = [width - notchDepth, height / 2];
+  const sleeveTopEdge = cut([0, 0], [sleeveWidth, 0]);
+  const sleeveBottomEdge = cut([sleeveWidth, height], [0, height]);
+  const leftEdge = cut([0, height], [0, 0]);
+  const flag = joinEdges([
+    sleeveTopEdge,
+    cut([sleeveWidth, 0], [width, 0]),
+    [[width, 0], notchTip],
+    [notchTip, [width, height]],
+    cut([width, height], [sleeveWidth, height]),
+    sleeveBottomEdge,
+    leftEdge,
+  ]);
+  const topEdge = joinEdges([sleeveTopEdge, [[sleeveWidth, 0], [width, 0]]]);
+  const sleeve = joinEdges([sleeveTopEdge, cut([sleeveWidth, 0], [sleeveWidth, height]), sleeveBottomEdge, leftEdge]);
+  return {
+    pieces: [{ outline: flag, topEdge }, { outline: sleeve, shadeOpacity: sleeveShadeOpacity }],
+    bounds: [0, 0, width, height],
+  };
+}
+
+const BANNER_SHAPE_BUILDERS = { strip: stripShape, ribbon: ribbonShape, drape: drapeShape, folded: foldedShape, pennant: pennantShape, "pole-flag": poleFlagShape, "side-flag": sideFlagShape, "hanging-flag": pennantShape };
+
+/** A paper banner: printed colour with paper grain, a light top edge, a thin pen outline and a flat shadow. */
+/** shapeSettings and fileName: for a one-off banner (ONE_OFF_BANNERS), its own settings and file name. */
+function banner(shapeName, colorName, seed, { shapeSettings = BANNER.shapes[shapeName], fileName = `${shapeName}-${colorName}` } = {}) {
+  const { padding, texture: textureOptions, outline: outlineStyle, sheen, shadow: shadowOptions } = BANNER;
+  const { top, bottom } = BANNER.colors[colorName];
+  const { pieces, bounds: [left, boundsTop, width, height] } = BANNER_SHAPE_BUILDERS[shapeName](shapeSettings, rng(seed));
+  const boundsRect = `x="${left}" y="${boundsTop}" width="${width}" height="${height}"`;
+  const defs = [
+    texture("tex", { ...textureOptions, seed }),
+    shadow("sh", shadowOptions),
+    outlineWobble("wobble", outlineStyle, seed + 7),
+    grad("bannerGrad", [[0, top], [1, bottom]]),
+    ...pieces.map(({ outline }, pieceIndex) => `<clipPath id="bannerClip${pieceIndex}" clipPathUnits="userSpaceOnUse"><path d="${poly(outline)}"/></clipPath>`),
+    ...pieces.map(({ bendShadeStops }, pieceIndex) => (bendShadeStops ? grad(`bendShadeGrad${pieceIndex}`, bendShadeStops, [0, 0, 1, 0]) : "")),
+  ].join("\n");
+  const drawPiece = ({ outline, topEdge, shadeOpacity, bendShadeStops }, pieceIndex) => `<g clip-path="url(#bannerClip${pieceIndex})"><g filter="url(#tex)">
+  <rect ${boundsRect} fill="url(#bannerGrad)"/>
+  ${shadeOpacity ? `<rect ${boundsRect} fill="${PAL.shadow}" fill-opacity="${shadeOpacity}"/>` : ""}
+  ${bendShadeStops ? `<rect ${boundsRect} fill="url(#bendShadeGrad${pieceIndex})"/>` : ""}
+</g></g>
+${topEdge ? `<path d="M${topEdge.map(([x, y]) => `${f(x)} ${f(y)}`).join(" L")}" fill="none" stroke="#ffffff" stroke-opacity="${sheen.opacity}" stroke-width="${sheen.width}" stroke-linecap="round"/>` : ""}
+<path d="${poly(outline)}" fill="none" stroke="${outlineStyle.color}" stroke-opacity="${outlineStyle.opacity}" stroke-width="${outlineStyle.strokeWidth}" stroke-linejoin="round" filter="url(#wobble)"/>`;
+  const out = `<g filter="url(#sh)">
+${pieces.map(drawPiece).join("\n")}
+</g>`;
+  write(`${FOLDERS.banners}/${fileName}`, [left - padding, boundsTop - padding, width + 2 * padding, height + 2 * padding], defs, out);
+}
+Object.keys(BANNER.shapes).forEach((shapeName, shapeIndex) =>
+  Object.keys(BANNER.colors).forEach((colorName, colorIndex) => banner(shapeName, colorName, BANNER.firstSeed + shapeIndex * 10 + colorIndex)));
+ONE_OFF_BANNERS.forEach(({ name, shape, color, settings, seed }) => banner(shape, color, seed, { shapeSettings: { ...BANNER.shapes[shape], ...settings }, fileName: name }));
+
 // ================================================================ CONNECTORS
 GROUP = "Connectors";
 
@@ -425,7 +735,7 @@ for (const finishName of Object.keys(PAPER_CLIP.finishes)) {
 // ================================================================ NOTEBOOKS
 GROUP = "Notebooks";
 
-const COVER_TITLE = "Ryan Chang"; // written in marker on the closed notebook's cover band
+const COVER_TITLE = "Ryan Chang"; // written in the title font on the closed notebook's cover band
 
 // Twin-loop wire binding: matte dark steel with only a faint highlight.
 const WIRE = "#2a2b2e";
@@ -619,15 +929,27 @@ function taperedOutline(points, tool, taper, seed) {
   return closedPath([...leftSide, ...rightSide.reverse()]);
 }
 
+/** The point at shaftPoints[index] and the direction of travel there, in radians. */
+function travelAt(shaftPoints, index) {
+  const tip = shaftPoints[index];
+  const behind = shaftPoints[Math.max(0, index - 5)];
+  const ahead = shaftPoints[Math.min(shaftPoints.length - 1, index + 1)];
+  const [fromX, fromY] = index === shaftPoints.length - 1 ? behind : tip;
+  const [toX, toY] = index === shaftPoints.length - 1 ? tip : ahead;
+  return { tip, travelAngle: Math.atan2(toY - fromY, toX - fromX) };
+}
+
 /** Barbs leave the tip against the direction of travel, each slightly curved and a little different. */
 function arrowheadBarbs(shaftPoints, seed) {
+  return barbsAt(travelAt(shaftPoints, shaftPoints.length - 1), seed);
+}
+
+/** Two barbs leaving a point on the shaft backwards: an arrowhead, or (scaled) one fletching chevron. */
+function barbsAt({ tip, travelAngle }, seed, { lengthScale = 1, spreadDegrees = ARROW_HEAD.spreadDegrees } = {}) {
   const random = rng(seed);
-  const tip = shaftPoints.at(-1);
-  const behind = shaftPoints[Math.max(0, shaftPoints.length - 6)];
-  const travelAngle = Math.atan2(tip[1] - behind[1], tip[0] - behind[0]);
   return [1, -1].map((side) => {
-    const length = ARROW_HEAD.length * (1 + (random() - 0.5) * 2 * ARROW_HEAD.lengthJitter);
-    const spread = (ARROW_HEAD.spreadDegrees + (random() - 0.5) * 2 * ARROW_HEAD.spreadJitterDegrees) * Math.PI / 180;
+    const length = ARROW_HEAD.length * lengthScale * (1 + (random() - 0.5) * 2 * ARROW_HEAD.lengthJitter);
+    const spread = (spreadDegrees + (random() - 0.5) * 2 * ARROW_HEAD.spreadJitterDegrees) * Math.PI / 180;
     const angle = travelAngle + Math.PI + side * spread;
     const end = [tip[0] + Math.cos(angle) * length, tip[1] + Math.sin(angle) * length];
     const bow = ARROW_HEAD.curve * length * side;
@@ -689,7 +1011,20 @@ function arrowStrokePaths(shape, tool, seed) {
     ? dashCentrelines(shaftPoints, seed + 23).map((dash, index) => taperedOutline(dash, tool, ARROW_TAPERS.dash, seed + index * 7))
     : [taperedOutline(shaftPoints, tool, ARROW_TAPERS.shaft, seed)];
   const barbs = arrowheadBarbs(shaftPoints, seed + 41).map((barb, index) => taperedOutline(barb, tool, ARROW_TAPERS.barb, seed + 60 + index));
-  return { strokes: [...shaft, ...barbs], fillArea: null };
+  const chevrons = shape.kind === "fletched" ? fletchingChevrons(shaftPoints, seed + 80).map((barb, index) => taperedOutline(barb, tool, ARROW_TAPERS.barb, seed + 120 + index)) : [];
+  return { strokes: [...shaft, ...chevrons, ...barbs], fillArea: null };
+}
+
+/** Groups of chevrons along the shaft (ARROW_FLETCHING), each pointing the way the arrow travels: the barbs of every chevron. */
+function fletchingChevrons(shaftPoints, seed) {
+  const { groupCentres, chevronCount, chevronGap, lengthScale, spreadDegrees } = ARROW_FLETCHING;
+  const distances = cumulativeDistances(shaftPoints);
+  const nearestIndex = (distance) => distances.findIndex((value) => value >= distance);
+  return groupCentres.flatMap((centreShare, groupIndex) =>
+    Array.from({ length: chevronCount }, (_, chevronIndex) => {
+      const distance = centreShare * distances.at(-1) + (chevronIndex - (chevronCount - 1) / 2) * chevronGap;
+      return barbsAt(travelAt(shaftPoints, nearestIndex(distance)), seed + groupIndex * 10 + chevronIndex, { lengthScale, spreadDegrees });
+    }).flat());
 }
 
 /** Pen: a slight hand wobble. Pencil: the same wobble plus graphite skipping over the paper's tooth. */
@@ -731,6 +1066,572 @@ ${secondPass}
 
 for (const toolName of Object.keys(ARROW_TOOLS))
   Object.keys(ARROW_SHAPES).forEach((shapeName, index) => arrow(toolName, shapeName, ARROW_FIRST_SEED + index));
+
+// ================================================================ DRAWN BANNERS
+// Comes after the arrows: it draws with their stroke helpers.
+GROUP = "Banners";
+
+/**
+ * The lines of the folded ribbon you'd see if it were drawn on the page: the band, and for each
+ * end the tail's outline (from under the band, round the notch, back and up to the band) and the
+ * fold line from the band's corner down to the tail. Each line is a list of corner names.
+ */
+function drawnFoldedLines(shape, random) {
+  const { length, height, tailLength, tailDrop, tailInset, notchDepth } = shape;
+  const tailBottom = tailDrop + height, tailMiddle = tailDrop + height / 2;
+  const jitter = () => (random() * 2 - 1) * DRAWN_BANNER.cornerJitter;
+  const leftCorners = {
+    bandTop: [0, 0], bandBottom: [0, height],
+    tailTopUnderBand: [0, tailDrop], tailTopOuter: [-tailLength, tailDrop], notch: [-tailLength + notchDepth, tailMiddle],
+    tailBottomOuter: [-tailLength, tailBottom], tailBottomInner: [tailInset, tailBottom], tailInnerUnderBand: [tailInset, height],
+  };
+  // each end gets its own corners, mirrored across the band's centre, every one nudged a little
+  const corners = {};
+  for (const [name, [x, y]] of Object.entries(leftCorners)) {
+    corners[`left-${name}`] = [x + jitter(), y + jitter()];
+    corners[`right-${name}`] = [length - x + jitter(), y + jitter()];
+  }
+  const endLines = (side) => [
+    [`${side}-tailTopUnderBand`, `${side}-tailTopOuter`, `${side}-notch`, `${side}-tailBottomOuter`, `${side}-tailBottomInner`, `${side}-tailInnerUnderBand`],
+    [`${side}-bandBottom`, `${side}-tailBottomInner`],
+  ];
+  const band = ["left-bandTop", "right-bandTop", "right-bandBottom", "left-bandBottom", "left-bandTop"];
+  return {
+    lines: [band, ...endLines("left"), ...endLines("right")].map((names) => names.map((name) => corners[name])),
+    bounds: [-tailLength, 0, length + 2 * tailLength, tailBottom],
+  };
+}
+
+/** A line through the corners as stroke points: straight runs, sampled like an arrow's shaft. */
+const cornerLinePoints = ([start, ...rest]) => sampleCentreline(start, rest.map((corner) => ["L", ...corner]));
+
+function drawnBanner(toolName, seed) {
+  const tool = ARROW_TOOLS[toolName];
+  const { lines, bounds: [left, top, width, height] } = drawnFoldedLines(BANNER.shapes.folded, rng(seed));
+  const strokes = (strokeSeed) => lines.map((line, index) => `<path d="${taperedOutline(cornerLinePoints(line), tool, ARROW_TAPERS.outline, strokeSeed + index)}"/>`).join("");
+  const secondPass = tool.secondPass
+    ? `<g transform="translate(${tool.secondPass.offset.join(" ")})" opacity="${tool.secondPass.opacity}">${strokes(seed + 500)}</g>`
+    : "";
+  const out = `<g filter="url(#tool)" fill="${tool.color}" opacity="${tool.opacity}">
+${strokes(seed)}
+${secondPass}
+</g>`;
+  const { margin } = DRAWN_BANNER;
+  write(`${FOLDERS.banners}/folded-drawn-${toolName}`, [left - margin, top - margin, width + 2 * margin, height + 2 * margin], drawingToolFilter(tool, seed), out);
+}
+
+Object.keys(ARROW_TOOLS).forEach((toolName, index) => drawnBanner(toolName, DRAWN_BANNER.firstSeed + index));
+
+/**
+ * The scroll banner's two lines (DRAWN_SCROLL): the top edge, one stroke from inside the left
+ * spiral, out round it, along the top and over the peak, and round into the right spiral; and the
+ * swoosh under the name. Every size is nudged a little, so the two ends never quite match.
+ */
+function drawnScrollLines(random) {
+  const { length, curlRadius, curlTurns, curlInnerRadiusShare, edgeDip, peakHeight, peakHalfWidth, peakSharpness, underline, shapeJitter, sampleSpacing } = DRAWN_SCROLL;
+  const vary = (value) => value * (1 + (random() * 2 - 1) * shapeJitter);
+  const countFor = (distance) => Math.max(2, Math.ceil(distance / sampleSpacing));
+
+  // A spiral starting at the top of its outer circle heading outward (side -1 rolls left, +1 right), then down and in.
+  const spiral = (outerX, side) => {
+    const radius = vary(curlRadius), turns = vary(curlTurns);
+    const centreX = outerX - side * radius, centreY = radius;
+    const sweep = turns * 2 * Math.PI;
+    const count = countFor(sweep * radius * (1 + curlInnerRadiusShare) / 2);
+    return Array.from({ length: count + 1 }, (_, index) => {
+      const progress = index / count;
+      const pointRadius = radius * (1 - (1 - curlInnerRadiusShare) * progress);
+      const angle = -Math.PI / 2 - progress * sweep; // drawn as the left curl, mirrored for the right
+      return [centreX - side * pointRadius * Math.cos(angle), centreY + pointRadius * Math.sin(angle)];
+    });
+  };
+  const leftCurl = spiral(0, -1), rightCurl = spiral(length, 1);
+
+  // the top edge between the curls: a slight sag each side, then a sharp rise into the peak
+  const peakX = length / 2 + (random() * 2 - 1) * shapeJitter * peakHalfWidth;
+  const peakRise = vary(peakHeight), peakWidth = vary(peakHalfWidth);
+  const dips = [vary(edgeDip), vary(edgeDip)];
+  const edgeStart = leftCurl[0][0], edgeEnd = rightCurl[0][0];
+  const edgeCount = countFor(edgeEnd - edgeStart);
+  const edge = Array.from({ length: edgeCount - 1 }, (_, index) => {
+    const x = edgeStart + ((index + 1) / edgeCount) * (edgeEnd - edgeStart);
+    const footX = x < peakX ? peakX - peakWidth : peakX + peakWidth;
+    const outerX = x < peakX ? edgeStart : edgeEnd;
+    const dip = x < peakX ? dips[0] : dips[1];
+    const shoulderShare = Math.min(1, Math.max(0, (x - outerX) / (footX - outerX))); // 0 at the curl, 1 at the peak's foot
+    const peakShare = Math.max(0, 1 - Math.abs(x - peakX) / peakWidth); // 0 at the foot, 1 at the tip
+    return [x, dip * (1 - Math.cos(2 * Math.PI * shoulderShare)) / 2 - peakRise * peakShare ** peakSharpness];
+  });
+  const topLine = [...leftCurl.slice().reverse(), ...edge, ...rightCurl];
+
+  // the swoosh under the name: one curve, lowest a little left of centre, its right end rising more
+  const startX = vary(underline.startShare * length), endX = vary(underline.endShare * length);
+  const bottomY = vary(underline.y);
+  const start = [startX, bottomY - vary(underline.startLift)], end = [endX, bottomY - vary(underline.endLift)];
+  const span = endX - startX;
+  const swoosh = sampleCentreline(start, [["C", startX + span * 0.3, bottomY + 2, startX + span * 0.75, bottomY + 1, ...end]]);
+
+  // the same box for every file, roomy enough for the largest the jitter can make the peak, curls and swoosh
+  const largest = 1 + shapeJitter;
+  const top = -peakHeight * largest, bottom = Math.max(2 * curlRadius * largest, underline.y * largest + 2);
+  return { topLine, swoosh, bounds: [0, top, length, bottom - top] };
+}
+
+function drawnScroll(toolName, seed) {
+  const tool = ARROW_TOOLS[toolName];
+  const { topLine, swoosh, bounds: [left, top, width, height] } = drawnScrollLines(rng(seed));
+  const strokes = (strokeSeed) =>
+    `<path d="${taperedOutline(topLine, tool, DRAWN_SCROLL.edgeTaper, strokeSeed)}"/>` +
+    `<path d="${taperedOutline(swoosh, tool, DRAWN_SCROLL.underlineTaper, strokeSeed + 1)}"/>`;
+  const secondPass = tool.secondPass
+    ? `<g transform="translate(${tool.secondPass.offset.join(" ")})" opacity="${tool.secondPass.opacity}">${strokes(seed + 500)}</g>`
+    : "";
+  const out = `<g filter="url(#tool)" fill="${tool.color}" opacity="${tool.opacity}">
+${strokes(seed)}
+${secondPass}
+</g>`;
+  const { margin } = DRAWN_SCROLL;
+  write(`${FOLDERS.banners}/scroll-drawn-${toolName}`, [left - margin, top - margin, width + 2 * margin, height + 2 * margin].map(roundToHundredths), drawingToolFilter(tool, seed), out);
+}
+
+Object.keys(ARROW_TOOLS).forEach((toolName, index) => drawnScroll(toolName, DRAWN_SCROLL.firstSeed + index));
+
+/** The waving ribbon's outline as one closed line: along the top, into the right notch, back along the bottom, into the left notch. */
+function ribbonOutlinePoints({ length, height, waveAmplitude, waves, notchDepth }) {
+  const centreY = (x) => height / 2 + waveAmplitude * Math.sin((2 * Math.PI * waves * x) / length);
+  const { edgeSamples } = DRAWN_RIBBON;
+  const edge = (side) => Array.from({ length: edgeSamples + 1 }, (_, index) => {
+    const x = (length * index) / edgeSamples;
+    return [x, centreY(x) + (side * height) / 2];
+  });
+  const topEdge = edge(-1);
+  return [...topEdge, [length - notchDepth, centreY(length)], ...edge(1).reverse(), [notchDepth, centreY(0)], topEdge[0]];
+}
+
+/** The waving ribbon drawn in pen, with a translucent wash of colour inside. */
+function drawnRibbon(colorName, seed) {
+  const tool = ARROW_TOOLS[DRAWN_RIBBON.tool];
+  const shape = BANNER.shapes.ribbon;
+  const outline = ribbonOutlinePoints(shape);
+  const line = cornerLinePoints(outline);
+  const stroke = (strokeSeed) => `<path d="${taperedOutline(line, tool, ARROW_TAPERS.outline, strokeSeed)}"/>`;
+  const secondPass = tool.secondPass
+    ? `<g transform="translate(${tool.secondPass.offset.join(" ")})" opacity="${tool.secondPass.opacity}">${stroke(seed + 500)}</g>`
+    : "";
+  const out = `<path d="${poly(outline)}" fill="${HIGHLIGHTER.colors[colorName]}" fill-opacity="${DRAWN_RIBBON.fillOpacity}" style="mix-blend-mode: multiply"/>
+<g filter="url(#tool)" fill="${tool.color}" opacity="${tool.opacity}">
+${stroke(seed)}
+${secondPass}
+</g>`;
+  const { margin } = DRAWN_RIBBON;
+  const top = -shape.waveAmplitude, height = shape.height + 2 * shape.waveAmplitude;
+  write(`${FOLDERS.banners}/ribbon-drawn-${DRAWN_RIBBON.tool}-${colorName}`, [-margin, top - margin, shape.length + 2 * margin, height + 2 * margin], drawingToolFilter(tool, seed), out);
+}
+KIT_COLOR_NAMES.forEach((colorName, index) => drawnRibbon(colorName, DRAWN_RIBBON.firstSeed + index));
+
+/**
+ * The pole a pole flag hangs from (DRAWN_FLAG_POLE): one long vertical stroke from (0, 0) down to
+ * (0, length), swaying a little either side, with a small inked knob on top.
+ */
+function drawnFlagPole(toolName, seed) {
+  const { length, sway, widthScale, knobRadius, knobFillOpacity, margin } = DRAWN_FLAG_POLE;
+  const tool = { ...ARROW_TOOLS[toolName], width: ARROW_TOOLS[toolName].width * widthScale };
+  const random = rng(seed);
+  const swayAt = () => (random() * 2 - 1) * sway;
+  const poleLine = sampleCentreline([0, knobRadius], [["C", swayAt(), length / 3, swayAt(), (2 * length) / 3, swayAt() / 2, length]]);
+  // the knob: a small circle centred on (0, 0), on top of the pole, drawn once round and a little past where it started
+  const knobSampleCount = 24, knobOverlap = 3;
+  const knobLine = Array.from({ length: knobSampleCount + knobOverlap + 1 }, (_, index) => {
+    const angle = Math.PI / 2 + (2 * Math.PI * index) / knobSampleCount;
+    return [knobRadius * Math.cos(angle), knobRadius * Math.sin(angle)];
+  });
+  const knobFill = closedPath(knobLine.slice(0, knobSampleCount));
+  const strokes = (strokeSeed) =>
+    `<path d="${taperedOutline(poleLine, tool, ARROW_TAPERS.shaft, strokeSeed)}"/><path d="${taperedOutline(knobLine, ARROW_TOOLS[toolName], ARROW_TAPERS.outline, strokeSeed + 1)}"/>`;
+  const secondPass = tool.secondPass
+    ? `<g transform="translate(${tool.secondPass.offset.join(" ")})" opacity="${tool.secondPass.opacity}">${strokes(seed + 500)}</g>`
+    : "";
+  const out = `<g filter="url(#tool)" fill="${tool.color}" opacity="${tool.opacity}">
+<path d="${knobFill}" fill-opacity="${knobFillOpacity}"/>
+${strokes(seed)}
+${secondPass}
+</g>`;
+  const knobTop = -knobRadius;
+  write(`${FOLDERS.banners}/flag-pole-${toolName}`, [-sway - margin, knobTop - margin, 2 * (sway + margin), length - knobTop + 2 * margin], drawingToolFilter(tool, seed), out);
+}
+Object.keys(ARROW_TOOLS).forEach((toolName, index) => drawnFlagPole(toolName, DRAWN_FLAG_POLE.firstSeed + index));
+
+/**
+ * The cloud's line: around an oval, each stretch between two points on it bulging outward
+ * like the top of a circle, so neighbouring bumps meet in a small inward point.
+ */
+function drawnCloudPoints(random) {
+  const { width, height, bumpCount, bumpHeight, bumpJitter, closingOverlap } = DRAWN_CLOUD;
+  const vary = () => 1 + (random() * 2 - 1) * bumpJitter;
+  const radiusX = width / 2 - bumpHeight, radiusY = height / 2 - bumpHeight;
+  const centreX = width / 2, centreY = height / 2;
+  // where each bump starts, as an angle round the oval: evenly spaced, each nudged a little
+  const startAngle = random() * Math.PI * 2;
+  const bumpStarts = Array.from({ length: bumpCount }, (_, index) => startAngle + ((index + (index ? (random() - 0.5) * bumpJitter : 0)) / bumpCount) * Math.PI * 2);
+  const bumpHeights = bumpStarts.map(() => bumpHeight * vary());
+  const samplesPerBump = 16;
+  const pointAt = (angle, lift) => {
+    const ovalX = radiusX * Math.cos(angle), ovalY = radiusY * Math.sin(angle);
+    // outward from the oval: its normal at this angle
+    const normalX = Math.cos(angle) / radiusX, normalY = Math.sin(angle) / radiusY;
+    const normalLength = Math.hypot(normalX, normalY);
+    return [centreX + ovalX + (normalX / normalLength) * lift, centreY + ovalY + (normalY / normalLength) * lift];
+  };
+  const points = [];
+  bumpStarts.forEach((bumpStart, index) => {
+    const bumpEnd = index + 1 < bumpCount ? bumpStarts[index + 1] : bumpStarts[0] + Math.PI * 2;
+    for (let sample = 0; sample < samplesPerBump; sample++) {
+      const share = sample / samplesPerBump;
+      points.push(pointAt(bumpStart + (bumpEnd - bumpStart) * share, bumpHeights[index] * Math.sin(Math.PI * share)));
+    }
+  });
+  // run on past the start a little, so the loop overlaps itself where it closes
+  const overlapCount = Math.max(2, Math.round(points.length * closingOverlap));
+  return [...points, ...points.slice(0, overlapCount)];
+}
+
+function drawnCloud(toolName, seed) {
+  const tool = ARROW_TOOLS[toolName];
+  const points = drawnCloudPoints(rng(seed));
+  const stroke = (strokeSeed) => `<path d="${taperedOutline(points, tool, ARROW_TAPERS.outline, strokeSeed)}"/>`;
+  const secondPass = tool.secondPass
+    ? `<g transform="translate(${tool.secondPass.offset.join(" ")})" opacity="${tool.secondPass.opacity}">${stroke(seed + 500)}</g>`
+    : "";
+  const out = `<g filter="url(#tool)" fill="${tool.color}" opacity="${tool.opacity}">
+${stroke(seed)}
+${secondPass}
+</g>`;
+  const { width, height, margin } = DRAWN_CLOUD;
+  write(`${FOLDERS.banners}/cloud-drawn-${toolName}`, [-margin, -margin, width + 2 * margin, height + 2 * margin], drawingToolFilter(tool, seed), out);
+}
+
+Object.keys(ARROW_TOOLS).forEach((toolName, index) => drawnCloud(toolName, DRAWN_CLOUD.firstSeed + index));
+
+/**
+ * The box's four sides, each a separate stroke from one corner to the next: its ends nudged off
+ * the corners and run on a little past them, and its middle bowed gently, so neighbouring
+ * strokes cross at the corners like a box drawn quickly by hand.
+ */
+function drawnBoxSides(random) {
+  const { width, height, cornerJitter, overshoot, overshootJitter, sideBow } = DRAWN_BOX;
+  const spread = (amount) => (random() * 2 - 1) * amount;
+  const corners = [[0, 0], [width, 0], [width, height], [0, height]];
+  return corners.map((corner, index) => {
+    const nextCorner = corners[(index + 1) % corners.length];
+    const start = [corner[0] + spread(cornerJitter), corner[1] + spread(cornerJitter)];
+    const end = [nextCorner[0] + spread(cornerJitter), nextCorner[1] + spread(cornerJitter)];
+    const sideLength = Math.hypot(end[0] - start[0], end[1] - start[1]);
+    const directionX = (end[0] - start[0]) / sideLength, directionY = (end[1] - start[1]) / sideLength;
+    // run on past both corners, by a different amount at each end
+    const startRunOn = Math.max(0, overshoot + spread(overshootJitter));
+    const endRunOn = Math.max(0, overshoot + spread(overshootJitter));
+    const strokeStart = [start[0] - directionX * startRunOn, start[1] - directionY * startRunOn];
+    const strokeEnd = [end[0] + directionX * endRunOn, end[1] + directionY * endRunOn];
+    // one smooth bow across the whole side, along its normal
+    const bow = spread(sideBow);
+    const bowX = -directionY * bow, bowY = directionX * bow;
+    const controlAt = (share) => [strokeStart[0] + (strokeEnd[0] - strokeStart[0]) * share + bowX, strokeStart[1] + (strokeEnd[1] - strokeStart[1]) * share + bowY];
+    return sampleCentreline(strokeStart, [["C", ...controlAt(1 / 3), ...controlAt(2 / 3), ...strokeEnd]]);
+  });
+}
+
+function drawnBox(toolName, seed) {
+  const tool = ARROW_TOOLS[toolName];
+  const sides = drawnBoxSides(rng(seed));
+  const strokes = (strokeSeed) => sides.map((side, index) => `<path d="${taperedOutline(side, tool, ARROW_TAPERS.outline, strokeSeed + index)}"/>`).join("");
+  const secondPass = tool.secondPass
+    ? `<g transform="translate(${tool.secondPass.offset.join(" ")})" opacity="${tool.secondPass.opacity}">${strokes(seed + 500)}</g>`
+    : "";
+  const out = `<g filter="url(#tool)" fill="${tool.color}" opacity="${tool.opacity}">
+${strokes(seed)}
+${secondPass}
+</g>`;
+  const { width, height, margin } = DRAWN_BOX;
+  write(`${FOLDERS.banners}/box-drawn-${toolName}`, [-margin, -margin, width + 2 * margin, height + 2 * margin], drawingToolFilter(tool, seed), out);
+}
+
+Object.keys(ARROW_TOOLS).forEach((toolName, index) => drawnBox(toolName, DRAWN_BOX.firstSeed + index));
+
+// ================================================================ DOODLES
+// Small drawings that stand in for a heading: a playing card, a music note. Drawn with the
+// arrows' stroke helpers.
+GROUP = "Doodles";
+
+/** A playing-card diamond centred at (centerX, centerY): four points, its sides curving in a little. */
+function diamondPath(centerX, centerY, { halfWidth, halfHeight }, sideCurve) {
+  const top = [centerX, centerY - halfHeight], right = [centerX + halfWidth, centerY];
+  const bottom = [centerX, centerY + halfHeight], left = [centerX - halfWidth, centerY];
+  // each side bends toward the centre: its control point is the side's middle pulled inward
+  const curvedSide = (from, to) => {
+    const middleX = (from[0] + to[0]) / 2, middleY = (from[1] + to[1]) / 2;
+    const controlX = middleX + (centerX - middleX) * sideCurve, controlY = middleY + (centerY - middleY) * sideCurve;
+    return `Q${f(controlX)} ${f(controlY)} ${f(to[0])} ${f(to[1])}`;
+  };
+  return `M${f(top[0])} ${f(top[1])} ${curvedSide(top, right)} ${curvedSide(right, bottom)} ${curvedSide(bottom, left)} ${curvedSide(left, top)} Z`;
+}
+
+/**
+ * The card's outline as one closed line: straight sides between rounded corners, each corner
+ * nudged a little, running on past its start the way a hand-drawn loop closes.
+ */
+function playingCardOutline(random) {
+  const { width, height, cornerRadius: radius, cornerJitter } = DRAWN_PLAYING_CARD;
+  const nudge = () => (random() * 2 - 1) * cornerJitter;
+  // a quarter circle as a cubic: its control points sit this share of the radius from each end
+  const arc = 0.55 * radius;
+  const corner = (cornerX, cornerY) => [cornerX + nudge(), cornerY + nudge()];
+  const [topLeft, topRight, bottomRight, bottomLeft] = [corner(0, 0), corner(width, 0), corner(width, height), corner(0, height)];
+  const points = sampleCentreline([topLeft[0] + radius, topLeft[1]], [
+    ["L", topRight[0] - radius, topRight[1]],
+    ["C", topRight[0] - radius + arc, topRight[1], topRight[0], topRight[1] + radius - arc, topRight[0], topRight[1] + radius],
+    ["L", bottomRight[0], bottomRight[1] - radius],
+    ["C", bottomRight[0], bottomRight[1] - radius + arc, bottomRight[0] - radius + arc, bottomRight[1], bottomRight[0] - radius, bottomRight[1]],
+    ["L", bottomLeft[0] + radius, bottomLeft[1]],
+    ["C", bottomLeft[0] + radius - arc, bottomLeft[1], bottomLeft[0], bottomLeft[1] - radius + arc, bottomLeft[0], bottomLeft[1] - radius],
+    ["L", topLeft[0], topLeft[1] + radius],
+    ["C", topLeft[0], topLeft[1] + radius - arc, topLeft[0] + radius - arc, topLeft[1], topLeft[0] + radius, topLeft[1]],
+  ]);
+  return [...points, ...points.slice(1, ARROW_SAMPLES.perLine)]; // run on along the top edge
+}
+
+/** The ace of diamonds on a white card, outlined in pen or pencil. */
+function drawnPlayingCard(toolName, seed) {
+  const tool = ARROW_TOOLS[toolName];
+  const card = DRAWN_PLAYING_CARD;
+  const outline = playingCardOutline(rng(seed));
+  const outlineStroke = (strokeSeed) => `<path d="${taperedOutline(outline, tool, ARROW_TAPERS.outline, strokeSeed)}"/>`;
+  const secondPass = tool.secondPass
+    ? `<g transform="translate(${tool.secondPass.offset.join(" ")})" opacity="${tool.secondPass.opacity}">${outlineStroke(seed + 500)}</g>`
+    : "";
+  // the corner index: "A" over a small diamond, in the suit's red
+  const cornerIndex = (indexSeed) =>
+    handwriting("A", { x: card.indexCenterX, y: card.indexLetterBaseline, size: card.indexFontSize, anchor: "middle", seed: indexSeed, tilt: 3, bounce: 0.6 }) +
+    `<path d="${diamondPath(card.indexCenterX, card.indexDiamondCenterY, card.indexDiamond, card.sideCurve)}"/>`;
+  const out = `<path d="${closedPath(outline.slice(0, -ARROW_SAMPLES.perLine + 1))}" fill="${card.cardColor}"/>
+<g filter="url(#tool)" fill="${card.suitColor}" fill-opacity="${card.suitFillOpacity}">
+${cornerIndex(seed + 1)}
+<g transform="rotate(180 ${card.width / 2} ${card.height / 2})">${cornerIndex(seed + 2)}</g>
+<path d="${diamondPath(card.width / 2, card.bigDiamondCenterY, card.bigDiamond, card.sideCurve)}"/>
+</g>
+<g filter="url(#tool)" fill="${tool.color}" opacity="${tool.opacity}">
+${outlineStroke(seed)}
+${secondPass}
+</g>`;
+  const { width, height, margin } = card;
+  write(`${FOLDERS.doodles}/playing-card-ace-of-diamonds-${toolName}`, [-margin, -margin, width + 2 * margin, height + 2 * margin], drawingToolFilter(tool, seed), out);
+}
+
+Object.keys(ARROW_TOOLS).forEach((toolName, index) => drawnPlayingCard(toolName, DRAWN_PLAYING_CARD.firstSeed + index));
+
+/** A quarter note: a filled, tilted oval head and a stem rising from its right side. */
+function drawnQuarterNote(toolName, seed) {
+  const tool = ARROW_TOOLS[toolName];
+  const { headRadiusX, headRadiusY, headTilt, height, stemInset, margin } = DRAWN_QUARTER_NOTE;
+  const headCenterX = headRadiusX, headCenterY = height - headRadiusY;
+  // the stem meets the head where its tilted oval reaches furthest right
+  const tiltRadians = (headTilt * Math.PI) / 180;
+  const stemX = headCenterX + Math.hypot(headRadiusX * Math.cos(tiltRadians), headRadiusY * Math.sin(tiltRadians)) - stemInset;
+  const stemBottomY = headCenterY - headRadiusX * Math.sin(-tiltRadians) * 0.5;
+  const stem = sampleCentreline([stemX, stemBottomY], [["L", stemX + 0.6, 0]]);
+  const out = `<g filter="url(#tool)" fill="${tool.color}" opacity="${tool.opacity}">
+<ellipse cx="${f(headCenterX)}" cy="${f(headCenterY)}" rx="${headRadiusX}" ry="${headRadiusY}" transform="rotate(${headTilt} ${f(headCenterX)} ${f(headCenterY)})"/>
+<path d="${taperedOutline(stem, tool, ARROW_TAPERS.outline, seed)}"/>
+</g>`;
+  const width = 2 * headRadiusX + 2;
+  write(`${FOLDERS.doodles}/quarter-note-${toolName}`, [-margin, -margin, width + 2 * margin, height + 2 * margin], drawingToolFilter(tool, seed), out);
+}
+
+Object.keys(ARROW_TOOLS).forEach((toolName, index) => drawnQuarterNote(toolName, DRAWN_QUARTER_NOTE.firstSeed + index));
+
+// ================================================================ LETTER CIRCLES
+// Comes after the arrows: it draws with their stroke helpers.
+GROUP = "Letter circles";
+
+/**
+ * A quick freehand circle filling (0, 0)…(diameter, diameter): a little oval and lumpy, drawn
+ * round once and on past where it started, its radius drifting so the end misses the start.
+ */
+function letterCirclePoints(random, circleSettings = DRAWN_LETTER_CIRCLE) {
+  // circleSettings: DRAWN_LETTER_CIRCLE, or another with the same fields (DRAWN_BUBBLE)
+  const { diameter, roundness, radiusWobble, closingOverlap, closingDrift, closingDriftStart, samples } = circleSettings;
+  const radius = diameter / 2;
+  const squash = 1 - random() * roundness;
+  const tilt = random() * Math.PI;
+  const startAngle = random() * Math.PI * 2;
+  const wobblePhase = random() * Math.PI * 2;
+  const driftDirection = random() < 0.5 ? -1 : 1;
+  const totalSamples = Math.round(samples * (1 + closingOverlap));
+  return Array.from({ length: totalSamples + 1 }, (_, index) => {
+    const turns = index / samples;
+    const angle = startAngle - turns * Math.PI * 2; // anticlockwise on the page, as most people draw circles
+    // two slow bulges round the circle, and near the end the radius drifting in or out
+    const drift = driftDirection * closingDrift * smoothstep(closingDriftStart, 1 + closingOverlap, turns);
+    const radiusScale = 1 + radiusWobble * Math.sin(2 * angle + wobblePhase) + drift;
+    const ovalX = radius * radiusScale * Math.cos(angle), ovalY = radius * radiusScale * squash * Math.sin(angle);
+    return [
+      radius + ovalX * Math.cos(tilt) - ovalY * Math.sin(tilt),
+      radius + ovalX * Math.sin(tilt) + ovalY * Math.cos(tilt),
+    ];
+  });
+}
+
+/** A short line from (0, 0) to (length, 0), bowed a little up or down. */
+function letterLinkPoints(length, random) {
+  const { linkSag, linkSamples } = DRAWN_LETTER_CIRCLE;
+  const sag = (random() * 2 - 1) * linkSag;
+  const tiltAtEnd = (random() * 2 - 1) * linkSag * 0.5; // the end lands a touch higher or lower than the start
+  return Array.from({ length: linkSamples + 1 }, (_, index) => {
+    const progress = index / linkSamples;
+    return [length * progress, sag * Math.sin(Math.PI * progress) + tiltAtEnd * progress];
+  });
+}
+
+/** One pen or pencil stroke along the points, with the pencil's faint second pass. */
+function letterCircleStroke(points, tool, taper, seed) {
+  const stroke = (strokeSeed) => `<path d="${taperedOutline(points, tool, taper, strokeSeed)}"/>`;
+  const secondPass = tool.secondPass
+    ? `<g transform="translate(${tool.secondPass.offset.join(" ")})" opacity="${tool.secondPass.opacity}">${stroke(seed + 500)}</g>`
+    : "";
+  return `<g filter="url(#tool)" fill="${tool.color}" opacity="${tool.opacity}">
+${stroke(seed)}
+${secondPass}
+</g>`;
+}
+
+function drawnLetterCircle(toolName, variant, seed) {
+  const tool = ARROW_TOOLS[toolName];
+  const { diameter, margin } = DRAWN_LETTER_CIRCLE;
+  write(`${FOLDERS.banners}/letter-circle-${toolName}-${variant}`, [-margin, -margin, diameter + 2 * margin, diameter + 2 * margin], drawingToolFilter(tool, seed), letterCircleStroke(letterCirclePoints(rng(seed)), tool, DRAWN_LETTER_CIRCLE.taper, seed));
+}
+
+function drawnLetterLink(toolName, length, seed) {
+  const tool = ARROW_TOOLS[toolName];
+  const { linkMargin } = DRAWN_LETTER_CIRCLE;
+  write(`${FOLDERS.banners}/letter-link-${toolName}-${length}`, [-linkMargin, -linkMargin, length + 2 * linkMargin, 2 * linkMargin], drawingToolFilter(tool, seed), letterCircleStroke(letterLinkPoints(length, rng(seed)), tool, ARROW_TAPERS.outline, seed));
+}
+
+Object.keys(ARROW_TOOLS).forEach((toolName, toolIndex) => {
+  const { variantCount, linkLengths, firstSeed } = DRAWN_LETTER_CIRCLE;
+  for (let variant = 0; variant < variantCount; variant++) drawnLetterCircle(toolName, variant, firstSeed + toolIndex * variantCount + variant);
+  const linkSeed = firstSeed + Object.keys(ARROW_TOOLS).length * variantCount + toolIndex;
+  // each length its own line: same tool seed, spread far apart so no two share a stroke
+  linkLengths.forEach((length, lengthIndex) => drawnLetterLink(toolName, length, linkSeed + 1000 * lengthIndex));
+});
+
+// ================================================================ LETTER BUNTING
+// A title hung one letter per coloured flag on a sagging line. The page writes the letters and works out
+// where each flag hangs from the same DRAWN_LETTER_BUNTING numbers (LETTER_BUNTING in src/notebook/constants.js).
+GROUP = "Letter bunting";
+
+/** The bunting's line: from (0, startY) to (stringLength, endY), dipping sag at its middle. */
+function buntingStringPoints() {
+  const { stringLength, startY, endY, sag, stringSamples } = DRAWN_LETTER_BUNTING;
+  return Array.from({ length: stringSamples + 1 }, (_, index) => {
+    const progress = index / stringSamples;
+    return [stringLength * progress, startY + (endY - startY) * progress + sag * 4 * progress * (1 - progress)];
+  });
+}
+
+function drawnBuntingString(toolName, seed) {
+  const tool = ARROW_TOOLS[toolName];
+  const { stringLength, startY, endY, sag, stringMargin } = DRAWN_LETTER_BUNTING;
+  const top = Math.min(startY, endY) - stringMargin;
+  const bottom = Math.max(startY, endY) + sag + stringMargin;
+  write(`${FOLDERS.banners}/bunting-string-${toolName}`, [-stringMargin, top, stringLength + 2 * stringMargin, bottom - top], drawingToolFilter(tool, seed), letterCircleStroke(buntingStringPoints(), tool, DIVIDER_TAPERS.line, seed));
+}
+
+/**
+ * One flag washed in a kit colour, its two hanging sides drawn from (0, 0) down to a slightly
+ * leaning tip and back up to (flagWidth, 0). The top edge is left undrawn: the line runs along it.
+ */
+function drawnBuntingFlag(toolName, colorName, seed) {
+  const tool = ARROW_TOOLS[toolName];
+  const { flagWidth, flagDepth, flagMargin, tipLeanJitter, depthJitter, flagFillOpacity } = DRAWN_LETTER_BUNTING;
+  const random = rng(seed);
+  const vary = (jitter) => (random() - 0.5) * 2 * jitter;
+  const tip = [flagWidth / 2 + vary(tipLeanJitter), flagDepth * (1 + vary(depthJitter))];
+  const corners = [[0, 0], tip, [flagWidth, 0]];
+  const viewBox = [-flagMargin, -flagMargin, flagWidth + 2 * flagMargin, flagDepth * (1 + depthJitter) + 2 * flagMargin];
+  const fill = `<path d="${poly(corners)}" fill="${HIGHLIGHTER.colors[colorName]}" fill-opacity="${flagFillOpacity}" style="mix-blend-mode: multiply"/>`;
+  write(`${FOLDERS.banners}/bunting-flag-${toolName}-${colorName}`, viewBox, drawingToolFilter(tool, seed), `${fill}\n${letterCircleStroke(polylinePoints(corners, 14), tool, DIVIDER_TAPERS.outline, seed)}`);
+}
+
+Object.keys(ARROW_TOOLS).forEach((toolName, toolIndex) => {
+  const { firstSeed } = DRAWN_LETTER_BUNTING;
+  drawnBuntingString(toolName, firstSeed + toolIndex);
+  // each colour its own seed, so the flags differ in shape as well as colour
+  KIT_COLOR_NAMES.forEach((colorName, colorIndex) => drawnBuntingFlag(toolName, colorName, firstSeed + 10 + toolIndex * KIT_COLOR_NAMES.length + colorIndex));
+});
+
+// ================================================================ CORNER BRACKETS
+// Two strokes crossing at a corner, marking off a block of text without boxing it in:
+//   ┌──      (top-left; the page turns the same drawing round for the bottom-right)
+//   │
+GROUP = "Corner brackets";
+
+function cornerBracketStrokes(random) {
+  const { armLength, armJitter, bow, overshoot, samplesPerArm } = DRAWN_CORNER_BRACKET;
+  const vary = (jitter) => (random() - 0.5) * 2 * jitter;
+  const downLength = armLength * (1 + vary(armJitter)), acrossLength = armLength * (1 + vary(armJitter));
+  const downBow = vary(bow), acrossBow = vary(bow);
+  // drawn as a hand would: down the side, up past the corner; then across from just before the corner
+  const down = Array.from({ length: samplesPerArm + 1 }, (_, index) => {
+    const progress = index / samplesPerArm;
+    const y = downLength - (downLength + overshoot) * progress;
+    return [downBow * Math.sin(Math.PI * progress), y];
+  });
+  const across = Array.from({ length: samplesPerArm + 1 }, (_, index) => {
+    const progress = index / samplesPerArm;
+    return [-overshoot + (acrossLength + overshoot) * progress, acrossBow * Math.sin(Math.PI * progress)];
+  });
+  return [down, across];
+}
+
+function drawnCornerBracket(toolName, variant, seed) {
+  const tool = ARROW_TOOLS[toolName];
+  const { armLength, armJitter, overshoot, margin } = DRAWN_CORNER_BRACKET;
+  const reach = armLength * (1 + armJitter);
+  const strokes = cornerBracketStrokes(rng(seed)).map((points, strokeIndex) => letterCircleStroke(points, tool, DIVIDER_TAPERS.line, seed + strokeIndex)).join("\n");
+  write(`${FOLDERS.borders}/corner-bracket-${toolName}-${variant}`, [-overshoot - margin, -overshoot - margin, reach + overshoot + 2 * margin, reach + overshoot + 2 * margin], drawingToolFilter(tool, seed), strokes);
+}
+
+Object.keys(ARROW_TOOLS).forEach((toolName, toolIndex) => {
+  const { variantCount, firstSeed } = DRAWN_CORNER_BRACKET;
+  for (let variant = 0; variant < variantCount; variant++) drawnCornerBracket(toolName, variant, firstSeed + toolIndex * variantCount + variant);
+});
+
+// ================================================================ BUBBLES
+// Small circles in rows above and below a title, empty and filled in turn (BUBBLE_TITLE in
+// src/notebook/constants.js places them). Comes after the letter circles: it draws with their helpers.
+GROUP = "Bubbles";
+
+/** The circle's points pulled toward its middle by share, for the ink inside a filled bubble. */
+function insetPoints(points, share, centre) {
+  return points.map(([x, y]) => [centre + (x - centre) * share, centre + (y - centre) * share]);
+}
+
+function drawnBubble(toolName, fillName, variant, seed) {
+  const tool = ARROW_TOOLS[toolName];
+  const { diameter, margin, samples, fillInset, taper } = DRAWN_BUBBLE;
+  const points = letterCirclePoints(rng(seed), DRAWN_BUBBLE);
+  // one turn of the line, without the overrun, outlines the ink of a filled bubble
+  const ink = fillName === "filled"
+    ? `<g filter="url(#tool)" fill="${tool.color}" opacity="${tool.opacity}"><path d="${closedPath(insetPoints(points.slice(0, samples), fillInset, diameter / 2))}"/></g>\n`
+    : "";
+  write(`${FOLDERS.banners}/bubble-${toolName}-${fillName}-${variant}`, [-margin, -margin, diameter + 2 * margin, diameter + 2 * margin], drawingToolFilter(tool, seed), ink + letterCircleStroke(points, tool, taper, seed));
+}
+
+Object.keys(ARROW_TOOLS).forEach((toolName, toolIndex) => {
+  const { variantCount, firstSeed } = DRAWN_BUBBLE;
+  ["empty", "filled"].forEach((fillName, fillIndex) => {
+    for (let variant = 0; variant < variantCount; variant++) drawnBubble(toolName, fillName, variant, firstSeed + (toolIndex * 2 + fillIndex) * variantCount + variant);
+  });
+});
 
 // ================================================================ DIVIDERS
 GROUP = "Dividers";
@@ -1137,15 +2038,17 @@ const groups = [...new Set(manifest.map((m) => m.group))];
 const preview = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scrapbook Kit</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;600&display=swap">
 <style>
+  @font-face { font-family: "Rustyne"; src: url(/fonts/rustyne.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Corethan"; src: url(/fonts/corethan-regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Corethan"; src: url(/fonts/corethan-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
   :root { --bg: url(${FOLDERS.backgrounds}/paper.svg); --label: #4a3f33; }
-  body { margin: 0; font: 14px/1.4 Inter, system-ui, sans-serif; color: var(--label); background: #f6f0e3 var(--bg); }
+  body { margin: 0; font: 14px/1.4 Corethan, system-ui, sans-serif; color: var(--label); background: #f6f0e3 var(--bg); }
   body[data-bg="dark"] { --bg: none; --label: #ddd; background-color: #1d1d20; }
   body[data-bg="check"] { --bg: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 20px 20px; }
   header { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between; padding: 24px 16px 8px; max-width: 1280px; margin: 0 auto; }
-  h1 { font: 600 44px/1 Caveat, cursive; margin: 0; }
-  h2 { font: 600 30px/1 Caveat, cursive; margin: 32px 0 12px; }
+  h1 { font: 400 44px/1 Rustyne, cursive; margin: 0; }
+  h2 { font: 400 30px/1 Rustyne, cursive; margin: 32px 0 12px; }
   .bgs button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid #0003; background: #fff8; cursor: pointer; }
   .bgs button[aria-pressed="true"] { background: #4a3f33; color: #fff; }
   main { max-width: 1280px; margin: 0 auto; padding: 0 16px 64px; }
@@ -1155,7 +2058,7 @@ const preview = `<!doctype html>
   .stage { display: grid; place-items: center; min-height: 220px; padding: 8px; }
   .stage img { max-width: 100%; max-height: 300px; }
   figcaption { font-size: 12px; opacity: 0.8; }
-  figcaption code { font-weight: 600; }
+  figcaption code { font-weight: 700; }
   @media (max-width: 560px) { figure.wide { grid-column: auto; } }
 </style></head>
 <body>

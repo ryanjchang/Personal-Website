@@ -1,7 +1,7 @@
 import { Scrapbook } from './Scrapbook'
-import layout from './layout.json'
+import { EMPTY_LAYOUT } from './itemTypes'
 
 // The free-form scrapbook board at /?board (editor: /?board&edit on the dev server).
 export default function Board() {
-  return <Scrapbook layout={layout} />
+  return <Scrapbook layout={EMPTY_LAYOUT} />
 }

@@ -15,10 +15,28 @@ export const PAGE_HEIGHT_UNITS = 520;
 // open one shows a thin board border around its pages.
 export const COVER_OVERHANG_UNITS = 8;
 
+// The notebook's font stacks: Rustyne for titles, Corethan (400 regular, 700
+// bold, 800 extra bold) for all other text, Runethia for scribbled captions
+// such as arrow notes, and Inter (sans) for the section tabs. Loaded by
+// fonts.css and index.css; reach CSS as --font-title etc.
+export const FONT_FAMILIES = {
+  title: "'Rustyne', cursive",
+  text: "'Corethan', system-ui, sans-serif",
+  scribble: "'Runethia', cursive",
+  sans: "'Inter', system-ui, sans-serif",
+  school: "'School Serif', Georgia, serif", // traced from the school's wordmark: only the letters of "Northeastern University"
+};
+export const FONT_WEIGHTS = {
+  regular: 400,
+  bold: 700,
+  extraBold: 800,
+};
+
 export const PAGE_FONTS = {
-  hand: "600 {size}px Caveat",
-  marker: "{size}px 'Permanent Marker'",
-  sans: "500 {size}px Inter, sans-serif",
+  scribble: `${FONT_WEIGHTS.regular} {size}px ${FONT_FAMILIES.scribble}`,
+  title: `{size}px ${FONT_FAMILIES.title}`,
+  text: `${FONT_WEIGHTS.regular} {size}px ${FONT_FAMILIES.text}`,
+  textExtraBold: `${FONT_WEIGHTS.extraBold} {size}px ${FONT_FAMILIES.text}`, // easier to read than regular
 };
 export const DEFAULT_FONT_SIZE_UNITS = 28;
 export const DEFAULT_BOX_FONT_SIZE_UNITS = 15;
@@ -51,6 +69,13 @@ export const CLOSED_BOOK_SHIFT_PERCENT = 25; // a closed book slides to sit cent
 export const SHEET_TURN_DURATION_MS = 650; // roughly how long one sheet takes to land (spring settle time)
 export const LIFT_SHADE_MAX_OPACITY = 0.32; // shade on a sheet standing upright
 
+// ---------------------------------------------------------------- sounds (public/sounds/)
+// Each play is a fresh copy, so sheets riffling together layer their sounds rather than restart one.
+export const NOTEBOOK_SOUNDS = {
+  pageFlip: { source: "/sounds/page-flip.mp3", volume: 0.6 }, // any paper sheet, either direction
+  coverClose: { source: "/sounds/book-cover-close.mp3", volume: 0.8 }, // a cover turning shut
+};
+
 // ---------------------------------------------------------------- pointer
 export const EDGE_CLICK_ZONE_WIDTH_PX = 26; // band along the outer page edge where hover lifts the page and a click turns it
 export const EDGE_SWIPE_ZONE_WIDTH_PX = 52; // wider band along the outer page edge where a drag turns the page
@@ -60,9 +85,12 @@ export const DRAG_START_DISTANCE_PX = 4; // less movement than this is a click
 export const DRAG_VELOCITY_SAMPLE_COUNT = 6;
 export const DRAG_VELOCITY_PROJECTION_SECONDS = 0.15; // how far ahead a release is projected
 export const PAGE_NUMBER_INPUT_MAX_DIGITS = 3;
-
 // ---------------------------------------------------------------- keyboard
 export const PAGE_TURN_KEYS = { previous: "ArrowLeft", next: "ArrowRight" };
+export const COVER_JUMP_KEYS = { frontCover: "ArrowUp", backCover: "ArrowDown" }; // desktop only
+// Anything enlarged over a page (a flip photo, an expandable photo, the Skills card): while one
+// matches, keys and swipes don't turn the page under it.
+export const ENLARGED_ITEM_SELECTOR = ".page-flip-photo-open, .page-photo-expandable-open, .page-text-box-expandable-open";
 
 // ---------------------------------------------------------------- narrow screens
 // At or below this width the notebook shows one page at a time instead of the book.
@@ -80,7 +108,7 @@ export const SOCIAL_LINKS = [
   { label: "ryanjchang", href: "https://github.com/ryanjchang/ryanjchang", iconClassName: "fa-brands fa-github", accessibleName: "GitHub" },
   { label: "ryan-j-chang", href: "https://www.linkedin.com/in/ryan-j-chang", iconClassName: "fa-brands fa-linkedin", accessibleName: "LinkedIn" },
   // No href: opens the contact letter (ContactLetter.jsx) instead of a link.
-  { label: "My Mail", opensLetter: true, iconClassName: "fa-solid fa-envelope", accessibleName: "Email" },
+  { label: "Contact me", opensLetter: true, iconClassName: "fa-solid fa-envelope", accessibleName: "Email" },
 ];
 
 // ---------------------------------------------------------------- contact letter
@@ -110,7 +138,301 @@ export const CONTACT_LETTER = {
   messageRowCount: 12, // ruled lines the message box spans
 };
 
+// ---------------------------------------------------------------- heading banner
+// A folded ribbon drawn straight onto the page in pen or pencil (public/scrapbook/banners/
+// folded-drawn-*.svg) with a heading written on it in the title font. The word is page text, so one
+// banner works for any heading. The numbers below come from the file (BANNER.shapes.folded and
+// DRAWN_BANNER in scripts/scrapbook-assets/constants.mjs): its viewBox, and the front band
+// inside it, which runs from (0, 0).
+export const HEADING_BANNER = {
+  source: (toolName) => `/scrapbook/banners/folded-drawn-${toolName}.svg`, // "pen" or "pencil"
+  fileViewBox: { left: -70, top: -8, width: 440, height: 88 },
+  fileBandLength: 300,
+  fileBandHeight: 56,
+  fontSizeToBandHeight: 0.7, // the heading's font size ÷ the band's height on the page
+};
+
+// ---------------------------------------------------------------- scroll banner
+// A scroll drawn in pen or pencil (public/scrapbook/banners/scroll-drawn-*.svg): a top edge with
+// a small peak in the middle, both ends rolled into spirals, and a swoosh underneath, with the
+// name written between them in the title font. The numbers come from the file (DRAWN_SCROLL in
+// scripts/scrapbook-assets/constants.mjs): its top edge runs along y = 0 and the swoosh sits
+// about 50 below it; the name's box spans between the two spirals.
+export const SCROLL_BANNER = {
+  source: (toolName) => `/scrapbook/banners/scroll-drawn-${toolName}.svg`, // "pen" or "pencil"
+  fileViewBox: { left: -8, top: -31.76, width: 336, height: 97.92 },
+  fileLabel: { left: 42, width: 236, centerY: 27 }, // the name's box in file units, between the spirals
+  fileFontSize: 28, // the name's font size in file units, scaled with the banner
+};
+
+// ---------------------------------------------------------------- flag arrow
+// A hand-drawn arrow across the page (public/scrapbook/arrows/*-fletched.svg) with a paper
+// pennant hanging from it (public/scrapbook/banners/pennant-*.svg) and a name written on the
+// flag in the title font. The numbers below come from those files (ARROW_SHAPES.fletched and
+// BANNER.shapes.pennant in scripts/scrapbook-assets/constants.mjs).
+// ---------------------------------------------------------------- box label
+// A box drawn around a name in pen or pencil (public/scrapbook/banners/box-drawn-*.svg), its four
+// sides quick strokes that cross at the corners, the name handwritten inside. The file is
+// DRAWN_BOX's width × height (in scripts/scrapbook-assets/constants.mjs) with a margin all round.
+export const BOX_LABEL = {
+  source: (toolName) => `/scrapbook/banners/box-drawn-${toolName}.svg`, // "pen" or "pencil"
+  fileViewBox: { left: -12, top: -12, width: 174, height: 104 },
+  fileBoxWidth: 150,
+  fileBoxHeight: 80,
+  font: "scribble",
+  fontSizeToBoxHeight: 0.38, // the name's font size ÷ the box's height on the page
+  scribbleCharacterWidthEm: 0.5, // a letter's average width in Runethia (the scribble font), mixed case, for fitting long names
+  nameSidePaddingShare: 0.08, // of the box's width, kept clear between the name and each side
+};
+
+// ---------------------------------------------------------------- cloud label
+// A cloud drawn around a name in pen or pencil (public/scrapbook/banners/cloud-drawn-*.svg), the
+// name written inside in the title font. The file is DRAWN_CLOUD's width × height (in
+// scripts/scrapbook-assets/constants.mjs) with a margin all round.
+export const CLOUD_LABEL = {
+  source: (toolName) => `/scrapbook/banners/cloud-drawn-${toolName}.svg`, // "pen" or "pencil"
+  fileViewBox: { left: -8, top: -8, width: 176, height: 106 },
+  fileCloudWidth: 160,
+  fileCloudHeight: 90,
+  fontSizeToCloudHeight: 0.36, // the name's font size ÷ the cloud's height on the page
+};
+
+// The ace of diamonds drawn on a white card (doodles/playing-card-ace-of-diamonds-*.svg), standing
+// in for Magic's heading. The numbers come from the file (DRAWN_PLAYING_CARD in
+// scripts/scrapbook-assets/constants.mjs): the card runs from (0, 0).
+export const PLAYING_CARD = {
+  source: (toolName) => `/scrapbook/doodles/playing-card-ace-of-diamonds-${toolName}.svg`, // "pen" or "pencil"
+  fileViewBox: { left: -8, top: -8, width: 116, height: 156 },
+  fileCardWidth: 100,
+};
+
+// A pen-drawn quarter note (doodles/quarter-note-*.svg), beside Violin's flag. From DRAWN_QUARTER_NOTE:
+// the note is fileNoteHeight tall from (0, 0), the stem's top at y = 0.
+export const QUARTER_NOTE = {
+  source: (toolName) => `/scrapbook/doodles/quarter-note-${toolName}.svg`, // "pen" or "pencil"
+  fileViewBox: { left: -6, top: -6, width: 30, height: 60 },
+  fileNoteHeight: 48,
+};
+
+// ---------------------------------------------------------------- letter circles
+// A word spelled out one letter per small pen-drawn circle, neighbours joined by short lines:
+// (N)—(A)—(M)—(E). Circles: public/scrapbook/banners/letter-circle-{tool}-{variant}.svg, a circle
+// DRAWN_LETTER_CIRCLE.diameter across with a margin all round. Lines:
+// letter-link-{tool}-{length}.svg, drawn from (0, 0) to (length, 0) with linkMargin all round. The
+// numbers below come from DRAWN_LETTER_CIRCLE in scripts/scrapbook-assets/constants.mjs.
+export const LETTER_CIRCLES = {
+  circleSource: (toolName, variant) => `/scrapbook/banners/letter-circle-${toolName}-${variant}.svg`, // "pen" or "pencil"
+  linkSource: (toolName, fileLength) => `/scrapbook/banners/letter-link-${toolName}-${fileLength}.svg`,
+  fileCircleDiameter: 44,
+  fileCircleMargin: 7,
+  circleVariantCount: 4,
+  fileLinkLengths: [12, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 320], // the line picked is the one closest to the gap, so its stroke matches the circles'
+  fileLinkMargin: 5,
+  fontSizeToDiameter: 0.58, // the letter's font size ÷ the circle's diameter on the page
+  linkGapUnits: 1.5, // kept clear between each end of a line and its circle
+};
+
+// ---------------------------------------------------------------- letter bunting
+// A title spelled one capital per coloured triangle flag, hanging from a sagging drawn line across
+// the page (a space leaves a gap with no flag). Line: public/scrapbook/banners/bunting-string-{tool}.svg,
+// drawn from (0, startY) to (length, endY), dipping sag at its middle, with margin all round.
+// Flags: bunting-flag-{tool}-{color}.svg, washed in that kit colour, the top from (0, 0) to (width, 0) and the tip
+// about depth below, with margin all round. The numbers come from DRAWN_LETTER_BUNTING in
+// scripts/scrapbook-assets/constants.mjs.
+export const LETTER_BUNTING = {
+  stringSource: (toolName) => `/scrapbook/banners/bunting-string-${toolName}.svg`, // "pen" or "pencil"
+  flagSource: (toolName, colorName) => `/scrapbook/banners/bunting-flag-${toolName}-${colorName}.svg`,
+  fileString: { length: 700, startY: 24, endY: 7, sag: 38, margin: 8 },
+  fileFlag: { width: 44, depth: 88, margin: 6, depthJitter: 0.06 },
+  flagColors: ["pink", "yellow", "blue", "mint"], // in turn along the line, carrying on past a space
+  endInsetUnits: 5, // line left bare at each end before the first and after the last flag
+  flagGapUnits: 1.5, // between neighbouring flags
+  fontSizeToFlagWidth: 0.68, // the letter's font size ÷ the flag's width on the page
+  letterDepthShare: 0.22, // the letter's centre sits this share of the way down the flag, where it's still wide
+  letterFont: "textExtraBold", // a PAGE_FONTS key: plain print so the title reads easily
+};
+
+// ---------------------------------------------------------------- bubble title
+// A title in bold print between two rows of small pen bubbles, empty and filled in turn:
+//   ○●○●○●○
+//   TITLE
+//   ○●○●○●○
+// Bubbles: public/scrapbook/banners/bubble-{tool}-{empty|filled}-{variant}.svg, a circle
+// fileBubbleDiameter across with fileBubbleMargin all round (DRAWN_BUBBLE in
+// scripts/scrapbook-assets/constants.mjs: change both together).
+export const BUBBLE_TITLE = {
+  bubbleSource: (toolName, fillName, variant) => `/scrapbook/banners/bubble-${toolName}-${fillName}-${variant}.svg`, // "pen" or "pencil"; "empty" or "filled"
+  fileBubbleDiameter: 16,
+  fileBubbleMargin: 4,
+  bubbleVariantCount: 4,
+  bubbleDiameterUnits: 11, // each bubble's size on the page
+  bubbleGapUnits: 5, // between neighbouring bubbles in a row
+  rowGapUnits: 6, // between a row of bubbles and the title's letters
+  emptyBelowCapitalsShare: 0.13, // of the font size: the line's space under the capitals, left out so both rows sit equally close
+  font: "textExtraBold", // a PAGE_FONTS key: bold block capitals
+};
+
+// ---------------------------------------------------------------- corner brackets
+// Two drawn strokes crossing at a corner, ┌ at a text block's top-left and the same drawing
+// turned round ┘ at its bottom-right. public/scrapbook/borders/corner-bracket-{tool}-{variant}.svg:
+// the corner at (0, 0), arms up to fileArmLength × (1 + fileArmJitter) long, from
+// DRAWN_CORNER_BRACKET in scripts/scrapbook-assets/constants.mjs.
+export const CORNER_BRACKET = {
+  source: (toolName, variant) => `/scrapbook/borders/corner-bracket-${toolName}-${variant}.svg`,
+  fileArmLength: 44,
+  fileArmJitter: 0.12,
+  fileOvershoot: 2.5,
+  fileMargin: 7,
+  armUnits: 34, // an arm's length on the page
+  insetUnits: 8, // between the brackets' corners and the text
+};
+
+export const FLAG_ARROW = {
+  arrowSource: (toolName) => `/scrapbook/arrows/${toolName}-fletched.svg`, // drawn pointing right
+  pennantSource: (color) => `/scrapbook/banners/pennant-${color}.svg`,
+  arrowFile: { width: 400, height: 44, shaftY: 22 },
+  // the flag's own box starts at (0, 0) inside the file's viewBox, which has room for its shadow
+  pennantFile: { left: -16, top: -16, width: 132, flagWidth: 100, flagHeight: 96, sleeveHeight: 10, notchDepth: 18 },
+  nameFontSize: 22, // shrunk to fit if the name is too long for the flag
+  nameSidePaddingUnits: 6, // kept clear between the name and each side of the flag
+  titleCharacterWidthEm: 0.46, // a capital's average width in Rustyne (the title font), for fitting names
+};
+
+// ---------------------------------------------------------------- pole flag
+// A tall paper flag (public/scrapbook/banners/pole-flag-*.svg) hanging down a pen or pencil pole
+// (banners/flag-pole-*.svg), the name written down the flag in the title font, turned to read top to bottom.
+// The numbers below come from those files (BANNER.shapes["pole-flag"] and DRAWN_FLAG_POLE in
+// scripts/scrapbook-assets/constants.mjs), so change both together.
+export const POLE_FLAG = {
+  poleSource: (toolName) => `/scrapbook/banners/flag-pole-${toolName}.svg`, // "pen" or "pencil"
+  flagSource: (color) => `/scrapbook/banners/pole-flag-${color}.svg`,
+  // the pole runs down x = 0 from its knob, centred on (0, 0), to poleLength
+  poleFile: { left: -10.5, top: -12.5, width: 21, height: 340.5, knobRadius: 4.5, poleLength: 320 },
+  // the flag's own box starts at (0, 0) inside the file's viewBox, which has room for its shadow;
+  // its sleeve (the left sleeveWidth) wraps the pole
+  flagFile: { left: -16, top: -16, width: 102, flagWidth: 70, flagHeight: 280, sleeveWidth: 10, notchDepth: 30 },
+  flagTopBelowKnob: 6, // in pole-file units: the gap between the knob's bottom and the flag's top
+  nameFontSizeToFlagWidth: 0.42, // the name's font size ÷ the flag's width on the page, before shrinking to fit
+  nameEndPaddingShare: 0.06, // of the flag's writing length, kept clear at each end of the name
+  titleCharacterWidthEm: FLAG_ARROW.titleCharacterWidthEm,
+};
+
+// ---------------------------------------------------------------- side flag
+// A wide paper flag (public/scrapbook/banners/side-flag-*.svg) flying to the right from the top of
+// the same drawn pole as POLE_FLAG, the name written across it in the title font. The flag numbers come
+// from BANNER.shapes["side-flag"] in scripts/scrapbook-assets/constants.mjs, so change both together.
+export const SIDE_FLAG = {
+  flagSource: (color) => `/scrapbook/banners/side-flag-${color}.svg`,
+  // the flag's own box starts at (0, 0) inside the file's viewBox, which has room for its shadow;
+  // its sleeve (the left sleeveWidth) wraps the pole
+  flagFile: { left: -16, top: -16, width: 172, flagWidth: 140, flagHeight: 72, sleeveWidth: 10, notchDepth: 26 },
+  nameFontSizeToFlagHeight: 0.4, // the name's font size ÷ the flag's height on the page, before shrinking to fit
+  nameSidePaddingShare: 0.06, // of the flag's writing width, kept clear at each side of the name
+};
+
+// ---------------------------------------------------------------- hanging flag
+// A tall paper flag (public/scrapbook/banners/hanging-flag-*.svg) hung over a page's top edge: its
+// darker top strip is the paper folded over the edge, so it shows above the page. The name runs
+// down the flag in the title font, turned to read top to bottom. The flag numbers come from
+// BANNER.shapes["hanging-flag"] in scripts/scrapbook-assets/constants.mjs, so change both together.
+export const HANGING_FLAG = {
+  flagSource: (color) => `/scrapbook/banners/hanging-flag-${color}.svg`,
+  // the flag's own box starts at (0, 0) inside the file's viewBox, which has room for its shadow
+  flagFile: { left: -16, top: -16, width: 102, height: 312, flagWidth: 70, flagHeight: 280, foldHeight: 7, notchDepth: 30 },
+  // the fold rises no further above the page than this, so it stays inside the cover's border
+  maxFoldAbovePageUnits: COVER_OVERHANG_UNITS - 2,
+  nameFontSizeToFlagWidth: 0.42, // the name's font size ÷ the flag's width on the page, before shrinking to fit
+  nameEndPaddingShare: 0.06, // of the flag's writing length, kept clear at each end of the name
+};
+
+// A heading on the waving ribbon drawn in pen with a see-through colour wash
+// (banners/ribbon-drawn-pen-*.svg; BANNER.shapes.ribbon and DRAWN_RIBBON in
+// scripts/scrapbook-assets/constants.mjs). The band runs from (0, 0) between its notched ends,
+// and its centreline waves: y = fileBandHeight / 2 + fileWaveAmplitude × sin(2π × fileWaves × x / fileBandLength).
+// The heading is written along that centreline, so it bends with the ribbon.
+export const RIBBON_BANNER = {
+  source: (color) => `/scrapbook/banners/ribbon-drawn-pen-${color}.svg`,
+  fileViewBox: { left: -8, top: -14, width: 376, height: 84 },
+  fileBandLength: 360,
+  fileBandHeight: 56,
+  fileWaveAmplitude: 6,
+  fileWaves: 1,
+  centrelineSamples: 36, // points along the curve the heading follows
+  fontSizeToBandHeight: 0.6,
+};
+
+// ---------------------------------------------------------------- draping banner
+// A paper band hanging in a U across the whole page (public/scrapbook/banners/drape-*.svg),
+// with its text written along the curve. The file is exactly the page width (fileLength =
+// PAGE_WIDTH_UNITS), so one file unit is one page unit and its flat ends meet the page sides.
+// Numbers from the file (BANNER.shapes.drape in scripts/scrapbook-assets/constants.mjs): its
+// viewBox, which has room for the shadow on every side, and the band's centreline, which runs
+// from (0, 0) at the left end, down to (fileLength / 2, fileSag), and back up to (fileLength, 0).
+export const DRAPE_BANNER = {
+  source: (color) => `/scrapbook/banners/drape-${color}.svg`,
+  fileViewBox: { left: -16, top: -46, width: 432, height: 119 },
+  fileLength: PAGE_WIDTH_UNITS,
+  fileSag: 28,
+  fileBandHeight: 56,
+  fontSizeToBandHeight: 0.6, // the text's font size ÷ the band's height
+  letterSpacingUnits: 2,
+  baselineShiftEm: 0.36, // moves the text down off the centreline so its letters sit centred on it
+};
+
+// ---------------------------------------------------------------- Education page banners
+// Two curved paper bands crossing at opposite angles, made only for the Education page
+// (ONE_OFF_BANNERS in scripts/scrapbook-assets/constants.mjs: change both together).
+// (x, y): where the band's centreline starts (its left end), in page units; the centreline then runs
+// length across and rises by rise, sagging sag below the straight line in the middle. fileViewBox is the file's, measured from that same start.
+// textOffsetPercent: where along the centreline the text is centred, kept clear of the other band.
+const EDUCATION_BANNER_FOLDER = "/scrapbook/banners";
+// Added to the file addresses: bump it after rebuilding these banners, so pages already open
+// (and the browser's image cache) fetch the new art instead of showing the old one.
+const EDUCATION_BANNER_ART_VERSION = 5;
+export const EDUCATION_BANNERS = {
+  // rises across the whole page; its flat ends sit on both page sides. Drawn on top.
+  northeastern: {
+    text: "Northeastern",
+    source: `${EDUCATION_BANNER_FOLDER}/education-northeastern.svg?v=${EDUCATION_BANNER_ART_VERSION}`,
+    fileViewBox: { left: -16, top: -87, width: 432, height: 147 },
+    x: 0, y: 80, length: PAGE_WIDTH_UNITS, rise: 40, sag: 32, // right end's top edge about 11 below the page top
+    textOffsetPercent: 42, fontSize: 30, font: "school",
+  },
+  // starts hidden under the red band and falls to the right page side
+  university: {
+    text: "University",
+    source: `${EDUCATION_BANNER_FOLDER}/education-university.svg?v=${EDUCATION_BANNER_ART_VERSION}`,
+    fileViewBox: { left: -16, top: -41, width: 332, height: 133 },
+    // starts on the red band's centreline, so its end is covered: at x 100 that's 0.75 × sag − rise / 4 = 14 below the red's start
+    x: 100, y: 94, length: 300, rise: -45, sag: 26,
+    textOffsetPercent: 70, fontSize: 24, font: "school",
+  },
+};
+
+// ---------------------------------------------------------------- arrow note
+// Sticky-note paper cut into an arrow (public/scrapbook/notes/arrow-note/*.svg) with one short
+// line written on it. Drawn pointing right; pointsLeft mirrors the paper but not the text.
+// Numbers from the file (ARROW_NOTE in scripts/scrapbook-assets/constants.mjs): the note runs from
+// (0, 0) to (fileNoteWidth, fileNoteHeight) inside a viewBox with room for the lifted shadow.
+export const ARROW_NOTE = {
+  source: (color) => `/scrapbook/notes/arrow-note/${color}.svg`,
+  fileViewBox: { left: -22, top: -22, width: 344, height: 108 },
+  fileNoteWidth: 300,
+  fileNoteHeight: 64,
+  fileAdhesiveWidth: 26, // the sticky strip at the tail: no text over it
+  filePointLength: 30, // the point: no text over it either
+  fontSizeToNoteHeight: 0.55,
+};
+
 // ---------------------------------------------------------------- pictures
+// Everything lives in public/pictures, one subfolder per part of the site.
+export const PICTURE_FOLDER = "/pictures";
+export const HOME_PICTURE_FOLDER = `${PICTURE_FOLDER}/home`;
+export const EDUCATION_PICTURE_FOLDER = `${PICTURE_FOLDER}/education`;
+export const WORK_PICTURE_FOLDER = `${PICTURE_FOLDER}/work`;
+export const PROJECT_PICTURE_FOLDER = `${PICTURE_FOLDER}/projects`;
+export const HOBBY_PICTURE_FOLDER = `${PICTURE_FOLDER}/hobbies`;
+
 // ---------------------------------------------------------------- inside cover nameplate
 // "This journal belongs to" printed in an arc, the owner's name written in
 // black marker, then ruled lines with the social links written on them.
@@ -124,8 +446,8 @@ export const NAMEPLATE = {
 // A handwritten note under the nameplate, with an arrow pointing up at the email line.
 export const IF_FOUND_NOTE_TEXT = "if found, contact me";
 
-export const PROFILE_PHOTO_SOURCE = "/pictures/Ryan%20Chang%20photo.png";
-export const NORTHEASTERN_LOGO_SOURCE = "/pictures/northeastern%20logo.png";
+export const PROFILE_PHOTO_SOURCE = `${HOME_PICTURE_FOLDER}/Ryan%20Chang%20photo.png`;
+export const NORTHEASTERN_LOGO_SOURCE = `${EDUCATION_PICTURE_FOLDER}/northeastern%20logo.png`;
 export const CURVED_ARROW_SOURCE = "/scrapbook/arrows/pencil-curved.svg";
 // The doodles are drawn in navy ink; this turns them into soft pencil grey.
 export const DOODLE_GRAY_FILTER = "grayscale(1) opacity(0.55)";
@@ -194,6 +516,20 @@ export const FLIP_PHOTO = {
   techCharacterWidthEm: 0.42,
 };
 
+// A text box marked isExpandable (the Skills card) scales up to the middle of
+// the page on click, keeping its layout; it opens and closes like a flip photo.
+export const EXPANDABLE_TEXT_BOX = {
+  grownWidthUnits: 340, // its height grows in proportion
+  maximumGrownHeightUnits: 480, // a tall box grows less, so it stays on the page
+};
+
+// A photo marked isExpandable (the drawings on the Hobbies page) scales up to the middle of the
+// page on click, frame and all, the same way as an expandable text box.
+export const EXPANDABLE_PHOTO = {
+  grownWidthUnits: 340, // its height grows in proportion
+  maximumGrownHeightUnits: 460, // a tall photo grows less, so it stays on the page
+};
+
 // ---------------------------------------------------------------- activities
 // Stops on the Education timeline (page 4). Each photo flips over to a card
 // with the details below. A null photo source shows a placeholder; empty
@@ -206,15 +542,15 @@ export const ACTIVITIES = [
     caption: "Oasis",
     name: "Oasis Coding Club",
     date: "Fall 2025",
-    photoSource: null,
+    photoSource: `${EDUCATION_PICTURE_FOLDER}/oasis.jpg`,
     backPhotoSource: null,
     links: [{ label: "github", href: "https://github.com/Oasis-NEU/f25-group-11" }],
     bullets: PLACEHOLDER_BULLETS,
     tech: PLACEHOLDER_TECH,
   },
-  { id: "aces", caption: "ACES", name: "Alliance of Civically Engaged Students", date: "Date", photoSource: null, backPhotoSource: null, links: [], bullets: PLACEHOLDER_BULLETS, tech: PLACEHOLDER_TECH },
-  { id: "intervarsity", caption: "InterVarsity", name: "InterVarsity", date: "Date", photoSource: null, backPhotoSource: null, links: [], bullets: PLACEHOLDER_BULLETS, tech: [] },
-  { id: "forge", caption: "Forge", name: "Forge Engineering Club", date: "Date", photoSource: null, backPhotoSource: null, links: [], bullets: PLACEHOLDER_BULLETS, tech: PLACEHOLDER_TECH },
+  { id: "aces", caption: "ACES", name: "Alliance of Civically Engaged Students", date: "Date", photoSource: `${EDUCATION_PICTURE_FOLDER}/aces.png`, backPhotoSource: null, links: [], bullets: PLACEHOLDER_BULLETS, tech: PLACEHOLDER_TECH },
+  { id: "intervarsity", caption: "InterVarsity", name: "InterVarsity", date: "Date", photoSource: `${EDUCATION_PICTURE_FOLDER}/intervarsity.jpg`, photoFit: "contain", backPhotoSource: null, links: [], bullets: PLACEHOLDER_BULLETS, tech: [] },
+  { id: "forge", caption: "Forge", name: "Forge Engineering Club", date: "Date", photoSource: `${EDUCATION_PICTURE_FOLDER}/forge.jpg`, backPhotoSource: null, links: [], bullets: PLACEHOLDER_BULLETS, tech: PLACEHOLDER_TECH },
 ];
 
 // ---------------------------------------------------------------- work experience
@@ -225,7 +561,6 @@ export const ACTIVITIES = [
 // border (optional): a doodled border motif drawn around the card, see WORK_CARD_BORDER.
 // photoFit: "contain" shows the whole picture inside the card instead of filling it, on white
 // or on photoBackground (use the picture's own background colour so the card looks filled).
-const WORK_PICTURE_FOLDER = "/pictures";
 export const WORK_EXPERIENCE = [
   {
     id: "ibm",
@@ -315,16 +650,15 @@ export const WORK_EXPERIENCE = [
 export const WORK_CARD_GROWN_HEIGHT_UNITS = 470;
 
 // ---------------------------------------------------------------- projects
-// The Projects collage. pageNumber: which page (7, 8 or 9) the photo goes on, in
+// The Projects collage. pageNumber: which page (7, 8, 9 or 10) the photo goes on, in
 // zigzag order down the page (later ones lie on top where they overlap). imageSource's proportions decide
 // whether the photo is landscape or portrait.
-const PROJECT_IMAGE_FOLDER = "/projects";
 export const PROJECTS = [
   {
     id: "nu-meal-exchange",
     pageNumber: 7,
     title: "NU Meal Exchange",
-    imageSource: `${PROJECT_IMAGE_FOLDER}/NUMealExchange.png`,
+    imageSource: `${PROJECT_PICTURE_FOLDER}/NUMealExchange.png`,
     links: [{ label: "demo", href: "https://northeasternmealexchange.vercel.app/" }],
     bullets: ["A Northeastern meal exchange site to reduce food waste.", "Lets students exchange their meal swipes and dining dollars."],
     tech: ["Python", "Flask", "JavaScript", "Supabase"],
@@ -333,7 +667,7 @@ export const PROJECTS = [
     id: "flow-board",
     pageNumber: 7,
     title: "Flow Board",
-    imageSource: `${PROJECT_IMAGE_FOLDER}/Flow_board.png`,
+    imageSource: `${PROJECT_PICTURE_FOLDER}/Flow_board.png`,
     links: [{ label: "demo", href: "https://flow-board-home.vercel.app/" }],
     bullets: ["A comprehensive task planning website for assignments.", "Organizes tasks with labels, due dates, tags, and categories."],
     tech: ["TypeScript", "TailwindCSS", "MaterialUI", "PostgreSQL"],
@@ -342,16 +676,16 @@ export const PROJECTS = [
     id: "healthy-huskies",
     pageNumber: 7,
     title: "Healthy Huskies",
-    imageSource: `${PROJECT_IMAGE_FOLDER}/husky.png`,
+    imageSource: `${PROJECT_PICTURE_FOLDER}/husky.png`,
     links: [{ label: "github", href: "https://github.com/Oasis-NEU/f25-group-11" }],
     bullets: ["A nutritional tracking app integrating the Northeastern dining API.", "Tracks and saves calories and other nutritional data."],
     tech: ["React", "TailwindCSS", "Supabase"],
   },
   {
     id: "ecovision",
-    pageNumber: 7,
+    pageNumber: 10, // on its own on the spare page, since page 7's top is the PROJECTS bunting
     title: "EcoVision",
-    imageSource: `${PROJECT_IMAGE_FOLDER}/Home-Page.png`,
+    imageSource: `${PROJECT_PICTURE_FOLDER}/Home-Page.png`,
     links: [{ label: "demo", href: "https://devpost.com/software/mata-2zoh1e" }],
     bullets: ["A mobile app that uses AI to verify and reward users for sustainable activities.", "Makes environmental responsibility fun and engaging."],
     tech: ["React Native", "OpenAI", "Firebase"],
@@ -360,7 +694,7 @@ export const PROJECTS = [
     id: "lstm-stock-predictor",
     pageNumber: 8,
     title: "LSTM Stock Predictor",
-    imageSource: `${PROJECT_IMAGE_FOLDER}/stock_prices.png`,
+    imageSource: `${PROJECT_PICTURE_FOLDER}/stock_prices.png`,
     links: [{ label: "github", href: "https://github.com/ryanjchang/LSTM-stock-price-predictor" }],
     bullets: ["Long short-term memory stock price predictor using time series data.", "Trained on 5 years of Microsoft stock prices."],
     tech: ["Python", "TensorFlow", "Sklearn"],
@@ -369,7 +703,7 @@ export const PROJECTS = [
     id: "jlox-interpreter",
     pageNumber: 8,
     title: "JLox Interpreter",
-    imageSource: `${PROJECT_IMAGE_FOLDER}/Crafting%20interpreters.png`,
+    imageSource: `${PROJECT_PICTURE_FOLDER}/Crafting%20interpreters.png`,
     links: [],
     bullets: [
       "Tree-walk interpreter that scans source code into tokens and builds an Abstract Syntax Tree.",
@@ -382,7 +716,7 @@ export const PROJECTS = [
     id: "fish-fish-game",
     pageNumber: 8,
     title: "Fish Fish Game",
-    imageSource: `${PROJECT_IMAGE_FOLDER}/fishing-boat.png`,
+    imageSource: `${PROJECT_PICTURE_FOLDER}/fishing-boat.png`,
     links: [{ label: "demo", href: "https://razzxx.itch.io/fish-fish-clicker" }],
     bullets: ["A clicker game with upgrades, purchasable items, abilities, and a save/load system.", "Custom 2D pixel art and custom music soundtrack."],
     tech: ["C#", "Unity", "Paint.net"],
@@ -391,7 +725,7 @@ export const PROJECTS = [
     id: "cook-your-books",
     pageNumber: 9,
     title: "CookYourBooks",
-    imageSource: `${PROJECT_IMAGE_FOLDER}/CookYourBooks.png`,
+    imageSource: `${PROJECT_PICTURE_FOLDER}/CookYourBooks.png`,
     links: [{ label: "demo", href: "https://www.youtube.com/watch?v=LUKbz8nbTiQ" }],
     bullets: ["GUI and CLI allowing users to upload, scale, and edit recipes."],
     tech: ["Java", "JavaFX"],
@@ -400,7 +734,7 @@ export const PROJECTS = [
     id: "cs50-ai",
     pageNumber: 9,
     title: "CS50 AI Projects",
-    imageSource: `${PROJECT_IMAGE_FOLDER}/CS50AI.png`,
+    imageSource: `${PROJECT_PICTURE_FOLDER}/CS50AI.png`,
     links: [{ label: "github", href: "https://github.com/ryanjchang/CS50AI" }],
     bullets: ["Harvard's CS50 AI: 7 weeks of projects.", "Search algorithms, optimization, machine learning, probability, neural networks, and natural language processing."],
     tech: ["Python", "TensorFlow", "OpenCV", "NLTK", "Sk-learn"],
@@ -409,7 +743,7 @@ export const PROJECTS = [
     id: "cs50",
     pageNumber: 9,
     title: "CS50 Projects",
-    imageSource: `${PROJECT_IMAGE_FOLDER}/CS50.jpg`,
+    imageSource: `${PROJECT_PICTURE_FOLDER}/CS50.jpg`,
     links: [{ label: "github", href: "https://github.com/ryanjchang/CS50" }],
     bullets: ["Harvard's CS50: 10 weeks of projects.", "Image manipulation, navigating databases, and building full-stack websites."],
     tech: ["C", "Python", "JavaScript", "HTML", "CSS", "SQL"],
@@ -417,19 +751,39 @@ export const PROJECTS = [
 ];
 
 // ---------------------------------------------------------------- hobbies
-// Sticky notes on the Hobbies pages (10, 11, 12). The front shows the name;
-// clicking flips it over to the description.
-export const HOBBIES = [
-  { id: "guitar", name: "Guitar", pageNumber: 11, description: "Placeholder: a few sentences about guitar." },
-  { id: "violin", name: "Violin", pageNumber: 11, description: "Placeholder: a few sentences about violin." },
-  { id: "drawing", name: "Drawing", pageNumber: 11, description: "Placeholder: a few sentences about drawing." },
-  { id: "chess", name: "Chess", pageNumber: 12, description: "Placeholder: a few sentences about chess." },
-  { id: "basketball", name: "Basketball", pageNumber: 12, description: "Placeholder: a few sentences about basketball." },
-  { id: "tennis", name: "Tennis", pageNumber: 12, description: "Placeholder: a few sentences about tennis." },
-  { id: "strength-training", name: "Strength Training", pageNumber: 13, description: "Placeholder: a few sentences about strength training." },
-  { id: "magic-tricks", name: "Magic Tricks", pageNumber: 13, description: "Placeholder: a few sentences about magic tricks." },
-  { id: "community-service", name: "Community Service", pageNumber: 13, description: "Placeholder: a few sentences about community service." },
-];
+// The Hobbies pages (11–15): each hobby is a name and a set of pictures. The page
+// layouts in notebookPages.js place the pictures and write the name; clicking a
+// picture enlarges it. Each hobby's pictures live in its own folder under
+// HOBBY_PICTURE_FOLDER (web-sized copies; see scripts/resize-hobby-pictures.ps1).
+// A picture is looked up by its file name without the extension, dashes turned to
+// camelCase: "junior-team-photo.jpg" → pictures.juniorTeamPhoto.
+const camelCaseFromDashed = (dashedName) => dashedName.replace(/-(\w)/g, (_, letter) => letter.toUpperCase());
+const hobbyPictures = (folderName, fileNames) =>
+  Object.fromEntries(fileNames.map((fileName) => [camelCaseFromDashed(fileName.replace(/\.\w+$/, "")), `${HOBBY_PICTURE_FOLDER}/${folderName}/${fileName}`]));
+
+export const HOBBIES = {
+  drawing: { name: "Drawing", pictures: hobbyPictures("drawing", ["car.jpg", "birds.jpg", "knight.jpg", "lighthouse.jpg", "flower.jpg", "duck.jpg", "pokemon.jpg"]) },
+  basketball: { name: "Basketball", pictures: hobbyPictures("basketball", ["intramural-team.jpg", "vs-sean.jpg"]) },
+  tennis: { name: "Tennis", pictures: hobbyPictures("tennis", ["seniors.jpg", "junior-team-photo.jpg", "intramural-champions.jpg"]) },
+  travel: { name: "Travel", pictures: hobbyPictures("travel", ["hawaii-turtle.jpg", "maine-waterfall.jpg", "spain-sagrada-familia.jpg", "san-diego-sunset.jpg", "rome-colosseum.jpg"]) },
+  gym: { name: "Gym", pictures: hobbyPictures("gym", ["muscle-up.jpg"]) },
+  magic: { name: "Magic", pictures: {} },
+  guitar: { name: "Guitar", pictures: hobbyPictures("guitar", ["guitar.jpg"]) },
+  game: { name: "Game", pictures: hobbyPictures("game", ["clash-of-clans.jpg", "terraria.jpg", "rocket-league.jpg", "valorant.jpg", "minecraft.jpg"]) },
+  violin: { name: "Violin", pictures: {} },
+  chess: { name: "Chess", pictures: {} },
+  communityService: { name: "Community Service", pictures: {} },
+};
+
+// ---------------------------------------------------------------- work page
+export const WORK_TITLE = "Experience"; // between rows of bubbles (BUBBLE_TITLE); the tab still says Work
+
+// ---------------------------------------------------------------- projects page
+export const PROJECTS_TITLE = "Projects"; // hung on the bunting, one letter per flag
+export const MORE_PROJECTS_NOTE_TEXT = "Working on more!"; // under the last project, on the spare page
+export const MORE_TO_COME_NOTE_TEXT = "more to come!"; // in cursive on the inside back cover
+export const WORK_INTRO_TEXT = "I'm looking for summer internships anywhere in the U.S! Open to software engineering, data science, and product management.";
+export const VINE_DIVIDER_SOURCE = "/scrapbook/dividers/pen-vine.svg";
 
 // ---------------------------------------------------------------- to-do list
 // The checklist on the Work page (page 5). done: true draws a check mark.
@@ -446,6 +800,9 @@ export const EDUCATION = {
   degree: "B.S. Computer Science & Mathematics",
   honors: "John Martinson Honors College",
   gpa: "GPA: 3.98 / 4.0",
+  // shorter versions for the arrow notes on the Education page
+  shortDegree: "CS & Math",
+  shortGpa: "GPA: 3.98",
 };
 
 // ---------------------------------------------------------------- skills
@@ -476,7 +833,13 @@ export const COLORS = {
 
   coverEdge: "#56605b", // the board, seen around the pages when open
 
-  tab: "#d8d8d8",
+  // Section tabs, coloured like a set of subject dividers (top to bottom).
+  tabBlush: "#e6c4b6",
+  tabSage: "#93b39a",
+  tabMist: "#bccfd2",
+  tabPeriwinkle: "#9aafd6",
+  tabSlate: "#8a94a3",
+  tabText: "#000000", // the section names on the tabs, in black so they read clearly
   photoFrame: "#fbfaf6",
   photoPlaceholder: "#dddddd",
   captionInk: "#3a352e",
@@ -496,6 +859,9 @@ export const COLORS = {
   textBoxHeading: "#2f2a24",
   textBoxBody: "#4a4238",
   textBoxRule: "rgba(74, 66, 56, 0.3)", // table lines
+  textBoxHoverText: "#000000", // a hoverable table row under the pointer
+  bannerText: "#ffffff", // writing on the red and black draping banners
+  arrowNoteInk: "#2c3c6b", // navy, like the sticky-note outline (Image-Generation-Guidelines.md)
   captionGray: "#8a8278", // side captions beside arrows
   checklistDone: "#9a9186", // a finished to-do, struck through
   checkMark: "#2f2a24",
@@ -519,12 +885,41 @@ export const COLORS = {
 };
 
 // ---------------------------------------------------------------- coursework
-// Rows of the Coursework table on the Education page, coloured by subject.
+// One box per subject on the Education page, its label on a tab in the subject's colour.
+// Each box lists the first COURSEWORK_PREVIEW.courseCount courses, then an arrow pointing on
+// to the rest (with "and more!" written beside it on a subject marked showsMoreLabel).
 // (After COLORS, which it uses.)
 export const COURSEWORK = [
-  { label: "Computer Science", value: "Object Oriented Design, Algorithms and Data, Artificial Intelligence, Data Science", color: COLORS.computerScience },
-  { label: "Math", value: "Probability and Statistics", color: COLORS.math },
+  {
+    id: "computer-science",
+    label: "CS",
+    showsMoreLabel: true, // writes "and more!" beside its arrow; the other boxes show just the arrow
+    color: COLORS.computerScience,
+    courses: [
+      "Object Oriented Design",
+      "Algorithms",
+      "Artificial Intelligence",
+      "Data Science",
+      "Fundamentals of Programming",
+      "Discrete Structures",
+      "Theory of Computation",
+      "Logic and Computation",
+    ],
+  },
+  {
+    id: "math",
+    label: "Math",
+    color: COLORS.math,
+    courses: ["Probability and Statistics", "Calculus III", "Differential Equations", "Linear Algebra"],
+  },
 ];
+export const COURSEWORK_PREVIEW = {
+  courseCount: 3,
+  moreLabel: "and more!",
+  // Opened (clicked), a box lists every course, laid out this wide (page units, before it is
+  // scaled up to EXPANDABLE_TEXT_BOX.grownWidthUnits) and as tall as the list needs.
+  openLayoutWidthUnits: 250,
+};
 
 // ---------------------------------------------------------------- layout distances (CSS)
 export const LAYOUT = {
@@ -634,6 +1029,10 @@ export const PAGE_LAYOUT_UNITS = {
   textBoxTableCellPaddingX: 7,
   textBoxTableCellPaddingY: 5,
   textBoxTableRuleWidth: 1,
+  textBoxStackedLabelFontSize: 12, // stacked table: label above value, for narrow cards
+  textBoxStackedValueFontSize: 11,
+  textBoxStackedRowPaddingY: 3,
+  textBoxStackedLabelGap: 2, // between a label and the rule under it, and that rule and the value
   photoPlaceholderFontSize: 22,
   collageShadowOffsetY: 7, // collage photos cast a deeper shadow onto the ones beneath
   collageShadowBlur: 16,
@@ -643,6 +1042,16 @@ export const PAGE_LAYOUT_UNITS = {
   checklistCheckStrokeWidth: 2.4,
   checklistBoxColumnWidth: 30,
   checklistRowPaddingY: 6,
+  // a compact checklist (the coursework boxes), small enough for two boxes side by side
+  compactChecklistFontSize: 15,
+  compactChecklistBoxSize: 11,
+  compactChecklistBoxColumnWidth: 20,
+  compactChecklistRowPaddingY: 3,
+  textBoxTabPaddingX: 10, // a heading written on a coloured tab
+  textBoxTabRotation: -2, // degrees
+  textBoxMoreFontSize: 17, // "and more!" under a shortened list
+  textBoxMoreArrowWidth: 34,
+  textBoxMoreMarginTop: 10, // space between the list's last line and "and more!"
   // back of a flip photo (laid out at the grown size)
   flipBackPadding: 24,
   flipBackGap: 12, // between the card's sections
@@ -679,6 +1088,9 @@ export const PAGE_LAYOUT_UNITS = {
   letterCloseInset: 10,
 };
 
+/** How long a hoverable table row takes to darken under the pointer. */
+export const TEXT_BOX_ROW_HOVER_DURATION_MS = 150;
+
 // ---------------------------------------------------------------- CSS custom properties
 const kebabCase = (name) => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 
@@ -697,9 +1109,12 @@ export const NOTEBOOK_CSS_VARIABLES = {
   "--flip-photo-grow-duration": `${FLIP_PHOTO.growDurationMs}ms`,
   "--flip-photo-flip-duration": `${FLIP_PHOTO.flipDurationMs}ms`,
   "--flip-photo-hover-scale": FLIP_PHOTO.hoverScale,
+  "--text-box-row-hover-duration": `${TEXT_BOX_ROW_HOVER_DURATION_MS}ms`,
   "--contact-letter-message-rows": CONTACT_LETTER.messageRowCount,
   "--contact-letter-send-arrow-width-to-length": CONTACT_LETTER.sendArrowWidthToLength,
   "--cover-contact-shadow": `0 ${COVER_CONTACT_SHADOW.offsetYPx}px ${COVER_CONTACT_SHADOW.blurPx}px rgba(${SHADOW_RGB}, ${COVER_CONTACT_SHADOW.opacity})`,
+  ...Object.fromEntries(Object.entries(FONT_FAMILIES).map(([name, value]) => [`--font-${kebabCase(name)}`, value])),
+  ...Object.fromEntries(Object.entries(FONT_WEIGHTS).map(([name, value]) => [`--font-weight-${kebabCase(name)}`, value])),
   ...Object.fromEntries(Object.entries(COLORS).map(([name, value]) => [`--color-${kebabCase(name)}`, value])),
   ...Object.fromEntries(Object.entries(LAYOUT).map(([name, value]) => [`--layout-${kebabCase(name)}`, value])),
   ...Object.fromEntries(Object.entries(PAGE_LAYOUT_UNITS).map(([name, value]) => [`--page-${kebabCase(name)}`, value])),

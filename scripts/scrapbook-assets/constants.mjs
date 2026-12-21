@@ -2,6 +2,9 @@
 // generate.mjs reads these; change a value here to restyle every asset that uses it.
 
 // ---------------------------------------------------------------- shared
+// The font for text drawn into assets (the cover title), relative to this folder: Rustyne,
+// the notebook's title font (FONT_FAMILIES.title in src/notebook/constants.js).
+export const TITLE_FONT_FILE = "./fonts/rustyne/Rustyne.ttf";
 export const SHADOW_COLOR = "#2a1d10";
 export const NAVY_INK = "#2c3c6b";
 export const KIT_COLOR_NAMES = ["yellow", "pink", "blue", "mint"];
@@ -19,6 +22,9 @@ export const FOLDERS = {
   dividers: "dividers",
   highlights: "highlights",
   borders: "borders",
+  banners: "banners",
+  arrowNotes: "notes/arrow-note",
+  doodles: "doodles",
 };
 
 // ---------------------------------------------------------------- sticky note (hybrid: paper + navy ink)
@@ -39,6 +45,81 @@ export const STICKY_NOTE = {
   lift: { drop: 11, spread: 4, blur: 6, topOpacity: 0.04, middleOpacity: 0.12, bottomOpacity: 0.6 },
   liftShading: { start: 0.65, opacity: 0.08 }, // bottom 35% darkens as it tilts away from the light
 };
+
+// ---------------------------------------------------------------- arrow sticky note (hybrid, same paper as the sticky note)
+// Sticky-note paper cut into an arrow pointing right (flip it to point left). The adhesive
+// strip runs along the flat tail end, so the pointed end is the part that lifts off the page.
+export const ARROW_NOTE = {
+  width: 300, // tail to tip: long and low, so a column of them can interlock
+  height: 64,
+  pointLength: 30, // from where the point starts to the tip
+  padding: 22, // room around the note for the lifted cast shadow
+  adhesiveBand: { width: 26, color: "#6b5000", opacity: 0.05 },
+  // the same colours, texture, outline and contact shadow as STICKY_NOTE
+  lift: { drop: 6, spread: 3, blur: 4, tailOpacity: 0.04, middleOpacity: 0.12, tipOpacity: 0.5 },
+  liftShading: { start: 0.6, opacity: 0.08 }, // the part toward the tip darkens as it tilts away from the light
+  firstSeed: 450,
+};
+
+// ---------------------------------------------------------------- banners (hybrid: printed paper, pen outline)
+// Paper strips laid flat across the page for headings. Long enough to run off a page edge.
+export const BANNER = {
+  // The kit colours reuse the sticky-note gradients; red and black are for the school banners.
+  // Red is exactly Northeastern red (#c8102e); black is a warm near-black, never pure black.
+  colors: {
+    red: { top: "#c8102e", bottom: "#c8102e" }, // Northeastern red, flat: the paper grain gives it its variation
+    black: { top: "#25211e", bottom: "#34302b" },
+    yellow: { top: STICKY_NOTE.colors.yellow.top, bottom: STICKY_NOTE.colors.yellow.bottom },
+    pink: { top: STICKY_NOTE.colors.pink.top, bottom: STICKY_NOTE.colors.pink.bottom },
+    blue: { top: STICKY_NOTE.colors.blue.top, bottom: STICKY_NOTE.colors.blue.bottom },
+    mint: { top: STICKY_NOTE.colors.mint.top, bottom: STICKY_NOTE.colors.mint.bottom },
+    citron: { top: "#d9d74a", bottom: "#d0ce41" }, // a yellow-green, a touch darker toward the bottom like the others
+  },
+  padding: 16, // room for the shadow
+  texture: { grain: 0.3, blotch: 0.1, relief: 0.1 },
+  scissorCut: { wander: 0.25, step: 14 }, // edges are cut by hand: nearly straight, barely uneven
+  outline: { color: "#24211f", opacity: 0.55, strokeWidth: 1.2, wobbleScale: 1.2, wobbleFrequency: 0.02 }, // the arrow pen, thinner, lighter and steadier
+  sheen: { opacity: 0.22, width: 1.4 }, // a light line along the top edge, so dark banners don't read flat
+  shadow: { near: 0.3, nearBlur: 0.8, nearDy: 0.8, far: 0.14, blur: 3, dx: 1.2, dy: 2 }, // glued flat: no lift
+  shapes: {
+    // A long straight strip with both ends cut at an angle.
+    strip: { length: 520, height: 64, endSlant: 16 },
+    // A gently waving ribbon with notched (swallowtail) ends, shaded where it bends away from the light.
+    ribbon: { length: 360, height: 56, waveAmplitude: 6, waves: 1, notchDepth: 16, bendShadeOpacity: 0.14 },
+    // A heading ribbon: a front band with a tail folded behind each end, hanging lower, cut with a notch.
+    // tailInset: how far each tail runs back under the band; foldShadeOpacity darkens the turned-under paper.
+    folded: { length: 300, height: 56, tailLength: 62, tailDrop: 16, tailInset: 20, notchDepth: 16, tailShadeOpacity: 0.16, foldShadeOpacity: 0.42 },
+    // A vertical flag that hangs from an arrow (arrows/*-fletched.svg), with a V cut out of its bottom.
+    // Its top is folded over into a sleeve the arrow's shaft runs through; the sleeve is a little darker.
+    pennant: { width: 100, height: 96, notchDepth: 18, sleeveHeight: 10, sleeveShadeOpacity: 0.14 },
+    // A band hanging in a U between the two page edges. Its ends are cut straight up and down, so
+    // they sit flush with the page sides; length matches the page width (PAGE_WIDTH_UNITS in the site).
+    // sag: how far the middle hangs below the ends; steepness > 2 flattens the bottom and steepens the sides.
+    drape: { length: 400, height: 56, sag: 28, steepness: 2 },
+    // A tall, narrow flag hanging down a drawn pole (DRAWN_FLAG_POLE), with a V cut out of its bottom.
+    // Its left side is folded round the pole into a sleeve, sleeveWidth wide and a little darker.
+    "pole-flag": { width: 70, height: 280, notchDepth: 30, sleeveWidth: 10, sleeveShadeOpacity: 0.14 },
+    // A wide flag flying to the right from a drawn pole (DRAWN_FLAG_POLE) on its left, with a V cut
+    // out of its right end. Its left side is folded round the pole into a sleeve, sleeveWidth wide.
+    // Keep new shapes last: each shape's seeds come from its place in this list.
+    "side-flag": { width: 140, height: 72, notchDepth: 26, sleeveWidth: 10, sleeveShadeOpacity: 0.14 },
+    // A tall flag hung over the top edge of a page, with a V cut out of its bottom. Its top
+    // sleeveHeight is the paper folded over the page's edge, a little darker. Built like the pennant.
+    "hanging-flag": { width: 70, height: 280, notchDepth: 30, sleeveHeight: 7, sleeveShadeOpacity: 0.2 },
+  },
+  firstSeed: 400,
+};
+
+// Banners made for one spot on one page, each in a single colour. settings override the shape's
+// BANNER.shapes values. Coordinates: the band's centreline starts at (0, 0), left end.
+export const ONE_OFF_BANNERS = [
+  // Education page: two curved bands, sagging a little, crossing at opposite angles. "Northeastern" rises across the
+  // whole page (its flat ends sit on both page sides); "University" starts hidden under it, 100 in from
+  // the left (narrower than the red band, because it leaves at a steeper angle and its end corners reach further), and falls to the right page side. Red lies on top. The site places them (EDUCATION_BANNERS
+  // in src/notebook/constants.js), so change both together.
+  { name: "education-northeastern", shape: "drape", color: "red", settings: { length: 400, height: 56, sag: 32, steepness: 2, rise: 40 }, seed: 480 },
+  { name: "education-university", shape: "drape", color: "black", settings: { length: 300, height: 44, sag: 26, steepness: 2, rise: -45 }, seed: 481 },
+];
 
 // ---------------------------------------------------------------- tape (realistic, no outline)
 export const TAPE = {
@@ -128,7 +209,11 @@ const LOOP_SHAFT = { start: [10, 64], segments: [
 const BLOCK_UP_SHAFT = { start: [40, 128], segments: [["L", 40, 52]] };
 const BLOCK_CURVED_SHAFT = { start: [14, 118], segments: [["C", 50, 116, 84, 98, 102, 62]] };
 
-// kind: "line" (shaft + drawn head), "dashed" (dashed shaft + drawn head), "block" (outline, optionally hatched).
+// A long, nearly straight shaft for a pennant to hang from, running most of a page's width.
+const FLETCHED_SHAFT = { start: [10, 22], segments: [["C", 130, 24, 260, 19, 385, 22]] };
+
+// kind: "line" (shaft + drawn head), "dashed" (dashed shaft + drawn head), "block" (outline, optionally hatched),
+// "fletched" (shaft + drawn head + groups of chevrons along the shaft, each drawn like a small head).
 export const ARROW_SHAPES = {
   curved: { viewBox: [-5, -5, 205, 80], kind: "line", shaft: CURVED_SHAFT },
   "curved-dashed": { viewBox: [-5, -5, 205, 80], kind: "dashed", shaft: CURVED_SHAFT },
@@ -138,8 +223,159 @@ export const ARROW_SHAPES = {
   "block-up-full": { viewBox: [-2, -3, 84, 140], kind: "block", shaft: BLOCK_UP_SHAFT, hatched: true },
   "block-curved-empty": { viewBox: [0, 0, 150, 140], kind: "block", shaft: BLOCK_CURVED_SHAFT },
   "block-curved-full": { viewBox: [0, 0, 150, 140], kind: "block", shaft: BLOCK_CURVED_SHAFT, hatched: true },
+  fletched: { viewBox: [0, 0, 400, 44], kind: "fletched", shaft: FLETCHED_SHAFT },
 };
+// Chevrons on a fletched arrow: groups centred at these shares of the shaft's length, each
+// chevronCount chevrons chevronGap apart, with barbs a little shorter and wider than the head's.
+export const ARROW_FLETCHING = { groupCentres: [0.06, 0.72], chevronCount: 2, chevronGap: 9, lengthScale: 0.6, spreadDegrees: 42 };
 export const ARROW_FIRST_SEED = 87;
+
+// ---------------------------------------------------------------- drawn banners (hand-drawn pen and pencil, same tools as arrows)
+// The folded ribbon (BANNER.shapes.folded) drawn straight onto the page as an outline, with no paper:
+// only the lines you'd see, so the tails disappear behind the band. Drawn with ARROW_TOOLS.
+export const DRAWN_BANNER = {
+  margin: 8, // around the drawing, for the stroke and its wobble
+  cornerJitter: 1.2, // each corner lands up to this far from where it should, like a freehand drawing
+  firstSeed: 470,
+};
+
+// A scroll banner drawn in one pen or pencil line: the top edge runs between two ends that roll
+// down and inward into spirals, rising in the middle to a small pointed peak, with a separate
+// curved swoosh under the name. The top edge sits at y = 0 and the outer spirals span x = 0…length;
+// the peak rises above it to -peakHeight. Every size below is varied by up to shapeJitter of itself.
+export const DRAWN_SCROLL = {
+  length: 320,
+  curlRadius: 21, // each end's outer spiral radius; its centre is curlRadius below the top edge
+  curlTurns: 1.4, // how far each end rolls in, in full turns
+  curlInnerRadiusShare: 0.3, // the spiral's inner end, as a share of curlRadius
+  edgeDip: 3, // the top edge sags this far between each curl and the peak
+  peakHeight: 22,
+  peakHalfWidth: 44, // from the peak's foot to its tip, along the edge
+  peakSharpness: 2.2, // the rise follows share^peakSharpness: higher is a thinner, sharper point
+  underline: {
+    y: 52, // the swoosh's lowest point, below the top edge
+    startShare: 0.27, endShare: 0.74, // where it starts and ends, as shares of length
+    startLift: 4, endLift: 7, // how far each end rises above the lowest point
+  },
+  edgeTaper: { startWidth: 0.45, startLength: 0.05, endWidth: 0.45, endLength: 0.05 }, // light inside each spiral
+  underlineTaper: { startWidth: 0.35, startLength: 0.2, endWidth: 0.25, endLength: 0.35 },
+  shapeJitter: 0.08,
+  sampleSpacing: 1, // points this far apart along each line
+  margin: 8,
+  firstSeed: 500,
+};
+
+// The waving ribbon (BANNER.shapes.ribbon) drawn in pen, its inside washed with a translucent
+// highlighter colour (HIGHLIGHTER.colors) so the page shows through.
+export const DRAWN_RIBBON = { tool: "pen", fillOpacity: 0.45, edgeSamples: 60, margin: 8, firstSeed: 475 };
+
+// The pole a pole flag (BANNER.shapes["pole-flag"]) hangs from: one long, slightly swaying vertical
+// stroke down x = 0 to y = length, capped with a small inked knob centred on (0, 0). Drawn with
+// ARROW_TOOLS, widthScale times the tool's usual width. sway: how far the line drifts sideways.
+export const DRAWN_FLAG_POLE = { length: 320, sway: 2.5, widthScale: 1.25, knobRadius: 4.5, knobFillOpacity: 0.85, margin: 8, firstSeed: 510 };
+
+// A box drawn around a name in pen or pencil: each side its own quick stroke, so the strokes run
+// a little past each other at the corners. width × height is the box between its corners. Every
+// stroke end lands up to cornerJitter from its corner, runs on past it by overshoot (± overshootJitter),
+// and bows outward or inward by up to sideBow at its middle, smoothly, never bumpy.
+export const DRAWN_BOX = { width: 150, height: 80, cornerJitter: 3, overshoot: 5, overshootJitter: 3.5, sideBow: 1.8, margin: 12, firstSeed: 520 };
+
+// A cloud drawn around a name in one closed pen or pencil line: an oval of scallops meeting in
+// small inward points. width × height is the whole cloud, bumps included. Each bump's height
+// and length vary by up to bumpJitter of their size; the line runs closingOverlap of the way
+// round again past its start, the way a hand-drawn loop closes.
+export const DRAWN_CLOUD = { width: 160, height: 90, bumpCount: 11, bumpHeight: 10, bumpJitter: 0.25, closingOverlap: 0.03, margin: 8, firstSeed: 480 };
+
+// The ace of diamonds, drawn in pen or pencil on a white card: width × height is the card from
+// (0, 0), its corners rounded by cornerRadius, each corner nudged by up to cornerJitter so the
+// outline looks hand-drawn. The corner index ("A" over a small diamond) sits at indexCenterX from
+// the left, the letter's baseline at indexLetterBaseline, the small diamond centred at
+// indexDiamondCenterY; the bottom-right index is the same turned half round. The big diamond is
+// centred at (width / 2, bigDiamondCenterY). Diamonds are half-width × half-height; their sides
+// curve in by sideCurve of that.
+export const DRAWN_PLAYING_CARD = {
+  width: 100, height: 140, cornerRadius: 9, cornerJitter: 1.2,
+  cardColor: "#fcfaf3", suitColor: "#c0392b", suitFillOpacity: 0.85,
+  indexCenterX: 13, indexLetterBaseline: 24, indexFontSize: 18, indexDiamondCenterY: 33, indexDiamond: { halfWidth: 5, halfHeight: 7 },
+  bigDiamondCenterY: 58, bigDiamond: { halfWidth: 17, halfHeight: 24 }, sideCurve: 0.18,
+  margin: 8, firstSeed: 540,
+};
+
+// A quarter note drawn in pen or pencil: a filled oval head (headRadiusX × headRadiusY, tilted by
+// headTilt degrees) centred at (headRadiusX, height - headRadiusY), with a stem rising from the
+// head's right side to the top (y = 0).
+export const DRAWN_QUARTER_NOTE = { headRadiusX: 8, headRadiusY: 5.5, headTilt: -22, height: 48, stemInset: 0.8, margin: 6, firstSeed: 560 };
+// Small circles drawn round single letters, joined by short pen lines: (N)—(A)—(M)—(E).
+export const DRAWN_LETTER_CIRCLE = {
+  diameter: 44, // the circle's size in the file; the page scales it (bigger here = a finer line on the page)
+  margin: 7, // around the drawing, for the stroke and its wobble
+  variantCount: 4, // circles per tool, so neighbouring letters don't get identical circles
+  roundness: 0.12, // up to this much squashed into an oval, at a random tilt
+  radiusWobble: 0.035, // slow bulges in the radius as the hand goes round
+  closingOverlap: 0.14, // the line runs this share of a turn past its start, like a quick freehand circle
+  closingDrift: 0.14, // over the last stretch the radius drifts this share, so the end passes beside the start
+  closingDriftStart: 0.8, // where (in turns) that drift begins
+  taper: { startWidth: 0.45, startLength: 0.06, endWidth: 0.2, endLength: 0.1 }, // light where the pen lands and lifts
+  samples: 80,
+  // The joining lines, one per length (in the circle file's units): the page picks the closest, so the
+  // stroke stays about as thick as the circles' whatever the gap. Each about a quarter longer than the last.
+  linkLengths: [12, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 320],
+  linkSag: 1.5, // the line bows up or down by up to this much at its middle
+  linkMargin: 5, // above and below the line (room for the stroke, its bow and wobble) and past each end
+  linkSamples: 40,
+  firstSeed: 490, // circles take one seed each (490–497), then one per tool for the lines (498, 499)
+};
+// A page title on bunting: one sagging pen line across the page with a triangle flag hanging from
+// it per letter, washed in a kit colour (one flag file per colour, each its own shape, so neighbours
+// differ). The line and the flags are separate files so the page can hang any word.
+export const DRAWN_LETTER_BUNTING = {
+  // The line runs from (0, startY) to (stringLength, endY), dipping sag at its middle on top of
+  // that slope, with stringMargin all round in the file.
+  stringLength: 700, // drawn long so the page scales it down to about the flags' line weight
+  startY: 24,
+  endY: 7, // a touch higher at the right, as if pinned a little unevenly
+  sag: 38,
+  stringMargin: 8,
+  stringSamples: 300,
+  // One flag: its open top runs from (0, 0) to (flagWidth, 0) and its two sides meet at a tip
+  // flagDepth below, leaning sideways by up to tipLeanJitter; flagMargin all round in the file.
+  flagWidth: 44,
+  flagDepth: 88,
+  flagMargin: 6,
+  tipLeanJitter: 2.6,
+  depthJitter: 0.06, // share of flagDepth each flag's tip may land higher or lower
+  flagFillOpacity: 0.55, // the HIGHLIGHTER colour inside the flag, under the pen lines
+  firstSeed: 600, // the line takes one seed per tool (600, 601), the flags one each from 610
+};
+// An L drawn at the corner of a block of text: the corner at (0, 0), one arm running armLength
+// right along y = 0 and the other armLength down along x = 0. Each arm bows a little and the line
+// overshoots the corner a touch, the way a quick hand stroke does.
+export const DRAWN_CORNER_BRACKET = {
+  armLength: 44,
+  armJitter: 0.12, // share of armLength each arm may run shorter or longer
+  bow: 1.2, // each arm bows in or out by up to this much at its middle
+  overshoot: 2.5, // the stroke runs this far past the corner before turning
+  margin: 7,
+  samplesPerArm: 30,
+  variantCount: 2, // one for the top-left corner, one (turned round) for the bottom-right
+  firstSeed: 640,
+};
+// Small bubbles drawn in rows above and below a title, empty and filled in turn: ○●○●○.
+// Each is one quick freehand circle like DRAWN_LETTER_CIRCLE's; a filled one is also inked in.
+export const DRAWN_BUBBLE = {
+  diameter: 16, // small in the file, so the page scales it up little and the line stays bold
+  margin: 4,
+  variantCount: 4, // per tool and fill, so neighbouring bubbles differ
+  roundness: 0.1,
+  radiusWobble: 0.04,
+  closingOverlap: 0.12,
+  closingDrift: 0.1,
+  closingDriftStart: 0.85,
+  taper: { startWidth: 0.5, startLength: 0.08, endWidth: 0.3, endLength: 0.1 },
+  samples: 40,
+  fillInset: 0.85, // a filled bubble's ink reaches this share of the way to its line
+  firstSeed: 660, // one seed per bubble: pen empty, pen filled, pencil empty, pencil filled (660–675)
+};
 
 // ---------------------------------------------------------------- dividers (hand-drawn pen and pencil, same tools as arrows)
 // A line drawn across the page to separate sections. Drawn with ARROW_TOOLS, so the ink, wobble and pencil grain match the arrows.

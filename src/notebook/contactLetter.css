@@ -35,7 +35,7 @@
   height: 100%;
   padding: calc(var(--page-ruled-lines-top) * var(--page-unit)) calc(var(--page-letter-padding-x) * var(--page-unit)) 0;
   box-sizing: border-box;
-  font: 600 calc(var(--page-letter-font-size) * var(--page-unit)) / calc(var(--page-ruled-line-gap) * var(--page-unit)) Caveat, cursive;
+  font: var(--font-weight-regular) calc(var(--page-letter-font-size) * var(--page-unit)) / calc(var(--page-ruled-line-gap) * var(--page-unit)) var(--font-text);
   color: var(--color-text-box-body);
 }
 
@@ -61,7 +61,7 @@
 
 .contact-letter-greeting {
   font-size: calc(var(--page-letter-greeting-font-size) * var(--page-unit));
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   color: var(--color-text-box-heading);
 }
 
@@ -113,7 +113,7 @@
 }
 .contact-letter-status-error { color: var(--color-letter-error); }
 
-/* Send: the word in marker, written straight on the paper, with a block arrow
+/* Send: the word in the title font, written straight on the paper, with a block arrow
    pointing right. On hover both glow like the photos you can click, and the arrow nudges on. */
 .contact-letter-send {
   display: flex;
@@ -122,7 +122,7 @@
   padding: 0;
   border: none;
   background: none;
-  font: 400 calc(var(--page-letter-send-font-size) * var(--page-unit)) / 1.25 "Permanent Marker", cursive;
+  font: 400 calc(var(--page-letter-send-font-size) * var(--page-unit)) / 1.25 var(--font-title);
   color: var(--color-text-box-heading);
   transform: rotate(-2deg);
   cursor: pointer;

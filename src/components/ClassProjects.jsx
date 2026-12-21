@@ -48,7 +48,7 @@ export const ClassProjects = () => {
         >
           <motion.div
             className="project-image"
-            style={{ backgroundImage: "url('/projects/CS50AI.png')" }}
+            style={{ backgroundImage: "url('/pictures/projects/CS50AI.png')" }}
             whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
           />
           <h3>CS50 AI Projects</h3>
@@ -74,7 +74,7 @@ export const ClassProjects = () => {
         >
           <motion.div
             className="project-image"
-            style={{ backgroundImage: "url('/projects/CookYourBooks.png')" }}
+            style={{ backgroundImage: "url('/pictures/projects/CookYourBooks.png')" }}
             whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
           />
           <h3>CookYourBooks</h3>
@@ -96,7 +96,7 @@ export const ClassProjects = () => {
         >
           <motion.div
             className="project-image"
-            style={{ backgroundImage: "url('/projects/CS50.jpg')" }}
+            style={{ backgroundImage: "url('/pictures/projects/CS50.jpg')" }}
             whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
           />
           <h3>CS50 Projects</h3>

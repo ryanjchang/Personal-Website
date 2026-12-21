@@ -11,6 +11,8 @@ Output is `public/scrapbook/`, served at `/scrapbook/`. Folders group assets by 
 | Folder | Files |
 |---|---|
 | `notes/sticky-note/` | `yellow`, `pink`, `blue`, `mint` |
+| `notes/arrow-note/` | `yellow`, `pink`, `blue`, `mint` (all pointing right) |
+| `banners/` | `<strip\|ribbon\|folded\|drape>-<color>`, for `red`, `black`, `yellow`, `pink`, `blue`, `mint` |
 | `connectors/tape/` | `washi-<color>-<solid\|gingham>-<short\|long>`, `masking-<short\|long>` |
 | `connectors/paper-clip/` | `<finish>` (the whole clip) and `<finish>-front` (the part drawn over paper), for `steel`, `yellow`, `pink`, `blue`, `mint` |
 | `connectors/` | `pushpin` |
@@ -28,7 +30,8 @@ Output is `public/scrapbook/`, served at `/scrapbook/`. Folders group assets by 
 
 | Kind of item | Treatment | Examples |
 |---|---|---|
-| Paper you write on | **Hybrid**: realistic paper texture and shadow, plus a thin hand-drawn navy ink outline | Sticky note |
+| Paper you write on | **Hybrid**: realistic paper texture and shadow, plus a thin hand-drawn navy ink outline | Sticky note, arrow note |
+| Printed paper laid flat | **Hybrid**: realistic paper texture and flat shadow, plus a thin, light pen outline | Banners |
 | Hardware that holds things | **Realistic**: no outline, no drawn details | Tape, paper clip |
 | Marks drawn on the page | **Hand-drawn**: near-black pen or graphite pencil, never blue | Arrows, dividers, borders |
 | Ink laid over text | **Translucent felt-tip**: no outline, multiplies with what is under it | Highlighter |
@@ -85,7 +88,7 @@ The note is stuck only along its adhesive band, so the bottom edge lifts away fr
 **Lift shading:** the bottom 35% of the note darkens gradually to `#2a1d10` at 0.08, as the paper tilts away from the light.
 
 ### Text
-- Caveat 600 in navy `#2c3c6b`, rendered as live HTML over the SVG (not baked in).
+- Corethan Regular (the text font) in navy `#2c3c6b`, rendered as live HTML over the SVG (not baked in).
 - Side margins of 24 units. Text starts 12 units below the adhesive band.
 - 6 lines at most. Longer content belongs on Paper.
 
@@ -100,6 +103,81 @@ The note is stuck only along its adhesive band, so the bottom edge lifts away fr
 - No corner curl or folded flap.
 - No ruled lines or grid on the note.
 - No tape or pin on the note.
+
+---
+
+## Arrow note
+
+**Role:** a visual element with no click and no connector. Sticky-note paper cut into an arrow, holding one short fact (a date, a major, a GPA) and pointing at what it's about.
+
+### Shape
+- 300 × 64: a flat tail end and a point 30 long. Sharp corners. Long and low, so notes pointing opposite ways can interlock, each tip slotting into the gap between two others.
+- Drawn pointing **right**. To point left, mirror the image and leave the text unmirrored.
+- **Adhesive band:** the 26 units at the tail, slightly darker (`#6b5000` at 0.05). No text over it.
+
+### Paper
+The same colors, texture, navy ink outline and contact shadow as the sticky note.
+
+### Shadow and lift
+The note is stuck only at its tail, so the **point** lifts off the page.
+- **Cast shadow:** the note's shape, pushed down and spread wider the closer it gets to the tip (6 down and 3 wider at the tip), blurred 4. A gradient along it from 0.04 at the tail to 0.12 at 60% and 0.5 at the tip.
+- **Lift shading:** from 60% of the length to the tip, the note darkens gradually to `#2a1d10` at 0.08.
+
+### Text
+- Runethia (the scribble font), rendered as live HTML over the SVG (not baked in).
+- One line, between the adhesive band and where the point starts.
+
+### Don't
+- No corner curl, ruled lines, tape or pin.
+- No closed triangle drawn on top of a rectangle: the note is cut as one shape.
+
+---
+
+## Banners
+
+**Role:** a visual element with no click and no connector. A strip of printed paper glued flat across the page behind a heading.
+
+### Shapes
+| Shape | Size | Description |
+|---|---|---|
+| `strip` | 520 × 64 | A long straight band, both ends cut at the same angle (16 slant). Long enough to run off a page edge |
+| `ribbon` | 360 × 56 | A band that rises and falls in one gentle wave (6 high), with notched swallowtail ends 16 deep |
+| `folded` | 300 × 56 | A front band with a notched tail folded behind each end, hanging 16 lower. The turned-under paper is darkened |
+| `drape` | 400 × 56 | A band of even thickness hanging in a shallow U, 28 lower in the middle than at the ends (an even, parabolic curve). Both ends are cut straight up and down, and it's exactly the page width, so the ends sit flush with the page sides and never poke past them |
+
+- **Hand-cut edges:** each edge wanders up to 0.8 to either side every 6 units, as if cut with scissors. Not torn.
+
+### Colors
+Each fill is a vertical gradient, darker at the top.
+
+| Color | Top | Bottom |
+|---|---|---|
+| Red | `#c8102e` | `#c8102e` (flat: Northeastern red exactly) |
+| Black | `#25211e` | `#34302b` |
+| Yellow, pink, blue, mint | The sticky note's gradients |
+
+Red is exactly Northeastern red (`#c8102e`), with no gradient, because the brand color matters more than the shading. Black is a warm near-black, never pure black.
+
+### Texture and light
+- The shared `texture()` filter with grain 0.3, blotch 0.1 and relief 0.1.
+- **Top edge sheen:** a white line along the top edge at 0.22, 1.4 wide, so dark banners don't read flat.
+- **Ribbon bends:** where the ribbon slopes down and away from the top-left light it darkens, up to `#2a1d10` at 0.14.
+
+### Outline
+The arrow pen color `#24211f` at 0.55, 1.2 wide, with a slight wobble (scale 3 over baseFrequency 0.02). It's lighter than the sticky note's, because printed paper doesn't need a drawn edge to read.
+
+### Shadow
+Glued flat, so no lift: a contact shadow (0.8 blur, offset 0.8, at 0.3) and an ambient one (3 blur, offset (1.2, 2), at 0.14).
+
+### Text
+- Rustyne (the title font), rendered as live HTML over the SVG (not baked in). Pick a text color that shows clearly on the banner.
+- Banners keep their proportions: set the width and let the height follow. Tilt them a few degrees, more than other items, so they cross the page.
+
+### Don't
+- No torn or ragged edges.
+- Don't let a `drape`'s ends stop short of the page sides or run past them. Place it at the page's left edge at its full width.
+- No pure black or pure white fills.
+- No stretching, which squashes the notches and the cut angle.
 
 ---
 

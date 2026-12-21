@@ -48,7 +48,7 @@ export const Projects = () => {
         >
           <motion.div
             className="project-image"
-            style={{ backgroundImage: "url('/projects/stock_prices.png')" }}
+            style={{ backgroundImage: "url('/pictures/projects/stock_prices.png')" }}
             whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
           />
           <h3> LSTM stock price predictor</h3>
@@ -72,7 +72,7 @@ export const Projects = () => {
         >
           <motion.div
             className="project-image"
-            style={{ backgroundImage: "url('/projects/NUMealExchange.png')" }}
+            style={{ backgroundImage: "url('/pictures/projects/NUMealExchange.png')" }}
             whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
           />
           <h3> NU Meal Exchange</h3>
@@ -97,7 +97,7 @@ export const Projects = () => {
         >
           <motion.div
             className="project-image"
-            style={{ backgroundImage: "url('/projects/Home-Page.png')" }}
+            style={{ backgroundImage: "url('/pictures/projects/Home-Page.png')" }}
             whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
           />
           <h3>EcoVision</h3>
@@ -126,7 +126,7 @@ export const Projects = () => {
           <motion.div
             className="project-image"
             style={{
-              backgroundImage: "url('/projects/Flow_board.png')",
+              backgroundImage: "url('/pictures/projects/Flow_board.png')",
             }}
             whileHover={{ scale: 1.05 }}
             transition={{ duration: 0.2 }}
@@ -154,7 +154,7 @@ export const Projects = () => {
         >
           <motion.div
             className="project-image"
-            style={{ backgroundImage: "url('/projects/husky.png')" }}
+            style={{ backgroundImage: "url('/pictures/projects/husky.png')" }}
             whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
           />
           <h3> Healthy Huskies</h3>
@@ -180,7 +180,7 @@ export const Projects = () => {
           <motion.div
             className="project-image"
             style={{
-              backgroundImage: "url('/projects/fishing-boat.png')",
+              backgroundImage: "url('/pictures/projects/fishing-boat.png')",
             }}
             whileHover={{ scale: 1.05 }}
             transition={{ duration: 0.2 }}
@@ -208,7 +208,7 @@ export const Projects = () => {
         >
           <motion.div
             className="project-image"
-            style={{ backgroundImage: "url('/projects/Crafting interpreters.png')" }}
+            style={{ backgroundImage: "url('/pictures/projects/Crafting interpreters.png')" }}
             whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
           />
           <h3>JLox Interpreter</h3>

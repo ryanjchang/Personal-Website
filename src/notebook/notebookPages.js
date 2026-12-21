@@ -8,7 +8,7 @@
 // cover aren't numbered.
 // Coordinates are page units on a PAGE_WIDTH_UNITS × PAGE_HEIGHT_UNITS page.
 
-import { ACTIVITIES, COLORS, FRONT_COVER_PAGE_NUMBER, HOBBIES, NAMEPLATE, STICKY_FLIP, STICKY_NOTE_SOURCES, PROJECTS, CONNECTOR_PLACEMENT, CONNECTOR_SOURCES, PAGE_LAYOUT_UNITS, COURSEWORK, CURVED_ARROW_SOURCE, EDUCATION, IF_FOUND_NOTE_TEXT, NORTHEASTERN_LOGO_SOURCE, PROFILE_PHOTO_SOURCE, SKILL_GROUPS, SOCIAL_LINKS, TAPE_WIDTH_UNITS, TODO_LIST, WORK_CARD_BORDER, WORK_CARD_GROWN_HEIGHT_UNITS, WORK_EXPERIENCE } from "./constants";
+import { ACTIVITIES, CLOUD_LABEL, PLAYING_CARD, QUARTER_NOTE, COLORS, LETTER_CIRCLES, FLAG_ARROW, FRONT_COVER_PAGE_NUMBER, HEADING_BANNER, NAMEPLATE, POLE_FLAG, SIDE_FLAG, HANGING_FLAG, PAGE_WIDTH_UNITS, PROJECTS, CONNECTOR_PLACEMENT, CONNECTOR_SOURCES, PAGE_LAYOUT_UNITS, COURSEWORK, COURSEWORK_PREVIEW, CURVED_ARROW_SOURCE, EDUCATION_BANNERS, RIBBON_BANNER, SCROLL_BANNER, EDUCATION, IF_FOUND_NOTE_TEXT, PROFILE_PHOTO_SOURCE, SKILL_GROUPS, SOCIAL_LINKS, TAPE_WIDTH_UNITS, TEXT_LINE_HEIGHT, TODO_LIST, WORK_CARD_BORDER, WORK_CARD_GROWN_HEIGHT_UNITS, WORK_EXPERIENCE, LETTER_BUNTING, BUBBLE_TITLE, CORNER_BRACKET, WORK_TITLE, WORK_INTRO_TEXT, VINE_DIVIDER_SOURCE, PROJECTS_TITLE, MORE_PROJECTS_NOTE_TEXT, MORE_TO_COME_NOTE_TEXT, HOBBIES } from "./constants";
 
 
 /** A line through the points that leaves each one downward and enters the next from above. */
@@ -42,13 +42,17 @@ function connectorFor(connectorSpec, photoWidth) {
 }
 
 /**
- * The connectors on a page that stick up over its top edge, placed on the page
+ * The connectors and hung doodles on a page that stick up over its top edge, placed on the page
  * itself: centre, size and total tilt (the photo's plus the connector's). The
  * sheet draws these again, mirrored, on its other side so they show from there too.
  * Collage photos size themselves once their image loads, so they're left out.
  */
 function topOverhangs(items) {
-  return items
+  // doodles hung over the edge themselves (hangingFlag), placed by their own box
+  const overhangingDoodles = items
+    .filter((item) => item.type === "doodle" && item.isTopOverhang)
+    .map(({ src, x, y, width, height, rotation = 0 }) => ({ source: src, centerX: x + width / 2, centerY: y + height / 2, width, height, rotation }));
+  const overhangingConnectors = items
     .filter((item) => item.type === "flipPhoto" && item.connector && !item.collageSlot)
     .map(({ connector, x, y, width, height, rotation = 0, isFramed }) => {
       const photoHeight = isFramed === false ? height : height + 2 * PAGE_LAYOUT_UNITS.photoPadding;
@@ -64,8 +68,8 @@ function topOverhangs(items) {
         height: connector.height,
         rotation: rotation + connector.rotation,
       };
-    })
-    .filter((overhang) => overhang.centerY - overhang.height / 2 < 0);
+    });
+  return [...overhangingConnectors, ...overhangingDoodles].filter((overhang) => overhang.centerY - overhang.height / 2 < 0);
 }
 
 /**
@@ -99,8 +103,9 @@ const flipCardBack = (activity) => ({
 /**
  * Photos on a swooping line, alternating left and right, each with a grey
  * handwritten caption on the other side and a curved arrow pointing at it.
+ * captionFont is a PAGE_FONTS key: scribbled by default, or plain text where it must be easy to read.
  */
-function photoTimeline(activities, { top = 34, rowStep = 120, leftX = 40, rightX = 240, photoWidth = 120, imageHeight = 84, grownHeightUnits, isFramed = true } = {}) {
+function photoTimeline(activities, { top = 34, rowStep = 120, leftX = 40, rightX = 240, photoWidth = 120, imageHeight = 84, grownHeightUnits, isFramed = true, captionFont = "scribble" } = {}) {
   const photoHeight = isFramed ? imageHeight + 2 * PAGE_LAYOUT_UNITS.photoPadding : imageHeight;
   const arrowWidth = 68;
   const arrowGap = 6; // between a photo's edge and its arrow
@@ -124,7 +129,7 @@ function photoTimeline(activities, { top = 34, rowStep = 120, leftX = 40, rightX
       return [
         { type: "flipPhoto", src: activity.photoSource, photoFit: activity.photoFit, photoBackground: activity.photoBackground, label: activity.caption, back: flipCardBack(activity), grownHeightUnits, isFramed, connector: connectorFor(activity.connector, photoWidth), border: borderFor(activity.border, photoWidth), x: photoX, y: photoY, width: photoWidth, height: imageHeight, rotation: tilts[index % tilts.length] },
         { type: "doodle", src: CURVED_ARROW_SOURCE, x: arrowX, y: centerY - 22, width: arrowWidth, rotation: isLeft ? -8 : 8, mirrored: isLeft, gray: true },
-        { type: "text", text: activity.caption, x: captionX, y: centerY - captionFontSize / 2, width: captionWidth, fontSize: captionFontSize, color: COLORS.captionGray, align: isLeft ? "left" : "right" },
+        { type: "text", text: activity.caption, x: captionX, y: centerY - captionFontSize / 2, width: captionWidth, fontSize: captionFontSize, font: captionFont, color: COLORS.captionGray, align: isLeft ? "left" : "right" },
       ];
     }),
   ];
@@ -136,24 +141,29 @@ function photoTimeline(activities, { top = 34, rowStep = 120, leftX = 40, rightX
  * side runs across (landscape) or down (portrait). Photos zigzag left and
  * right, just overlapping at the corners, and each one's title sits in the
  * empty column beside it with an arrow pointing at the photo.
- * captionSide: where the title goes; captionX overrides its column's left edge.
+ * captionSide: where the title goes; captionX overrides its column's left edge, captionWidth its width.
  */
 const COLLAGE_SLOTS = {
+  // below the PROJECTS bunting, whose flags reach down to about y 140
   7: [
-    { centerX: 125, centerY: 100, longSide: 180, rotation: -3, captionSide: "right" },
-    { centerX: 275, centerY: 215, longSide: 180, rotation: 2.5, captionSide: "left" },
-    { centerX: 125, centerY: 330, longSide: 180, rotation: -2, captionSide: "right" },
-    { centerX: 295, centerY: 430, longSide: 150, rotation: 3, captionSide: "left", captionX: 80 }, // portrait EcoVision
+    { centerX: 125, centerY: 215, longSide: 170, rotation: -3, captionSide: "right" },
+    { centerX: 275, centerY: 320, longSide: 170, rotation: 2.5, captionSide: "left" },
+    { centerX: 125, centerY: 425, longSide: 170, rotation: -2, captionSide: "right" },
   ],
   8: [
     { centerX: 135, centerY: 125, longSide: 190, rotation: -3, captionSide: "right" },
     { centerX: 270, centerY: 240, longSide: 190, rotation: 2.5, captionSide: "left" },
     { centerX: 135, centerY: 350, longSide: 190, rotation: -2, captionSide: "right" },
   ],
+  // mirrored from page 8, so "CookYourBooks" (one long word) gets the wider left column
   9: [
-    { centerX: 135, centerY: 125, longSide: 190, rotation: 3, captionSide: "right" },
-    { centerX: 270, centerY: 240, longSide: 190, rotation: -2.5, captionSide: "left" },
-    { centerX: 135, centerY: 350, longSide: 190, rotation: 2, captionSide: "right" },
+    { centerX: 280, centerY: 125, longSide: 180, rotation: 3, captionSide: "left", captionWidth: 136 },
+    { centerX: 130, centerY: 240, longSide: 180, rotation: -2.5, captionSide: "right" },
+    { centerX: 280, centerY: 350, longSide: 180, rotation: 2, captionSide: "left" },
+  ],
+  // the spare page: one large portrait photo, with a note under it
+  10: [
+    { centerX: 235, centerY: 200, longSide: 250, rotation: 3, captionSide: "left", captionX: 22 }, // portrait EcoVision
   ],
 };
 const COLLAGE_CAPTION = {
@@ -167,19 +177,21 @@ const COLLAGE_CAPTION = {
 
 /**
  * A title in grey handwriting beside a photo or sticky, with a curved arrow
- * pointing at it. slot: its centre, captionSide ("left" | "right") and an
- * optional captionX (the caption's left edge; defaults to that side's column).
+ * pointing at it. slot: its centre, captionSide ("left" | "right"), an optional
+ * captionX (the caption's left edge; defaults to that side's column) and an
+ * optional captionWidth (defaults to COLLAGE_CAPTION.width).
  */
 function captionWithArrow(title, slot) {
   const isOnRight = slot.captionSide === "right";
   const captionX = slot.captionX ?? (isOnRight ? COLLAGE_CAPTION.rightColumnX : COLLAGE_CAPTION.leftColumnX);
+  const captionWidth = slot.captionWidth ?? COLLAGE_CAPTION.width;
   // the arrow sits between the caption and the photo, pointing at the photo
   const arrowX = isOnRight
     ? captionX - COLLAGE_CAPTION.arrowGap - COLLAGE_CAPTION.arrowWidth
-    : captionX + COLLAGE_CAPTION.width + COLLAGE_CAPTION.arrowGap;
+    : captionX + captionWidth + COLLAGE_CAPTION.arrowGap;
   return [
     { type: "doodle", src: CURVED_ARROW_SOURCE, x: arrowX, y: slot.centerY - 22, width: COLLAGE_CAPTION.arrowWidth, rotation: isOnRight ? -8 : 8, mirrored: isOnRight, gray: true },
-    { type: "text", text: title, x: captionX, y: slot.centerY - COLLAGE_CAPTION.fontSize / 2, width: COLLAGE_CAPTION.width, fontSize: COLLAGE_CAPTION.fontSize, color: COLORS.captionGray, align: isOnRight ? "left" : "right" },
+    { type: "text", text: title, x: captionX, y: slot.centerY - COLLAGE_CAPTION.fontSize / 2, width: captionWidth, fontSize: COLLAGE_CAPTION.fontSize, color: COLORS.captionGray, align: isOnRight ? "left" : "right" },
   ];
 }
 
@@ -199,35 +211,479 @@ function projectCollage(pageNumber) {
   return [...photos, ...projects.flatMap((project, index) => captionWithArrow(project.title, slots[index]))];
 }
 
-/** Sticky slots, the same on every Hobbies page: a zigzag down the page. */
-const STICKY_SLOTS = [
-  { centerX: 130, centerY: 110, rotation: -4 },
-  { centerX: 270, centerY: 260, rotation: 3 },
-  { centerX: 130, centerY: 410, rotation: -2 },
+/**
+ * A cloud drawn in pen or pencil (toolName), centred at (centerX, centerY) and width page units
+ * across, with the name written in the title font in its middle.
+ */
+function cloudLabel(name, { centerX, centerY, width, toolName }) {
+  const { fileViewBox, fileCloudWidth, fileCloudHeight, fontSizeToCloudHeight } = CLOUD_LABEL;
+  const scale = width / fileCloudWidth;
+  const cloudHeight = fileCloudHeight * scale;
+  const fontSize = Math.round(cloudHeight * fontSizeToCloudHeight); // text items take whole-number sizes
+  return [
+    // the file's (0, 0) is the cloud's top-left corner; its viewBox starts a margin before that
+    { type: "doodle", src: CLOUD_LABEL.source(toolName), x: centerX - width / 2 + fileViewBox.left * scale, y: centerY - cloudHeight / 2 + fileViewBox.top * scale, width: fileViewBox.width * scale },
+    { type: "text", text: name, x: centerX - width / 2, y: centerY - (fontSize * TEXT_LINE_HEIGHT) / 2, width, fontSize, font: "title", color: COLORS.textBoxHeading, align: "center" },
+  ];
+}
+
+/**
+ * The ace of diamonds drawn in pen or pencil (toolName) on a white card, its top-left corner at
+ * (x, y) and width page units across, tilted by rotation degrees.
+ */
+function playingCard({ x, y, width, rotation = 0, toolName = "pen" }) {
+  const { fileViewBox, fileCardWidth } = PLAYING_CARD;
+  const scale = width / fileCardWidth;
+  // the file's (0, 0) is the card's top-left corner; its viewBox starts a margin before that
+  return { type: "doodle", src: PLAYING_CARD.source(toolName), x: x + fileViewBox.left * scale, y: y + fileViewBox.top * scale, width: fileViewBox.width * scale, rotation };
+}
+
+/**
+ * A pen or pencil quarter note (toolName), height page units tall, centred on centerX with its
+ * stem's top at top, tilted by rotation degrees (positive turns it clockwise).
+ */
+function quarterNote({ centerX, top, height, rotation = 0, toolName = "pen" }) {
+  const { fileViewBox, fileNoteHeight } = QUARTER_NOTE;
+  const scale = height / fileNoteHeight;
+  const inkWidth = (fileViewBox.width + 2 * fileViewBox.left) * scale; // the drawing, without its margin
+  return { type: "doodle", src: QUARTER_NOTE.source(toolName), x: centerX - inkWidth / 2 + fileViewBox.left * scale, y: top + fileViewBox.top * scale, width: fileViewBox.width * scale, rotation };
+}
+
+/**
+ * A word spelled out one capital per small circle drawn in pen or pencil (toolName), the circles
+ * circleDiameter page units across, spread evenly from left to right (the outer circles touching
+ * both) along centerY, each joined to the next by a short drawn line: (N)—(A)—(M)—(E).
+ */
+function letterCircles(word, { left, right, centerY, circleDiameter, toolName = "pen" }) {
+  const { fileCircleDiameter, fileCircleMargin, circleVariantCount, fileLinkLengths, fileLinkMargin, fontSizeToDiameter, linkGapUnits } = LETTER_CIRCLES;
+  const letters = [...word.toUpperCase()];
+  const radius = circleDiameter / 2;
+  const scale = circleDiameter / fileCircleDiameter;
+  const fontSize = Math.round(circleDiameter * fontSizeToDiameter); // text items take whole-number sizes
+  const spacing = letters.length > 1 ? (right - left - circleDiameter) / (letters.length - 1) : 0;
+  const centerXs = letters.map((_, index) => (letters.length > 1 ? left + radius + spacing * index : (left + right) / 2));
+  const links = centerXs.slice(1).flatMap((nextCenterX, index) => {
+    const lineStart = centerXs[index] + radius + linkGapUnits;
+    const lineLength = nextCenterX - radius - linkGapUnits - lineStart;
+    if (lineLength <= 0) return [];
+    // the drawn line nearest this length at the circles' scale, so its stroke is about as thick as theirs
+    const fileLength = fileLinkLengths.reduce((best, length) => (Math.abs(length * scale - lineLength) < Math.abs(best * scale - lineLength) ? length : best));
+    const linkScale = lineLength / fileLength;
+    // the file's (0, 0) is where the line starts; its viewBox starts a margin before and above that
+    return [{ type: "doodle", src: LETTER_CIRCLES.linkSource(toolName, fileLength), x: lineStart - fileLinkMargin * linkScale, y: centerY - fileLinkMargin * linkScale, width: (fileLength + 2 * fileLinkMargin) * linkScale }];
+  });
+  const circles = letters.flatMap((letter, index) => [
+    {
+      type: "doodle",
+      src: LETTER_CIRCLES.circleSource(toolName, index % circleVariantCount),
+      x: centerXs[index] - radius - fileCircleMargin * scale,
+      y: centerY - radius - fileCircleMargin * scale,
+      width: (fileCircleDiameter + 2 * fileCircleMargin) * scale,
+    },
+    { type: "text", text: letter, x: centerXs[index] - radius, y: centerY - (fontSize * TEXT_LINE_HEIGHT) / 2, width: circleDiameter, fontSize, font: "title", color: COLORS.textBoxHeading, align: "center" },
+  ]);
+  return [...links, ...circles];
+}
+
+/**
+ * A title hung on bunting: a drawn line sagging from left to right (its left end at top), with
+ * one triangle flag per capital, coloured in turn from LETTER_BUNTING.flagColors, each tilted to follow the line where it hangs. A space
+ * leaves an empty stretch of line the width of a flag.
+ */
+function letterBunting(title, { left, right, top, toolName = "pen" }) {
+  const { fileString, fileFlag, flagColors, endInsetUnits, flagGapUnits, fontSizeToFlagWidth, letterDepthShare } = LETTER_BUNTING;
+  const characters = [...title.toUpperCase()];
+  const stringScale = (right - left) / fileString.length;
+  // the line's height on the page at x, and its slope there, from the curve the file was drawn along
+  const progressAt = (x) => (x - left) / (right - left);
+  const stringYAt = (x) => {
+    const progress = progressAt(x);
+    return top + stringScale * (fileString.startY + (fileString.endY - fileString.startY) * progress + fileString.sag * 4 * progress * (1 - progress));
+  };
+  const stringSlopeAt = (x) => (fileString.endY - fileString.startY + fileString.sag * 4 * (1 - 2 * progressAt(x))) / fileString.length;
+
+  const flagWidth = (right - left - 2 * endInsetUnits - flagGapUnits * (characters.length - 1)) / characters.length;
+  const flagScale = flagWidth / fileFlag.width;
+  const flagFileHeight = fileFlag.depth * (1 + fileFlag.depthJitter) + 2 * fileFlag.margin;
+  const fontSize = Math.round(flagWidth * fontSizeToFlagWidth); // text items take whole-number sizes
+
+  const stringItem = {
+    type: "doodle",
+    src: LETTER_BUNTING.stringSource(toolName),
+    x: left - fileString.margin * stringScale,
+    y: top + (Math.min(fileString.startY, fileString.endY) - fileString.margin) * stringScale,
+    width: (fileString.length + 2 * fileString.margin) * stringScale,
+  };
+  let flagCount = 0; // flags hung so far, so the colours carry on past a space
+  const flagItems = characters.flatMap((character, index) => {
+    if (character.trim() === "") return [];
+    const colorName = flagColors[flagCount++ % flagColors.length];
+    const centerX = left + endInsetUnits + index * (flagWidth + flagGapUnits) + flagWidth / 2;
+    const hangX = centerX, hangY = stringYAt(centerX); // the middle of the flag's top edge
+    const tiltRadians = Math.atan(stringSlopeAt(centerX));
+    // a point straight below the top edge's middle (in the flag's own frame), turned with the flag
+    const pointBelow = (distance) => ({ x: hangX - distance * Math.sin(tiltRadians), y: hangY + distance * Math.cos(tiltRadians) });
+    const imageCenter = pointBelow((flagFileHeight / 2 - fileFlag.margin) * flagScale);
+    const letterCenter = pointBelow(fileFlag.depth * letterDepthShare * flagScale);
+    const imageWidth = (fileFlag.width + 2 * fileFlag.margin) * flagScale;
+    const rotation = (tiltRadians * 180) / Math.PI;
+    return [
+      { type: "doodle", src: LETTER_BUNTING.flagSource(toolName, colorName), x: imageCenter.x - imageWidth / 2, y: imageCenter.y - (flagFileHeight * flagScale) / 2, width: imageWidth, rotation },
+      { type: "text", text: character, x: letterCenter.x - flagWidth / 2, y: letterCenter.y - (fontSize * TEXT_LINE_HEIGHT) / 2, width: flagWidth, fontSize, font: LETTER_BUNTING.letterFont, color: COLORS.textBoxHeading, align: "center", rotation },
+    ];
+  });
+  return [stringItem, ...flagItems];
+}
+
+/**
+ * A title in bold capitals, centred at centerX and width page units across, between two rows of
+ * small pen or pencil bubbles (toolName), empty and filled in turn, each row as wide as the title:
+ *   ○●○●○●○
+ *   TITLE
+ *   ○●○●○●○
+ * top is the top of the upper row.
+ */
+function bubbleTitle(title, { centerX, top, width, fontSize, toolName = "pen" }) {
+  const { fileBubbleDiameter, fileBubbleMargin, bubbleVariantCount, bubbleDiameterUnits, bubbleGapUnits, rowGapUnits, emptyBelowCapitalsShare, font } = BUBBLE_TITLE;
+  const scale = bubbleDiameterUnits / fileBubbleDiameter;
+  const imageWidth = (fileBubbleDiameter + 2 * fileBubbleMargin) * scale;
+  const bubbleStep = bubbleDiameterUnits + bubbleGapUnits;
+  const bubbleCount = Math.floor((width + bubbleGapUnits) / bubbleStep);
+  const rowLeft = centerX - (bubbleCount * bubbleStep - bubbleGapUnits) / 2;
+  const textHeight = fontSize * TEXT_LINE_HEIGHT;
+  const textTop = top + bubbleDiameterUnits + rowGapUnits;
+  const bottomRowTop = textTop + textHeight - fontSize * emptyBelowCapitalsShare + rowGapUnits;
+  // both rows start with an empty bubble, like the reference; variants step on so neighbours differ
+  const bubbleRow = (rowTop, rowIndex) =>
+    Array.from({ length: bubbleCount }, (_, index) => ({
+      type: "doodle",
+      src: BUBBLE_TITLE.bubbleSource(toolName, index % 2 === 0 ? "empty" : "filled", (index + rowIndex) % bubbleVariantCount),
+      x: rowLeft + index * bubbleStep - fileBubbleMargin * scale,
+      y: rowTop - fileBubbleMargin * scale,
+      width: imageWidth,
+    }));
+  return [
+    ...bubbleRow(top, 0),
+    { type: "text", text: title.toUpperCase(), x: centerX - width / 2, y: textTop, width, fontSize, font, color: COLORS.textBoxHeading, align: "center" },
+    ...bubbleRow(bottomRowTop, 1),
+  ];
+}
+
+/**
+ * Drawn corner brackets marking off a block of text: ┌ just outside its top-left corner and the
+ * same kind of drawing turned round ┘ just outside its bottom-right. The box is the text's own.
+ */
+function cornerBrackets({ x, y, width, height, toolName = "pen" }) {
+  const { fileArmLength, fileArmJitter, fileOvershoot, fileMargin, armUnits, insetUnits } = CORNER_BRACKET;
+  const scale = armUnits / fileArmLength;
+  // the file's viewBox starts overshoot + margin before the corner on both axes and is square
+  const fileLead = fileOvershoot + fileMargin;
+  const imageSize = (fileArmLength * (1 + fileArmJitter) + fileOvershoot + 2 * fileMargin) * scale;
+  const cornerLeft = x - insetUnits, cornerTop = y - insetUnits;
+  const cornerRight = x + width + insetUnits, cornerBottom = y + height + insetUnits;
+  // turned half round about its centre, the corner ends up as far past the centre as it was before it
+  const centerToCorner = imageSize / 2 - fileLead * scale;
+  return [
+    { type: "doodle", src: CORNER_BRACKET.source(toolName, 0), x: cornerLeft - fileLead * scale, y: cornerTop - fileLead * scale, width: imageSize },
+    { type: "doodle", src: CORNER_BRACKET.source(toolName, 1), x: cornerRight - centerToCorner - imageSize / 2, y: cornerBottom - centerToCorner - imageSize / 2, width: imageSize, rotation: 180 },
+  ];
+}
+
+/**
+ * A pen or pencil arrow (toolName) from left to right across the page with its shaft at shaftY,
+ * pointing "right" or "left", and a paper pennant (color, flagWidth wide) hanging from it with
+ * its centre at flagCenterX and the name written on it. Long names are shrunk to fit the flag.
+ */
+function flagArrow(name, { left, right, shaftY, direction, flagCenterX, flagWidth, color, toolName }) {
+  const { arrowFile, pennantFile, nameFontSize, nameSidePaddingUnits, titleCharacterWidthEm } = FLAG_ARROW;
+  const arrowWidth = right - left;
+  const arrowScale = arrowWidth / arrowFile.width;
+  const pennantScale = flagWidth / pennantFile.flagWidth;
+  // the sleeve, the flag's folded-over top, is centred on the shaft
+  const flagTop = shaftY - (pennantFile.sleeveHeight / 2) * pennantScale;
+  const flagLeft = flagCenterX - flagWidth / 2;
+  // the name sits in the middle of the flag between the sleeve and the top of the notch
+  const writingTop = flagTop + pennantFile.sleeveHeight * pennantScale;
+  const writingBottom = flagTop + (pennantFile.flagHeight - pennantFile.notchDepth) * pennantScale;
+  const writingWidth = flagWidth - 2 * nameSidePaddingUnits;
+  const fontSize = Math.floor(Math.min(nameFontSize, writingWidth / (name.length * titleCharacterWidthEm))); // text items take whole-number sizes
+  return [
+    { type: "doodle", src: FLAG_ARROW.arrowSource(toolName), x: left, y: shaftY - arrowFile.shaftY * arrowScale, width: arrowWidth, mirrored: direction === "left" },
+    { type: "doodle", src: FLAG_ARROW.pennantSource(color), x: flagLeft + pennantFile.left * pennantScale, y: flagTop + pennantFile.top * pennantScale, width: pennantFile.width * pennantScale },
+    {
+      type: "text",
+      text: name,
+      x: flagLeft + nameSidePaddingUnits,
+      y: (writingTop + writingBottom) / 2 - (fontSize * TEXT_LINE_HEIGHT) / 2,
+      width: writingWidth,
+      fontSize,
+      font: "title",
+      color: COLORS.textBoxHeading,
+      align: "center",
+    },
+  ];
+}
+
+/**
+ * A tall paper flag (color, flagWidth wide, four times as tall) hung over the page's top edge with
+ * its left side at x = left: its darker folded-over top shows above the page. The name is written
+ * down the flag, turned to read top to bottom. Long names are shrunk to fit.
+ */
+function hangingFlag(name, { left, flagWidth, color }) {
+  const { flagFile, maxFoldAbovePageUnits, nameFontSizeToFlagWidth, nameEndPaddingShare } = HANGING_FLAG;
+  const flagScale = flagWidth / flagFile.flagWidth;
+  // the fold sits above the page's top edge (y = 0), but never higher than the cover's border
+  const flagTop = -Math.min(flagFile.foldHeight * flagScale, maxFoldAbovePageUnits);
+  // the name runs down the middle of the flag, from under the fold to the top of the notch
+  const writingCenterX = left + flagWidth / 2;
+  const writingTop = flagTop + flagFile.foldHeight * flagScale;
+  const writingLength = (flagFile.flagHeight - flagFile.foldHeight - flagFile.notchDepth) * flagScale;
+  const writingCenterY = writingTop + writingLength / 2;
+  const paddedWritingLength = writingLength * (1 - 2 * nameEndPaddingShare);
+  const fontSize = Math.floor(Math.min(flagWidth * nameFontSizeToFlagWidth, paddedWritingLength / (name.length * FLAG_ARROW.titleCharacterWidthEm))); // text items take whole-number sizes
+  return [
+    {
+      type: "doodle",
+      src: HANGING_FLAG.flagSource(color),
+      x: left + flagFile.left * flagScale,
+      y: flagTop + flagFile.top * flagScale,
+      width: flagFile.width * flagScale,
+      height: flagFile.height * flagScale, // for topOverhangs; the image sizes itself from its width
+      isTopOverhang: true,
+    },
+    {
+      // a page item turns about its own centre, so the box is centred on the writing area before it's turned
+      type: "text",
+      text: name,
+      x: writingCenterX - writingLength / 2,
+      y: writingCenterY - (fontSize * TEXT_LINE_HEIGHT) / 2,
+      width: writingLength,
+      fontSize,
+      font: "title",
+      color: COLORS.textBoxHeading,
+      align: "center",
+      rotation: 90,
+    },
+  ];
+}
+
+/**
+ * A pen or pencil pole (toolName) standing at x = left, from the top of its knob at top down
+ * height, with a wide paper flag (color, flagWidth wide) flying to the right from just under the
+ * knob and the name written across it. Long names are shrunk to fit.
+ */
+function sideFlag(name, { left, top, height, flagWidth, color, toolName }) {
+  const { poleFile, flagTopBelowKnob, titleCharacterWidthEm } = POLE_FLAG;
+  const { flagFile, nameFontSizeToFlagHeight, nameSidePaddingShare } = SIDE_FLAG;
+  const poleScale = height / (poleFile.knobRadius + poleFile.poleLength);
+  const flagScale = flagWidth / flagFile.flagWidth;
+  // pole-file y → page y: the knob's top (y = -knobRadius) sits at top
+  const poleY = (fileY) => top + (fileY + poleFile.knobRadius) * poleScale;
+  // the sleeve, the flag's left strip, is centred on the pole
+  const flagLeft = left - (flagFile.sleeveWidth / 2) * flagScale;
+  const flagTop = poleY(poleFile.knobRadius + flagTopBelowKnob);
+  // the name sits across the middle of the flag, between the sleeve and the tip of the notch
+  const writingLeft = flagLeft + flagFile.sleeveWidth * flagScale;
+  const writingRight = flagLeft + (flagFile.flagWidth - flagFile.notchDepth) * flagScale;
+  const writingWidth = (writingRight - writingLeft) * (1 - 2 * nameSidePaddingShare);
+  const writingCenterY = flagTop + (flagFile.flagHeight / 2) * flagScale;
+  const fontSize = Math.floor(Math.min(flagFile.flagHeight * flagScale * nameFontSizeToFlagHeight, writingWidth / (name.length * titleCharacterWidthEm))); // text items take whole-number sizes
+  return [
+    { type: "doodle", src: POLE_FLAG.poleSource(toolName), x: left + poleFile.left * poleScale, y: poleY(poleFile.top), width: poleFile.width * poleScale },
+    { type: "doodle", src: SIDE_FLAG.flagSource(color), x: flagLeft + flagFile.left * flagScale, y: flagTop + flagFile.top * flagScale, width: flagFile.width * flagScale },
+    {
+      type: "text",
+      text: name,
+      x: (writingLeft + writingRight) / 2 - writingWidth / 2,
+      y: writingCenterY - (fontSize * TEXT_LINE_HEIGHT) / 2,
+      width: writingWidth,
+      fontSize,
+      font: "title",
+      color: COLORS.textBoxHeading,
+      align: "center",
+    },
+  ];
+}
+
+/**
+ * A framed photo of a picture, sized by its image: x and y are its frame's top-left corner, and
+ * imageWidth × imageHeight the picture inside the frame (best kept near the picture's own shape,
+ * since it's cropped to fill); a null source shows a grey placeholder until the picture comes.
+ * It glows on hover and enlarges to the middle of the page on click.
+ */
+const framedPhoto = (source, x, y, imageWidth, imageHeight, rotation = 0) =>
+  ({ type: "photo", src: source, x, y, width: imageWidth + 2 * PAGE_LAYOUT_UNITS.photoPadding, height: imageHeight, rotation, isExpandable: true });
+
+// The Hobbies spread, laid out after the sketch. Left page: drawings around a heading banner, two
+// wide ones on top, two down the left and a tall one on the right under a cloud naming them. Right
+// page: basketball under a flag arrow pointing right, then tennis under one pointing left.
+const HOBBIES_LEFT_PAGE = [
+  ...headingBanner("Hobbies", { centerX: 200, top: 12, width: 310, toolName: "pen", fontSizeToBandHeight: 0.86 }),
+  framedPhoto(HOBBIES.drawing.pictures.car, 24, 84, 160, 120, -2),
+  framedPhoto(HOBBIES.drawing.pictures.birds, 214, 84, 144, 120, 1.5),
+  // the lighthouse overlaps the knight's lower corner, drawn on top of it
+  framedPhoto(HOBBIES.drawing.pictures.knight, 16, 228, 120, 148, -1),
+  framedPhoto(HOBBIES.drawing.pictures.lighthouse, 80, 324, 124, 165, 1.5),
+  framedPhoto(HOBBIES.drawing.pictures.flower, 226, 306, 146, 177, 2),
+  ...cloudLabel(HOBBIES.drawing.name, { centerX: 306, centerY: 258, width: 150, toolName: "pen" }),
+];
+const HOBBIES_RIGHT_PAGE = [
+  // basketball: the team photo under the flag, the tall one on the right
+  framedPhoto(HOBBIES.basketball.pictures.intramuralTeam, 24, 112, 184, 138, -1.5),
+  framedPhoto(HOBBIES.basketball.pictures.vsSean, 262, 50, 108, 180, 2),
+  // tennis: the junior team photo overlaps the seniors' lower edge; the tall one sits under the flag
+  framedPhoto(HOBBIES.tennis.pictures.seniors, 20, 290, 150, 112, 1.5),
+  framedPhoto(HOBBIES.tennis.pictures.juniorTeamPhoto, 64, 396, 144, 96, -2),
+  framedPhoto(HOBBIES.tennis.pictures.intramuralChampions, 250, 344, 120, 150, 1.5),
+  // after the photos, so each arrow and its flag lie on top
+  ...flagArrow(HOBBIES.basketball.name, { left: 10, right: 280, shaftY: 38, direction: "right", flagCenterX: 108, flagWidth: 72, color: "citron", toolName: "pen" }),
+  ...flagArrow(HOBBIES.tennis.name, { left: 150, right: 392, shaftY: 268, direction: "left", flagCenterX: 300, flagWidth: 72, color: "pink", toolName: "pen" }),
 ];
 
-/** The hobbies on one page as sticky notes: the name on the front, the description on the back. */
-function hobbyStickies(pageNumber) {
-  const size = STICKY_FLIP.restSizeUnits;
-  const hobbies = HOBBIES.filter((hobby) => hobby.pageNumber === pageNumber);
-  return hobbies.map((hobby, index) => {
-    const slot = STICKY_SLOTS[index];
-    return {
-      type: "flipPhoto",
-      variant: "sticky",
-      // colours cycle through the whole list, so neighbouring stickies differ across pages too
-      stickySource: STICKY_NOTE_SOURCES[HOBBIES.indexOf(hobby) % STICKY_NOTE_SOURCES.length],
-      label: hobby.name,
-      back: { title: hobby.name, description: hobby.description },
-      isFramed: false,
-      x: slot.centerX - size / 2,
-      y: slot.centerY - size / 2,
-      width: size,
-      height: size,
-      rotation: slot.rotation,
-      grownWidthUnits: STICKY_FLIP.grownSizeUnits,
-      grownHeightUnits: STICKY_FLIP.grownSizeUnits,
-    };
+// Page 13, Travel: a flag planted on a pole as the heading, two square photos down the left under
+// it, a tall photo on the right, and two wide photos along the bottom, the second overlapping the first.
+const TRAVEL_PAGE = [
+  framedPhoto(HOBBIES.travel.pictures.hawaiiTurtle, 30, 144, 92, 92, -2),
+  framedPhoto(HOBBIES.travel.pictures.maineWaterfall, 50, 258, 92, 92, 1.5),
+  framedPhoto(HOBBIES.travel.pictures.spainSagradaFamilia, 196, 40, 156, 208, 2),
+  framedPhoto(HOBBIES.travel.pictures.sanDiegoSunset, 24, 372, 156, 116, -1.5),
+  framedPhoto(HOBBIES.travel.pictures.romeColosseum, 180, 346, 156, 116, 2),
+  ...sideFlag(HOBBIES.travel.name, { left: 28, top: 16, height: 120, flagWidth: 130, color: "mint", toolName: "pen" }),
+];
+// The flag hung over the top of page 14 also shows on page 15, the back of the same sheet, in the
+// same spot seen from behind: mirrored left to right, with a different hobby written on each side.
+// Far enough from the spine that on page 15 it clears the notebook's paper clip.
+const HOBBIES_HANGING_FLAG = { left: 96, flagWidth: 60, color: "blue" };
+const HOBBIES_HANGING_FLAG_BACK = { ...HOBBIES_HANGING_FLAG, left: PAGE_WIDTH_UNITS - HOBBIES_HANGING_FLAG.left - HOBBIES_HANGING_FLAG.flagWidth };
+// Page 14: Gym on the hanging flag beside its photo; below, a Magic photo with the ace of diamonds
+// laid over its top-right corner (the card says "magic" on its own, so no name is written).
+const GYM_AND_MAGIC_PAGE = [
+  ...hangingFlag(HOBBIES.gym.name, HOBBIES_HANGING_FLAG),
+  framedPhoto(HOBBIES.gym.pictures.muscleUp, 196, 30, 124, 196, 1.5),
+  framedPhoto(null, 24, 270, 200, 200, -1), // magic
+  playingCard({ x: 200, y: 250, width: 120, rotation: -6, toolName: "pen" }), // last, so it lies on the photo
+];
+// Page 15, the back of page 14: Violin on the back of the hanging flag, with a quarter note beside it,
+// next to a photo; below, Guitar in lettered circles over a wide photo.
+const VIOLIN_AND_GUITAR_PAGE = [
+  framedPhoto(null, 28, 30, 180, 190, -1.5), // violin
+  ...hangingFlag(HOBBIES.violin.name, HOBBIES_HANGING_FLAG_BACK), // the back of page 14's Gym flag
+  // right of the flag, halfway to the page's edge, level with the name written down it
+  quarterNote({ centerX: HOBBIES_HANGING_FLAG_BACK.left + HOBBIES_HANGING_FLAG_BACK.flagWidth + 50, top: 98, height: 36, rotation: 5, toolName: "pen" }),
+  ...letterCircles(HOBBIES.guitar.name, { left: 56, right: 356, centerY: 300, circleDiameter: 26, toolName: "pen" }),
+  framedPhoto(HOBBIES.guitar.pictures.guitar, 42, 330, 300, 162, 1),
+];
+// Page 16, Game: the scroll banner across the top; under it a wide photo then a square one; below
+// those, two squares stacked on the left beside a tall photo.
+const GAME_PAGE = [
+  ...scrollBanner(HOBBIES.game.name, { centerX: 200, top: 10, width: 360, toolName: "pen" }),
+  framedPhoto(HOBBIES.game.pictures.clashOfClans, 16, 126, 196, 126, -1.5),
+  framedPhoto(HOBBIES.game.pictures.rocketLeague, 244, 126, 126, 126, 2),
+  framedPhoto(HOBBIES.game.pictures.valorant, 56, 284, 96, 96, -2),
+  framedPhoto(HOBBIES.game.pictures.minecraft, 68, 392, 96, 96, 1.5),
+  framedPhoto(HOBBIES.game.pictures.terraria, 204, 280, 140, 210, 1.5),
+];
+
+/**
+ * A folded ribbon drawn in pen or pencil (toolName), centred at centerX, its top edge at top, width page units across
+ * (tails included), with the heading written in the title font across the front band.
+ */
+function headingBanner(heading, { centerX, top, width, toolName, color, fontSizeToBandHeight: fontSizeToBandHeightOverride }, bannerArt = HEADING_BANNER) {
+  // bannerArt: which banner file and its numbers (HEADING_BANNER, the drawn folded ribbon, picked by
+  // toolName; or another banner with the same fields, picked by color). For text that follows a
+  // waving ribbon, use ribbonHeading instead. fontSizeToBandHeight, if given, writes the heading
+  // larger or smaller on the band than the banner's own ratio.
+  const { fileViewBox, fileBandLength, fileBandHeight } = bannerArt;
+  const fontSizeToBandHeight = fontSizeToBandHeightOverride ?? bannerArt.fontSizeToBandHeight;
+  const scale = width / fileViewBox.width;
+  const bannerLeft = centerX - width / 2;
+  const bandLeft = bannerLeft - fileViewBox.left * scale;
+  const bandTop = top - fileViewBox.top * scale;
+  const bandHeight = fileBandHeight * scale;
+  const fontSize = Math.round(bandHeight * fontSizeToBandHeight); // text items take whole-number sizes
+  return [
+    { type: "doodle", src: bannerArt.source(toolName ?? color), x: bannerLeft, y: top, width },
+    {
+      type: "text",
+      text: heading,
+      x: bandLeft,
+      y: bandTop + (bandHeight - fontSize * TEXT_LINE_HEIGHT) / 2, // the line box centred on the band
+      width: fileBandLength * scale,
+      fontSize,
+      font: "title",
+      color: COLORS.textBoxHeading,
+      align: "center",
+    },
+  ];
+}
+
+/**
+ * A name on the pen or pencil scroll banner (SCROLL_BANNER, picked by toolName): the image is
+ * width wide, centred at centerX with its top at top, and the name is written between the
+ * spirals, above the swoosh.
+ */
+function scrollBanner(name, { centerX, top, width, toolName }) {
+  const { fileViewBox, fileLabel, fileFontSize } = SCROLL_BANNER;
+  const scale = width / fileViewBox.width;
+  const bannerLeft = centerX - width / 2;
+  const fontSize = Math.round(fileFontSize * scale); // text items take whole-number sizes
+  const labelCenterY = top + (fileLabel.centerY - fileViewBox.top) * scale;
+  return [
+    { type: "doodle", src: SCROLL_BANNER.source(toolName), x: bannerLeft, y: top, width },
+    {
+      type: "text",
+      text: name,
+      x: bannerLeft + (fileLabel.left - fileViewBox.left) * scale,
+      y: labelCenterY - (fontSize * TEXT_LINE_HEIGHT) / 2,
+      width: fileLabel.width * scale,
+      fontSize,
+      font: "title",
+      color: COLORS.textBoxHeading,
+      align: "center",
+    },
+  ];
+}
+
+/** A heading on the waving ribbon (RIBBON_BANNER), centred at centerX with its image's top at top, written along the wave. */
+function ribbonHeading(heading, { centerX, top, width, color }) {
+  const { fileViewBox, fileBandLength, fileBandHeight, fileWaveAmplitude, fileWaves, centrelineSamples, fontSizeToBandHeight } = RIBBON_BANNER;
+  const centrelinePoints = Array.from({ length: centrelineSamples + 1 }, (_, index) => {
+    const x = (fileBandLength * index) / centrelineSamples;
+    const y = fileBandHeight / 2 + fileWaveAmplitude * Math.sin((2 * Math.PI * fileWaves * x) / fileBandLength);
+    return `${x.toFixed(1)} ${y.toFixed(1)}`;
+  });
+  return {
+    type: "curvedBanner",
+    text: heading,
+    source: RIBBON_BANNER.source(color),
+    fileViewBox,
+    centrelinePath: `M ${centrelinePoints.join(" L ")}`,
+    fileFontSize: fileBandHeight * fontSizeToBandHeight,
+    x: centerX - width / 2,
+    y: top,
+    width,
+  };
+}
+
+/**
+ * One subject's coursework: a card with the subject on a coloured tab, its first few courses
+ * as an unticked checklist, and an arrow when there are more than that ("and more!" beside it
+ * if the subject is marked showsMoreLabel). Like other expandable text boxes, it lifts with a
+ * glow and shadow on hover and grows to the middle of the page on click, where it lists every
+ * course (openContent) in a wider box as tall as the list.
+ */
+function courseworkBox(subject, { x, y, width, height, rotation }) {
+  const { courseCount, moreLabel, openLayoutWidthUnits } = COURSEWORK_PREVIEW;
+  const checklistOf = (courses) => courses.map((course) => ({ text: course, done: false }));
+  return textBox(subject.label, null, x, y, width, height, rotation, {
+    isExpandable: true,
+    headingColor: subject.color,
+    checklist: checklistOf(subject.courses.slice(0, courseCount)),
+    isCompactChecklist: true,
+    highlightsRowOnHover: true,
+    hasMoreArrow: subject.courses.length > courseCount,
+    moreLabel: subject.showsMoreLabel ? moreLabel : null,
+    openContent: { width: openLayoutWidthUnits, checklist: checklistOf(subject.courses), hasMoreArrow: false },
   });
 }
 
@@ -236,16 +692,17 @@ const textBox = (heading, text, x, y, width, height, rotation = 0, extra = {}) =
 
 const pageList = [
   // 0 — page 0: front cover (unlabelled)
-  { kind: "cover", items: [{ type: "text", text: "Ryan Chang", x: 150, y: 22, width: 230, fontSize: 34, font: "marker", color: COLORS.coverTitle, rotation: -3, align: "right" }] },
+  { kind: "cover", items: [{ type: "text", text: "Ryan Chang", x: 150, y: 22, width: 230, fontSize: 34, font: "title", color: COLORS.coverTitle, rotation: -3, align: "right" }] },
 
   // 1 — page 1: inside cover (Home)
   {
     kind: "inside",
     items: [
       { type: "nameplate", heading: NAMEPLATE.heading, ownerName: NAMEPLATE.ownerName, links: SOCIAL_LINKS, x: 50, y: 110, width: 300 },
-      // the email is on the nameplate's third line (y ≈ 327); the arrow curls up-left from the note to it
-      { type: "doodle", src: CURVED_ARROW_SOURCE, x: 200, y: 346, width: 70, rotation: 25, mirrored: true, gray: true },
-      { type: "text", text: IF_FOUND_NOTE_TEXT, x: 255, y: 366, width: 130, fontSize: 26, color: COLORS.captionGray, align: "center", rotation: -4 },
+      // the email is on the nameplate's third line (y ≈ 342) and the last rule ends at y ≈ 376;
+      // the note sits below the rules and the arrow curls up-left from it to the email
+      { type: "doodle", src: CURVED_ARROW_SOURCE, x: 165, y: 330, width: 100, rotation: 25, mirrored: true, gray: true },
+      { type: "text", text: IF_FOUND_NOTE_TEXT, x: 215, y: 392, width: 130, fontSize: 26, color: COLORS.captionGray, align: "center", rotation: -4 },
     ],
   },
 
@@ -253,37 +710,57 @@ const pageList = [
   {
     kind: "plain",
     items: [
-      textBox("About me", "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.", 28, 52, 185, 180, -1.5),
-      { type: "photo", src: PROFILE_PHOTO_SOURCE, caption: "me!", x: 228, y: 44, width: 140, height: 130, rotation: 3 },
-      tape(263, 34, -6),
-      textBox("Skills", null, 30, 250, 340, 245, 1, { rows: SKILL_GROUPS }),
+      { type: "photo", src: PROFILE_PHOTO_SOURCE, caption: "hey!", x: 28, y: 50, width: 136, height: 126, rotation: -3 },
+      tape(60, 40, 5),
+      // narrow, so each group's name sits above its skills; a group darkens under the pointer; click to enlarge
+      textBox("Skills", null, 182, 36, 196, 230, 2, { rows: SKILL_GROUPS, isStacked: true, highlightsRowOnHover: true, isExpandable: true }),
+      textBox("About me", "I always try to have a growth mindset, I'm the type of person to obsess over the details, and I'm competitive about my various passions", 30, 284, 340, 208, -1),
     ],
   },
 
-  // 3 — page 3: Education
+  // 3 — page 3: Education (layout from paint/Education.paint)
   {
     kind: "plain",
     items: [
-      { type: "photo", src: NORTHEASTERN_LOGO_SOURCE, x: 36, y: 44, width: 130, height: 114, rotation: -3 },
-      tape(66, 34, 4),
-      { type: "text", text: EDUCATION.school, x: 184, y: 62, width: 190, fontSize: 26, font: "marker", color: COLORS.textBoxHeading, rotation: -2 },
-      { type: "text", text: `${EDUCATION.location} · ${EDUCATION.graduation}`, x: 188, y: 132, width: 190, fontSize: 22, color: COLORS.textBoxBody, rotation: -2 },
-      textBox(EDUCATION.degree, `${EDUCATION.honors}\n${EDUCATION.gpa}`, 40, 190, 320, 130, 1),
-      textBox("Coursework", null, 40, 340, 320, 160, -1, { rows: COURSEWORK }),
+      // the school's name on two bands crossing at opposite angles; the black one is listed
+      // first so the red one lies over it
+      { type: "bandBanner", ...EDUCATION_BANNERS.university },
+      { type: "bandBanner", ...EDUCATION_BANNERS.northeastern },
+      // degree, graduation and GPA on arrow notes that interlock: the left-pointing tip slots into
+      // the gap between the two right-pointing ones
+      // (notes 140 wide are 30 tall with a 14-long point; the right-pointing ones are 6 apart, and the
+      // pink tip sits 2 right of where their points start, centred on the gap between them. The group
+      // spans x 16 to 284, two thirds of the page, under the left side of the banners.)
+      { type: "arrowNote", text: EDUCATION.shortDegree, color: "yellow", x: 16, y: 176, width: 140, rotation: -0.5 },
+      { type: "arrowNote", text: EDUCATION.graduation, color: "pink", x: 144, y: 194, width: 140, rotation: 0.5, pointsLeft: true },
+      { type: "arrowNote", text: EDUCATION.shortGpa, color: "mint", x: 16, y: 212, width: 140, rotation: -0.5 },
+      ribbonHeading("Coursework", { centerX: 200, top: 262, width: 240, color: "yellow" }),
+      courseworkBox(COURSEWORK[0], { x: 18, y: 330, width: 176, height: 180, rotation: -1.5 }),
+      courseworkBox(COURSEWORK[1], { x: 206, y: 330, width: 176, height: 180, rotation: 1.5 }),
     ],
   },
 
   // 4 — page 4: Education timeline
-  { kind: "plain", items: photoTimeline(ACTIVITIES) },
+  { kind: "plain", items: photoTimeline(ACTIVITIES, { captionFont: "textExtraBold" }) },
 
-  // 5 — page 5: Work
-  { kind: "plain", items: [textBox("To do", null, 40, 60, 320, 140, -1, { checklist: TODO_LIST })] },
+  // 5 — page 5: Work (layout from paint/work.paint): the title between rows of bubbles, a few lines
+  // about work marked off by pen corner brackets, a vine, and the to-do list at the bottom
+  {
+    kind: "plain",
+    items: [
+      ...bubbleTitle(WORK_TITLE, { centerX: 200, top: 36, width: 300, fontSize: 46, toolName: "pen" }),
+      ...cornerBrackets({ x: 52, y: 142, width: 296, height: 104, toolName: "pen" }),
+      { type: "text", text: WORK_INTRO_TEXT, x: 52, y: 142, width: 296, fontSize: 24, font: "textExtraBold", color: COLORS.textBoxBody, rotation: -1 },
+      { type: "doodle", src: VINE_DIVIDER_SOURCE, x: 50, y: 278, width: 300 },
+      textBox("To do", null, 40, 352, 320, 140, -1, { checklist: TODO_LIST, highlightsRowOnHover: true }),
+    ],
+  },
 
   // 6 — page 6: Work timeline
-  { kind: "plain", items: photoTimeline(WORK_EXPERIENCE, { top: 22, rowStep: 94, imageHeight: 96, grownHeightUnits: WORK_CARD_GROWN_HEIGHT_UNITS }) },
+  { kind: "plain", items: photoTimeline(WORK_EXPERIENCE, { top: 22, rowStep: 94, imageHeight: 96, grownHeightUnits: WORK_CARD_GROWN_HEIGHT_UNITS, captionFont: "textExtraBold" }) },
 
-  // 7 — page 7: Projects
-  { kind: "plain", items: projectCollage(7) },
+  // 7 — page 7: Projects: the title on bunting across the top, then the collage
+  { kind: "plain", items: [...letterBunting(PROJECTS_TITLE, { left: 8, right: 392, top: 14, toolName: "pen" }), ...projectCollage(7)] },
 
   // 8 — page 8: more projects
   { kind: "plain", items: projectCollage(8) },
@@ -291,18 +768,36 @@ const pageList = [
   // 9 — page 9: more projects
   { kind: "plain", items: projectCollage(9) },
 
-  // 10 — page 10: spare (keeps Hobbies on a left-hand page)
-  { kind: "plain", items: [{ type: "text", text: "Working on more!", x: 50, y: 235, width: 300, fontSize: 34, color: COLORS.captionGray, align: "center", rotation: -3 }] },
+  // 10 — page 10: the last project, and a note that more are coming (also keeps Hobbies on a left-hand page)
+  {
+    kind: "plain",
+    items: [
+      ...projectCollage(10),
+      { type: "text", text: MORE_PROJECTS_NOTE_TEXT, x: 50, y: 385, width: 300, fontSize: 30, color: COLORS.captionGray, align: "center", rotation: -3 },
+    ],
+  },
 
   // 11 — page 11: Hobbies
-  { kind: "plain", items: hobbyStickies(11) },
+  { kind: "plain", items: HOBBIES_LEFT_PAGE },
   // 12 — page 12: more hobbies
-  { kind: "plain", items: hobbyStickies(12) },
-  // 13 — page 13: more hobbies (also keeps the page count even, so the book closes on its back cover)
-  { kind: "plain", items: hobbyStickies(13) },
-  // 14 — inside back cover
-  { kind: "inside", items: [] },
-  // 15 — back cover
+  { kind: "plain", items: HOBBIES_RIGHT_PAGE },
+  // 13 — page 13: Travel
+  { kind: "plain", items: TRAVEL_PAGE },
+  // 14 — page 14: Gym and Magic
+  { kind: "plain", items: GYM_AND_MAGIC_PAGE },
+  // 15 — page 15: Violin (on the back of page 14's hanging flag) and Guitar
+  { kind: "plain", items: VIOLIN_AND_GUITAR_PAGE },
+  // 16 — page 16: Game
+  { kind: "plain", items: GAME_PAGE },
+  // 17 — page 17: blank, the back of Game's sheet (also keeps the page count even, so the book
+  // closes on its back cover)
+  { kind: "plain", items: [] },
+  // 18 — inside back cover, with a note that more is on the way
+  {
+    kind: "inside",
+    items: [{ type: "text", text: MORE_TO_COME_NOTE_TEXT, x: 50, y: 236, width: 300, fontSize: 40, font: "scribble", color: COLORS.captionGray, align: "center", rotation: -3 }],
+  },
+  // 19 — back cover
   { kind: "backcover", items: [] },
 ];
 
@@ -325,11 +820,11 @@ export const PAGE_COUNT = LAST_NUMBERED_PAGE_INDEX;
 
 /** Bookmark tabs. leftPageIndex is the section's left-hand page; its tab is on that sheet's back. */
 export const SECTIONS = [
-  { id: "home", label: "Home", leftPageIndex: 1, color: COLORS.tab },
-  { id: "education", label: "Education", leftPageIndex: 3, color: COLORS.tab },
-  { id: "work", label: "Work", leftPageIndex: 5, color: COLORS.tab },
-  { id: "projects", label: "Projects", leftPageIndex: 7, color: COLORS.tab },
-  { id: "hobbies", label: "Hobbies", leftPageIndex: 11, color: COLORS.tab },
+  { id: "home", label: "Home", leftPageIndex: 1, color: COLORS.tabBlush },
+  { id: "education", label: "Education", leftPageIndex: 3, color: COLORS.tabSlate },
+  { id: "work", label: "Work", leftPageIndex: 5, color: COLORS.tabMist },
+  { id: "projects", label: "Projects", leftPageIndex: 7, color: COLORS.tabPeriwinkle },
+  { id: "hobbies", label: "Hobbies", leftPageIndex: 11, color: COLORS.tabSage },
 ];
 
 /**

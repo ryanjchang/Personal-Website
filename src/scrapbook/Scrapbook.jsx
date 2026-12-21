@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ScrapContent } from "./ScrapItem";
 import { NEW_ITEMS } from "./itemTypes";
+import { FONT_FAMILIES } from "../notebook/constants";
 import { EditorPanel } from "./EditorPanel";
+import "../notebook/fonts.css";
 import "./scrapbook.css";
 
 // Editing is only possible on the dev server, with ?edit in the URL.
@@ -169,7 +171,7 @@ export function Scrapbook({ layout }) {
       <div
         ref={boardRef}
         className={`sb-board ${EDIT_MODE && showGrid ? "sb-show-grid" : ""}`}
-        style={{ "--board-w": board.width, "--board-h": board.height, "--grid": board.grid }}
+        style={{ "--board-w": board.width, "--board-h": board.height, "--grid": board.grid, "--font-scribble": FONT_FAMILIES.scribble }}
         onPointerDown={() => EDIT_MODE && setSelectedId(null)}
       >
         {items.map((item) => {

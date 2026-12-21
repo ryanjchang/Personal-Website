@@ -4,38 +4,34 @@ import { ContactLetter } from "./ContactLetter";
 import { Chevron } from "./Chevron";
 import { MobileSectionMenu } from "./MobileSectionMenu";
 import { pages, MENU_ENTRIES } from "./notebookPages";
-import { MOBILE_SWIPE_MIN_DISTANCE_PX, PAGE_TURN_KEYS, NOTEBOOK_CSS_VARIABLES } from "./constants";
+import { MOBILE_SWIPE_MIN_DISTANCE_PX, PAGE_TURN_KEYS, NOTEBOOK_CSS_VARIABLES, ENLARGED_ITEM_SELECTOR } from "./constants";
+import "./fonts.css";
 import "./page.css";
 import "./notebook.css";
 import "./mobileNotebook.css";
 
-// The notebook on a narrow screen: one page at a time, from the front cover
-// (page 0) to the last numbered page. The inside back cover and back cover are
-// left out. Turn pages with the buttons under the page, a horizontal swipe or
-// the arrow keys; each new page slides in from the side it came from. The
-// hamburger menu above the page jumps to a section.
+// The notebook on a narrow screen: one page at a time, every page in order from
+// the front cover to the back cover. Turn pages with the buttons under the page,
+// a horizontal swipe or the arrow keys; each new page slides in from the side it
+// came from. The hamburger menu above the page jumps to a section.
 
-const MOBILE_PAGES = pages.filter((page) => page.pageNumber != null);
-const LAST_POSITION = MOBILE_PAGES.length - 1;
+const LAST_POSITION = pages.length - 1;
 
-/** Where a page sits in MOBILE_PAGES; a page left out here (the back covers) maps to the last one shown. */
-const positionForPageIndex = (pageIndex) => {
-  const position = MOBILE_PAGES.findIndex((page) => page.index === pageIndex);
-  return position === -1 ? LAST_POSITION : position;
-};
+/** Where a page sits in the run of pages (its index), kept within the book. */
+const positionForPageIndex = (pageIndex) => Math.max(0, Math.min(LAST_POSITION, pageIndex));
 
 /** The menu entry a page belongs to: the last one starting at or before it (the front cover is its own). */
 const sectionIdForPageIndex = (pageIndex) =>
   MENU_ENTRIES.findLast((section) => section.leftPageIndex <= pageIndex)?.id ?? null;
 
-const isPhotoEnlarged = () => Boolean(document.querySelector(".page-flip-photo-open"));
+const isItemEnlarged = () => Boolean(document.querySelector(ENLARGED_ITEM_SELECTOR));
 
 /**
  * Starts on initialPageIndex; reports each page it shows to onShownPageChange.
  * While isLetterOpen, the contact letter covers the page; turning the page puts it away.
  */
 export function MobileNotebook({ initialPageIndex, onShownPageChange, isLetterOpen, onCloseLetter }) {
-  const [shownPosition, setShownPosition] = useState(() => positionForPageIndex(initialPageIndex)); // index into MOBILE_PAGES
+  const [shownPosition, setShownPosition] = useState(() => positionForPageIndex(initialPageIndex)); // index into pages
   const [turnDirection, setTurnDirection] = useState(0); // 1 forward, -1 back, 0 first paint (no slide)
   const swipeStart = useRef(null);
   const didSwipe = useRef(false); // swallows the click that ends a swipe, so it doesn't open a photo
@@ -49,7 +45,7 @@ export function MobileNotebook({ initialPageIndex, onShownPageChange, isLetterOp
 
   const goToSection = (section) => goToPosition(positionForPageIndex(section.leftPageIndex));
 
-  const shownPage = MOBILE_PAGES[shownPosition];
+  const shownPage = pages[shownPosition];
   useEffect(() => {
     onShownPageChange(shownPage.index); // braces: an effect may only return a clean-up function
   }, [shownPage, onShownPageChange]);
@@ -66,7 +62,7 @@ export function MobileNotebook({ initialPageIndex, onShownPageChange, isLetterOp
       if (keyEvent.altKey || keyEvent.ctrlKey || keyEvent.metaKey || keyEvent.shiftKey) return; // Alt+Left is browser Back
       const focusedElement = keyEvent.target;
       if (focusedElement.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(focusedElement.tagName)) return;
-      if (isPhotoEnlarged() || isLetterOpen) return; // don't turn the page under an enlarged photo or the letter
+      if (isItemEnlarged() || isLetterOpen) return; // don't turn the page under an enlarged photo or card, or the letter
       keyEvent.preventDefault();
       goToPosition(shownPosition + keyDirection);
     };
@@ -87,7 +83,7 @@ export function MobileNotebook({ initialPageIndex, onShownPageChange, isLetterOp
   const handlePointerUp = (pointerEvent) => {
     const start = swipeStart.current;
     swipeStart.current = null;
-    if (!start || isPhotoEnlarged()) return;
+    if (!start || isItemEnlarged()) return;
     const deltaX = pointerEvent.clientX - start.x;
     const deltaY = pointerEvent.clientY - start.y;
     if (Math.abs(deltaX) < MOBILE_SWIPE_MIN_DISTANCE_PX || Math.abs(deltaX) < Math.abs(deltaY)) return;

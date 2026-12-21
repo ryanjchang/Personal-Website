@@ -1,15 +1,17 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scrapbook Kit</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;600&display=swap">
 <style>
+  @font-face { font-family: "Rustyne"; src: url(/fonts/rustyne.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Corethan"; src: url(/fonts/corethan-regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Corethan"; src: url(/fonts/corethan-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
   :root { --bg: url(backgrounds/paper.svg); --label: #4a3f33; }
-  body { margin: 0; font: 14px/1.4 Inter, system-ui, sans-serif; color: var(--label); background: #f6f0e3 var(--bg); }
+  body { margin: 0; font: 14px/1.4 Corethan, system-ui, sans-serif; color: var(--label); background: #f6f0e3 var(--bg); }
   body[data-bg="dark"] { --bg: none; --label: #ddd; background-color: #1d1d20; }
   body[data-bg="check"] { --bg: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 20px 20px; }
   header { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between; padding: 24px 16px 8px; max-width: 1280px; margin: 0 auto; }
-  h1 { font: 600 44px/1 Caveat, cursive; margin: 0; }
-  h2 { font: 600 30px/1 Caveat, cursive; margin: 32px 0 12px; }
+  h1 { font: 400 44px/1 Rustyne, cursive; margin: 0; }
+  h2 { font: 400 30px/1 Rustyne, cursive; margin: 32px 0 12px; }
   .bgs button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid #0003; background: #fff8; cursor: pointer; }
   .bgs button[aria-pressed="true"] { background: #4a3f33; color: #fff; }
   main { max-width: 1280px; margin: 0 auto; padding: 0 16px 64px; }
@@ -19,7 +21,7 @@
   .stage { display: grid; place-items: center; min-height: 220px; padding: 8px; }
   .stage img { max-width: 100%; max-height: 300px; }
   figcaption { font-size: 12px; opacity: 0.8; }
-  figcaption code { font-weight: 600; }
+  figcaption code { font-weight: 700; }
   @media (max-width: 560px) { figure.wide { grid-column: auto; } }
 </style></head>
 <body>
@@ -45,7 +47,160 @@
 <figure class=""><div class="stage"><img src="notes/sticky-note/blue.svg" alt="notes/sticky-note/blue" loading="lazy"></div>
 <figcaption><code>/scrapbook/notes/sticky-note/blue.svg</code> · 360×380</figcaption></figure>
 <figure class=""><div class="stage"><img src="notes/sticky-note/mint.svg" alt="notes/sticky-note/mint" loading="lazy"></div>
-<figcaption><code>/scrapbook/notes/sticky-note/mint.svg</code> · 360×380</figcaption></figure></div>
+<figcaption><code>/scrapbook/notes/sticky-note/mint.svg</code> · 360×380</figcaption></figure>
+<figure class=""><div class="stage"><img src="notes/arrow-note/yellow.svg" alt="notes/arrow-note/yellow" loading="lazy"></div>
+<figcaption><code>/scrapbook/notes/arrow-note/yellow.svg</code> · 344×108</figcaption></figure>
+<figure class=""><div class="stage"><img src="notes/arrow-note/pink.svg" alt="notes/arrow-note/pink" loading="lazy"></div>
+<figcaption><code>/scrapbook/notes/arrow-note/pink.svg</code> · 344×108</figcaption></figure>
+<figure class=""><div class="stage"><img src="notes/arrow-note/blue.svg" alt="notes/arrow-note/blue" loading="lazy"></div>
+<figcaption><code>/scrapbook/notes/arrow-note/blue.svg</code> · 344×108</figcaption></figure>
+<figure class=""><div class="stage"><img src="notes/arrow-note/mint.svg" alt="notes/arrow-note/mint" loading="lazy"></div>
+<figcaption><code>/scrapbook/notes/arrow-note/mint.svg</code> · 344×108</figcaption></figure></div>
+<h2>Banners</h2><div class="grid">
+<figure class=""><div class="stage"><img src="banners/strip-red.svg" alt="banners/strip-red" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/strip-red.svg</code> · 552×96</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/strip-black.svg" alt="banners/strip-black" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/strip-black.svg</code> · 552×96</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/strip-yellow.svg" alt="banners/strip-yellow" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/strip-yellow.svg</code> · 552×96</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/strip-pink.svg" alt="banners/strip-pink" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/strip-pink.svg</code> · 552×96</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/strip-blue.svg" alt="banners/strip-blue" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/strip-blue.svg</code> · 552×96</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/strip-mint.svg" alt="banners/strip-mint" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/strip-mint.svg</code> · 552×96</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/strip-citron.svg" alt="banners/strip-citron" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/strip-citron.svg</code> · 552×96</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/ribbon-red.svg" alt="banners/ribbon-red" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/ribbon-red.svg</code> · 392×100</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/ribbon-black.svg" alt="banners/ribbon-black" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/ribbon-black.svg</code> · 392×100</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/ribbon-yellow.svg" alt="banners/ribbon-yellow" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/ribbon-yellow.svg</code> · 392×100</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/ribbon-pink.svg" alt="banners/ribbon-pink" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/ribbon-pink.svg</code> · 392×100</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/ribbon-blue.svg" alt="banners/ribbon-blue" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/ribbon-blue.svg</code> · 392×100</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/ribbon-mint.svg" alt="banners/ribbon-mint" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/ribbon-mint.svg</code> · 392×100</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/ribbon-citron.svg" alt="banners/ribbon-citron" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/ribbon-citron.svg</code> · 392×100</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/folded-red.svg" alt="banners/folded-red" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/folded-red.svg</code> · 456×104</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/folded-black.svg" alt="banners/folded-black" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/folded-black.svg</code> · 456×104</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/folded-yellow.svg" alt="banners/folded-yellow" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/folded-yellow.svg</code> · 456×104</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/folded-pink.svg" alt="banners/folded-pink" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/folded-pink.svg</code> · 456×104</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/folded-blue.svg" alt="banners/folded-blue" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/folded-blue.svg</code> · 456×104</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/folded-mint.svg" alt="banners/folded-mint" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/folded-mint.svg</code> · 456×104</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/folded-citron.svg" alt="banners/folded-citron" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/folded-citron.svg</code> · 456×104</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/pennant-red.svg" alt="banners/pennant-red" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/pennant-red.svg</code> · 132×128</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/pennant-black.svg" alt="banners/pennant-black" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/pennant-black.svg</code> · 132×128</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/pennant-yellow.svg" alt="banners/pennant-yellow" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/pennant-yellow.svg</code> · 132×128</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/pennant-pink.svg" alt="banners/pennant-pink" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/pennant-pink.svg</code> · 132×128</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/pennant-blue.svg" alt="banners/pennant-blue" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/pennant-blue.svg</code> · 132×128</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/pennant-mint.svg" alt="banners/pennant-mint" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/pennant-mint.svg</code> · 132×128</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/pennant-citron.svg" alt="banners/pennant-citron" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/pennant-citron.svg</code> · 132×128</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/drape-red.svg" alt="banners/drape-red" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/drape-red.svg</code> · 432×119</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/drape-black.svg" alt="banners/drape-black" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/drape-black.svg</code> · 432×119</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/drape-yellow.svg" alt="banners/drape-yellow" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/drape-yellow.svg</code> · 432×119</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/drape-pink.svg" alt="banners/drape-pink" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/drape-pink.svg</code> · 432×119</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/drape-blue.svg" alt="banners/drape-blue" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/drape-blue.svg</code> · 432×119</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/drape-mint.svg" alt="banners/drape-mint" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/drape-mint.svg</code> · 432×119</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/drape-citron.svg" alt="banners/drape-citron" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/drape-citron.svg</code> · 432×119</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/pole-flag-red.svg" alt="banners/pole-flag-red" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/pole-flag-red.svg</code> · 102×312</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/pole-flag-black.svg" alt="banners/pole-flag-black" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/pole-flag-black.svg</code> · 102×312</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/pole-flag-yellow.svg" alt="banners/pole-flag-yellow" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/pole-flag-yellow.svg</code> · 102×312</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/pole-flag-pink.svg" alt="banners/pole-flag-pink" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/pole-flag-pink.svg</code> · 102×312</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/pole-flag-blue.svg" alt="banners/pole-flag-blue" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/pole-flag-blue.svg</code> · 102×312</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/pole-flag-mint.svg" alt="banners/pole-flag-mint" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/pole-flag-mint.svg</code> · 102×312</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/pole-flag-citron.svg" alt="banners/pole-flag-citron" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/pole-flag-citron.svg</code> · 102×312</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/side-flag-red.svg" alt="banners/side-flag-red" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/side-flag-red.svg</code> · 172×104</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/side-flag-black.svg" alt="banners/side-flag-black" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/side-flag-black.svg</code> · 172×104</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/side-flag-yellow.svg" alt="banners/side-flag-yellow" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/side-flag-yellow.svg</code> · 172×104</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/side-flag-pink.svg" alt="banners/side-flag-pink" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/side-flag-pink.svg</code> · 172×104</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/side-flag-blue.svg" alt="banners/side-flag-blue" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/side-flag-blue.svg</code> · 172×104</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/side-flag-mint.svg" alt="banners/side-flag-mint" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/side-flag-mint.svg</code> · 172×104</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/side-flag-citron.svg" alt="banners/side-flag-citron" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/side-flag-citron.svg</code> · 172×104</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/hanging-flag-red.svg" alt="banners/hanging-flag-red" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/hanging-flag-red.svg</code> · 102×312</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/hanging-flag-black.svg" alt="banners/hanging-flag-black" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/hanging-flag-black.svg</code> · 102×312</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/hanging-flag-yellow.svg" alt="banners/hanging-flag-yellow" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/hanging-flag-yellow.svg</code> · 102×312</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/hanging-flag-pink.svg" alt="banners/hanging-flag-pink" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/hanging-flag-pink.svg</code> · 102×312</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/hanging-flag-blue.svg" alt="banners/hanging-flag-blue" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/hanging-flag-blue.svg</code> · 102×312</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/hanging-flag-mint.svg" alt="banners/hanging-flag-mint" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/hanging-flag-mint.svg</code> · 102×312</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/hanging-flag-citron.svg" alt="banners/hanging-flag-citron" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/hanging-flag-citron.svg</code> · 102×312</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/education-northeastern.svg" alt="banners/education-northeastern" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/education-northeastern.svg</code> · 432×147</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/education-university.svg" alt="banners/education-university" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/education-university.svg</code> · 332×133</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/folded-drawn-pen.svg" alt="banners/folded-drawn-pen" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/folded-drawn-pen.svg</code> · 440×88</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/folded-drawn-pencil.svg" alt="banners/folded-drawn-pencil" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/folded-drawn-pencil.svg</code> · 440×88</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/scroll-drawn-pen.svg" alt="banners/scroll-drawn-pen" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/scroll-drawn-pen.svg</code> · 336×97.92</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/scroll-drawn-pencil.svg" alt="banners/scroll-drawn-pencil" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/scroll-drawn-pencil.svg</code> · 336×97.92</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/ribbon-drawn-pen-yellow.svg" alt="banners/ribbon-drawn-pen-yellow" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/ribbon-drawn-pen-yellow.svg</code> · 376×84</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/ribbon-drawn-pen-pink.svg" alt="banners/ribbon-drawn-pen-pink" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/ribbon-drawn-pen-pink.svg</code> · 376×84</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/ribbon-drawn-pen-blue.svg" alt="banners/ribbon-drawn-pen-blue" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/ribbon-drawn-pen-blue.svg</code> · 376×84</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/ribbon-drawn-pen-mint.svg" alt="banners/ribbon-drawn-pen-mint" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/ribbon-drawn-pen-mint.svg</code> · 376×84</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/flag-pole-pen.svg" alt="banners/flag-pole-pen" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/flag-pole-pen.svg</code> · 21×340.5</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/flag-pole-pencil.svg" alt="banners/flag-pole-pencil" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/flag-pole-pencil.svg</code> · 21×340.5</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/cloud-drawn-pen.svg" alt="banners/cloud-drawn-pen" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/cloud-drawn-pen.svg</code> · 176×106</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/cloud-drawn-pencil.svg" alt="banners/cloud-drawn-pencil" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/cloud-drawn-pencil.svg</code> · 176×106</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/box-drawn-pen.svg" alt="banners/box-drawn-pen" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/box-drawn-pen.svg</code> · 174×104</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/box-drawn-pencil.svg" alt="banners/box-drawn-pencil" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/box-drawn-pencil.svg</code> · 174×104</figcaption></figure></div>
 <h2>Connectors</h2><div class="grid">
 <figure class=""><div class="stage"><img src="connectors/tape/washi-yellow-solid-short.svg" alt="connectors/tape/washi-yellow-solid-short" loading="lazy"></div>
 <figcaption><code>/scrapbook/connectors/tape/washi-yellow-solid-short.svg</code> · 140×86</figcaption></figure>
@@ -127,6 +282,8 @@
 <figcaption><code>/scrapbook/arrows/pen-block-curved-empty.svg</code> · 150×140</figcaption></figure>
 <figure class=""><div class="stage"><img src="arrows/pen-block-curved-full.svg" alt="arrows/pen-block-curved-full" loading="lazy"></div>
 <figcaption><code>/scrapbook/arrows/pen-block-curved-full.svg</code> · 150×140</figcaption></figure>
+<figure class=""><div class="stage"><img src="arrows/pen-fletched.svg" alt="arrows/pen-fletched" loading="lazy"></div>
+<figcaption><code>/scrapbook/arrows/pen-fletched.svg</code> · 400×44</figcaption></figure>
 <figure class=""><div class="stage"><img src="arrows/pencil-curved.svg" alt="arrows/pencil-curved" loading="lazy"></div>
 <figcaption><code>/scrapbook/arrows/pencil-curved.svg</code> · 205×80</figcaption></figure>
 <figure class=""><div class="stage"><img src="arrows/pencil-curved-dashed.svg" alt="arrows/pencil-curved-dashed" loading="lazy"></div>
@@ -142,7 +299,158 @@
 <figure class=""><div class="stage"><img src="arrows/pencil-block-curved-empty.svg" alt="arrows/pencil-block-curved-empty" loading="lazy"></div>
 <figcaption><code>/scrapbook/arrows/pencil-block-curved-empty.svg</code> · 150×140</figcaption></figure>
 <figure class=""><div class="stage"><img src="arrows/pencil-block-curved-full.svg" alt="arrows/pencil-block-curved-full" loading="lazy"></div>
-<figcaption><code>/scrapbook/arrows/pencil-block-curved-full.svg</code> · 150×140</figcaption></figure></div>
+<figcaption><code>/scrapbook/arrows/pencil-block-curved-full.svg</code> · 150×140</figcaption></figure>
+<figure class=""><div class="stage"><img src="arrows/pencil-fletched.svg" alt="arrows/pencil-fletched" loading="lazy"></div>
+<figcaption><code>/scrapbook/arrows/pencil-fletched.svg</code> · 400×44</figcaption></figure></div>
+<h2>Doodles</h2><div class="grid">
+<figure class=""><div class="stage"><img src="doodles/playing-card-ace-of-diamonds-pen.svg" alt="doodles/playing-card-ace-of-diamonds-pen" loading="lazy"></div>
+<figcaption><code>/scrapbook/doodles/playing-card-ace-of-diamonds-pen.svg</code> · 116×156</figcaption></figure>
+<figure class=""><div class="stage"><img src="doodles/playing-card-ace-of-diamonds-pencil.svg" alt="doodles/playing-card-ace-of-diamonds-pencil" loading="lazy"></div>
+<figcaption><code>/scrapbook/doodles/playing-card-ace-of-diamonds-pencil.svg</code> · 116×156</figcaption></figure>
+<figure class=""><div class="stage"><img src="doodles/quarter-note-pen.svg" alt="doodles/quarter-note-pen" loading="lazy"></div>
+<figcaption><code>/scrapbook/doodles/quarter-note-pen.svg</code> · 30×60</figcaption></figure>
+<figure class=""><div class="stage"><img src="doodles/quarter-note-pencil.svg" alt="doodles/quarter-note-pencil" loading="lazy"></div>
+<figcaption><code>/scrapbook/doodles/quarter-note-pencil.svg</code> · 30×60</figcaption></figure></div>
+<h2>Letter circles</h2><div class="grid">
+<figure class=""><div class="stage"><img src="banners/letter-circle-pen-0.svg" alt="banners/letter-circle-pen-0" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-circle-pen-0.svg</code> · 58×58</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-circle-pen-1.svg" alt="banners/letter-circle-pen-1" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-circle-pen-1.svg</code> · 58×58</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-circle-pen-2.svg" alt="banners/letter-circle-pen-2" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-circle-pen-2.svg</code> · 58×58</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-circle-pen-3.svg" alt="banners/letter-circle-pen-3" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-circle-pen-3.svg</code> · 58×58</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pen-12.svg" alt="banners/letter-link-pen-12" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pen-12.svg</code> · 22×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pen-16.svg" alt="banners/letter-link-pen-16" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pen-16.svg</code> · 26×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pen-20.svg" alt="banners/letter-link-pen-20" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pen-20.svg</code> · 30×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pen-25.svg" alt="banners/letter-link-pen-25" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pen-25.svg</code> · 35×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pen-32.svg" alt="banners/letter-link-pen-32" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pen-32.svg</code> · 42×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pen-40.svg" alt="banners/letter-link-pen-40" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pen-40.svg</code> · 50×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pen-50.svg" alt="banners/letter-link-pen-50" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pen-50.svg</code> · 60×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pen-63.svg" alt="banners/letter-link-pen-63" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pen-63.svg</code> · 73×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pen-80.svg" alt="banners/letter-link-pen-80" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pen-80.svg</code> · 90×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pen-100.svg" alt="banners/letter-link-pen-100" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pen-100.svg</code> · 110×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pen-125.svg" alt="banners/letter-link-pen-125" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pen-125.svg</code> · 135×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pen-160.svg" alt="banners/letter-link-pen-160" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pen-160.svg</code> · 170×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pen-200.svg" alt="banners/letter-link-pen-200" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pen-200.svg</code> · 210×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pen-250.svg" alt="banners/letter-link-pen-250" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pen-250.svg</code> · 260×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pen-320.svg" alt="banners/letter-link-pen-320" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pen-320.svg</code> · 330×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-circle-pencil-0.svg" alt="banners/letter-circle-pencil-0" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-circle-pencil-0.svg</code> · 58×58</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-circle-pencil-1.svg" alt="banners/letter-circle-pencil-1" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-circle-pencil-1.svg</code> · 58×58</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-circle-pencil-2.svg" alt="banners/letter-circle-pencil-2" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-circle-pencil-2.svg</code> · 58×58</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-circle-pencil-3.svg" alt="banners/letter-circle-pencil-3" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-circle-pencil-3.svg</code> · 58×58</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pencil-12.svg" alt="banners/letter-link-pencil-12" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pencil-12.svg</code> · 22×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pencil-16.svg" alt="banners/letter-link-pencil-16" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pencil-16.svg</code> · 26×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pencil-20.svg" alt="banners/letter-link-pencil-20" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pencil-20.svg</code> · 30×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pencil-25.svg" alt="banners/letter-link-pencil-25" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pencil-25.svg</code> · 35×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pencil-32.svg" alt="banners/letter-link-pencil-32" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pencil-32.svg</code> · 42×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pencil-40.svg" alt="banners/letter-link-pencil-40" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pencil-40.svg</code> · 50×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pencil-50.svg" alt="banners/letter-link-pencil-50" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pencil-50.svg</code> · 60×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pencil-63.svg" alt="banners/letter-link-pencil-63" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pencil-63.svg</code> · 73×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pencil-80.svg" alt="banners/letter-link-pencil-80" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pencil-80.svg</code> · 90×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pencil-100.svg" alt="banners/letter-link-pencil-100" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pencil-100.svg</code> · 110×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pencil-125.svg" alt="banners/letter-link-pencil-125" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pencil-125.svg</code> · 135×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pencil-160.svg" alt="banners/letter-link-pencil-160" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pencil-160.svg</code> · 170×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pencil-200.svg" alt="banners/letter-link-pencil-200" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pencil-200.svg</code> · 210×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pencil-250.svg" alt="banners/letter-link-pencil-250" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pencil-250.svg</code> · 260×10</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/letter-link-pencil-320.svg" alt="banners/letter-link-pencil-320" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/letter-link-pencil-320.svg</code> · 330×10</figcaption></figure></div>
+<h2>Letter bunting</h2><div class="grid">
+<figure class="wide"><div class="stage"><img src="banners/bunting-string-pen.svg" alt="banners/bunting-string-pen" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bunting-string-pen.svg</code> · 716×71</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/bunting-flag-pen-yellow.svg" alt="banners/bunting-flag-pen-yellow" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bunting-flag-pen-yellow.svg</code> · 56×105.28</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/bunting-flag-pen-pink.svg" alt="banners/bunting-flag-pen-pink" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bunting-flag-pen-pink.svg</code> · 56×105.28</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/bunting-flag-pen-blue.svg" alt="banners/bunting-flag-pen-blue" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bunting-flag-pen-blue.svg</code> · 56×105.28</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/bunting-flag-pen-mint.svg" alt="banners/bunting-flag-pen-mint" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bunting-flag-pen-mint.svg</code> · 56×105.28</figcaption></figure>
+<figure class="wide"><div class="stage"><img src="banners/bunting-string-pencil.svg" alt="banners/bunting-string-pencil" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bunting-string-pencil.svg</code> · 716×71</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/bunting-flag-pencil-yellow.svg" alt="banners/bunting-flag-pencil-yellow" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bunting-flag-pencil-yellow.svg</code> · 56×105.28</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/bunting-flag-pencil-pink.svg" alt="banners/bunting-flag-pencil-pink" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bunting-flag-pencil-pink.svg</code> · 56×105.28</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/bunting-flag-pencil-blue.svg" alt="banners/bunting-flag-pencil-blue" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bunting-flag-pencil-blue.svg</code> · 56×105.28</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/bunting-flag-pencil-mint.svg" alt="banners/bunting-flag-pencil-mint" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bunting-flag-pencil-mint.svg</code> · 56×105.28</figcaption></figure></div>
+<h2>Corner brackets</h2><div class="grid">
+<figure class=""><div class="stage"><img src="borders/corner-bracket-pen-0.svg" alt="borders/corner-bracket-pen-0" loading="lazy"></div>
+<figcaption><code>/scrapbook/borders/corner-bracket-pen-0.svg</code> · 65.78×65.78</figcaption></figure>
+<figure class=""><div class="stage"><img src="borders/corner-bracket-pen-1.svg" alt="borders/corner-bracket-pen-1" loading="lazy"></div>
+<figcaption><code>/scrapbook/borders/corner-bracket-pen-1.svg</code> · 65.78×65.78</figcaption></figure>
+<figure class=""><div class="stage"><img src="borders/corner-bracket-pencil-0.svg" alt="borders/corner-bracket-pencil-0" loading="lazy"></div>
+<figcaption><code>/scrapbook/borders/corner-bracket-pencil-0.svg</code> · 65.78×65.78</figcaption></figure>
+<figure class=""><div class="stage"><img src="borders/corner-bracket-pencil-1.svg" alt="borders/corner-bracket-pencil-1" loading="lazy"></div>
+<figcaption><code>/scrapbook/borders/corner-bracket-pencil-1.svg</code> · 65.78×65.78</figcaption></figure></div>
+<h2>Bubbles</h2><div class="grid">
+<figure class=""><div class="stage"><img src="banners/bubble-pen-empty-0.svg" alt="banners/bubble-pen-empty-0" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bubble-pen-empty-0.svg</code> · 24×24</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/bubble-pen-empty-1.svg" alt="banners/bubble-pen-empty-1" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bubble-pen-empty-1.svg</code> · 24×24</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/bubble-pen-empty-2.svg" alt="banners/bubble-pen-empty-2" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bubble-pen-empty-2.svg</code> · 24×24</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/bubble-pen-empty-3.svg" alt="banners/bubble-pen-empty-3" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bubble-pen-empty-3.svg</code> · 24×24</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/bubble-pen-filled-0.svg" alt="banners/bubble-pen-filled-0" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bubble-pen-filled-0.svg</code> · 24×24</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/bubble-pen-filled-1.svg" alt="banners/bubble-pen-filled-1" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bubble-pen-filled-1.svg</code> · 24×24</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/bubble-pen-filled-2.svg" alt="banners/bubble-pen-filled-2" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bubble-pen-filled-2.svg</code> · 24×24</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/bubble-pen-filled-3.svg" alt="banners/bubble-pen-filled-3" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bubble-pen-filled-3.svg</code> · 24×24</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/bubble-pencil-empty-0.svg" alt="banners/bubble-pencil-empty-0" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bubble-pencil-empty-0.svg</code> · 24×24</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/bubble-pencil-empty-1.svg" alt="banners/bubble-pencil-empty-1" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bubble-pencil-empty-1.svg</code> · 24×24</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/bubble-pencil-empty-2.svg" alt="banners/bubble-pencil-empty-2" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bubble-pencil-empty-2.svg</code> · 24×24</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/bubble-pencil-empty-3.svg" alt="banners/bubble-pencil-empty-3" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bubble-pencil-empty-3.svg</code> · 24×24</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/bubble-pencil-filled-0.svg" alt="banners/bubble-pencil-filled-0" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bubble-pencil-filled-0.svg</code> · 24×24</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/bubble-pencil-filled-1.svg" alt="banners/bubble-pencil-filled-1" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bubble-pencil-filled-1.svg</code> · 24×24</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/bubble-pencil-filled-2.svg" alt="banners/bubble-pencil-filled-2" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bubble-pencil-filled-2.svg</code> · 24×24</figcaption></figure>
+<figure class=""><div class="stage"><img src="banners/bubble-pencil-filled-3.svg" alt="banners/bubble-pencil-filled-3" loading="lazy"></div>
+<figcaption><code>/scrapbook/banners/bubble-pencil-filled-3.svg</code> · 24×24</figcaption></figure></div>
 <h2>Dividers</h2><div class="grid">
 <figure class=""><div class="stage"><img src="dividers/pen-wave.svg" alt="dividers/pen-wave" loading="lazy"></div>
 <figcaption><code>/scrapbook/dividers/pen-wave.svg</code> · 320×40</figcaption></figure>

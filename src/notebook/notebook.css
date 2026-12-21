@@ -13,7 +13,7 @@
   background: var(--color-background) url(/scrapbook/backgrounds/paper.svg);
   color: var(--color-ink);
   color-scheme: light;
-  font-family: Inter, system-ui, sans-serif;
+  font-family: var(--font-text);
 }
 /* Highlighted text turns grey on a soft warm highlight (index.css turns it white for the old site). */
 .notebook ::selection {
@@ -171,8 +171,8 @@
   padding: 0;
   border: 0;
   background: var(--tab-color);
-  color: var(--color-dark-ink);
-  font: 400 var(--layout-tab-font-size) Inter, system-ui, sans-serif;
+  color: var(--color-tab-text);
+  font: var(--font-weight-regular) var(--layout-tab-font-size) var(--font-sans);
   cursor: pointer;
   box-shadow: 0 2px 4px rgba(var(--notebook-shadow-rgb), 0.18);
   container-type: size; /* lets the label size itself against the tab */
@@ -191,6 +191,16 @@
   border-radius: var(--layout-tab-radius) 0 0 var(--layout-tab-radius);
 }
 .notebook-tab-back span { transform: rotate(180deg); }
+/* Inside the front cover the face is bigger than its page (the board shows around
+   it), so measure from the endpaper instead: tuck onto its left edge like any tab, and take
+   top and height as shares of the page so the tab matches the tabs on paper sheets. */
+.notebook-face-inside-cover > .notebook-tab-back {
+  --page-height-share: calc(var(--page-height-units) / (var(--page-height-units) + 2 * var(--cover-overhang-units)));
+  --page-top-share: calc(var(--cover-overhang-units) / (var(--page-height-units) + 2 * var(--cover-overhang-units)));
+  top: calc(100% * var(--page-top-share) + (var(--layout-tab-first-top) + var(--tab-slot) * var(--layout-tab-slot-step)) * var(--page-height-share));
+  height: calc(var(--layout-tab-height) * var(--page-height-share));
+  right: calc(100% * var(--page-width-units) / (var(--page-width-units) + var(--cover-overhang-units)) - var(--layout-tab-tuck));
+}
 
 .notebook-tab-front {
   left: calc(100% - var(--layout-tab-tuck));
