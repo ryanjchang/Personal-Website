@@ -45,6 +45,11 @@
     var(--paper-noise),
     linear-gradient(to bottom, var(--color-cover-sky) 0 71%, var(--color-cover-ochre) 71% 76.5%, var(--color-cover-green) 76.5% 100%);
 }
+/* The grain tile is sized to the page (a share of its width), so it shrinks with the book.
+   After the backgrounds above, whose shorthand would reset it. */
+.page-lined, .page-plain, .page-inside, .page-cover, .page-backcover {
+  background-size: calc(var(--paper-noise-tile-size-units) / var(--page-width-units) * 100%) auto, auto;
+}
 
 .page-item {
   position: absolute;
@@ -227,7 +232,7 @@ a.page-photo * { pointer-events: none; }
   align-items: center;
   justify-content: center;
   font: var(--font-weight-extra-bold) calc(var(--strip-note-font-size) * var(--page-unit)) / 1 var(--font-text);
-  color: var(--color-arrow-note-ink); /* the arrow notes' navy, shared by both */
+  color: var(--color-strip-note-ink);
   white-space: nowrap;
 }
 
@@ -292,6 +297,7 @@ a.page-photo * { pointer-events: none; }
   transform: rotateY(180deg);
   overflow: hidden;
   background: var(--paper-noise), var(--color-text-box);
+  background-size: calc(var(--paper-noise-tile-size-units) * var(--page-unit)) auto, auto;
   color: var(--color-text-box-heading);
   cursor: default;
 }
@@ -450,6 +456,7 @@ a.page-photo * { pointer-events: none; }
   padding: calc(var(--page-text-box-padding) * var(--page-unit));
   overflow: hidden;
   background: var(--paper-noise), var(--color-text-box);
+  background-size: calc(var(--paper-noise-tile-size-units) * var(--page-unit)) auto, auto;
   box-shadow: 0 calc(var(--page-text-box-shadow-offset-y) * var(--page-unit)) calc(var(--page-text-box-shadow-blur) * var(--page-unit)) rgba(var(--notebook-shadow-rgb), 0.22);
 }
 .page-text-box-rounded { border-radius: calc(var(--page-rounded-text-box-radius) * var(--page-unit)); }

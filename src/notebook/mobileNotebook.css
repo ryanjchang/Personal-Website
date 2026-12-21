@@ -56,7 +56,7 @@
 
 /* The current page and the page count between the arrows: shown, not editable. */
 .notebook-mobile-pager {
-  font-size: var(--layout-pager-font-size);
+  font-size: var(--layout-mobile-pager-font-size);
   color: var(--color-ink);
 }
 

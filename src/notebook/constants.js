@@ -56,6 +56,9 @@ export const PAPER_NOISE = {
   greenTint: 0.92, // green and blue scaled down so the grain reads warm
   blueTint: 0.8,
   maximumAlpha: 22,
+  // Drawn this many page units wide (the page is PAGE_WIDTH_UNITS wide), so the
+  // grain scales with the page instead of staying a fixed size in CSS pixels.
+  tileSizePageUnits: 256,
 };
 
 // ---------------------------------------------------------------- page turning
@@ -1238,6 +1241,7 @@ export const COLORS = {
   textBoxHoverText: "#000000", // a hoverable table row under the pointer
   bannerText: "#ffffff", // writing on the red and black draping banners
   arrowNoteInk: "#2c3c6b", // navy, like the sticky-note outline (Image-Generation-Guidelines.md)
+  stripNoteInk: "#000000", // the writing on the paper strips (Education: degree, graduation, honors, GPA)
   captionGray: "#8a8278", // side captions beside arrows and timeline photos, and the timeline string
   ticketPaper: "#fbf5e4", // the project tickets' cream card
   ticketName: "#2c3c6b", // a project's name on its ticket stub, in navy ink
@@ -1321,7 +1325,7 @@ export const LAYOUT = {
   bookPerspectiveOrigin: "50% 35%",
   closedShiftDuration: "0.9s", // slow slide once the cover has closed
   pageGap: "20px",
-  pagePaddingTop: "24px",
+  pagePaddingTop: "30px", // room for connectors (paper clips) that stick up above the book
   pagePaddingBottom: "32px",
 
   stageSidePadding: "clamp(48px, 8vw, 110px)",
@@ -1352,22 +1356,27 @@ export const LAYOUT = {
   controlRadius: "6px",
 
   // narrow screens: one page at a time
-  mobilePaddingTop: "16px",
-  mobilePaddingBottom: "20px",
-  mobileSidePadding: "12px",
+  // Every mobile distance is a multiple of this unit: 1px on a normal phone, shrinking
+  // in proportion once the window is shorter than 700px or narrower than 360px (e.g. when
+  // zoomed in), so the controls and the reserved chrome shrink along with the page.
+  mobileChromeUnit: "min(1px, 100dvh / 700, 100vw / 360)",
+  mobilePaddingTop: "calc(16 * var(--layout-mobile-chrome-unit))",
+  mobilePaddingBottom: "calc(20 * var(--layout-mobile-chrome-unit))",
+  mobileSidePadding: "calc(12 * var(--layout-mobile-chrome-unit))",
   mobilePageMaxWidth: "520px",
-  mobileVerticalChrome: "160px", // padding + menu row + turn buttons, so a page never runs taller than the screen
-  mobileControlsGap: "8px",
-  mobileArrowWidth: "28px",
-  mobileArrowHeight: "48px",
+  mobileVerticalChrome: "calc(160 * var(--layout-mobile-chrome-unit))", // padding + menu row + turn buttons, so a page never runs taller than the screen
+  mobileControlsGap: "calc(8 * var(--layout-mobile-chrome-unit))",
+  mobileArrowWidth: "calc(28 * var(--layout-mobile-chrome-unit))",
+  mobileArrowHeight: "calc(48 * var(--layout-mobile-chrome-unit))",
+  mobilePagerFontSize: "calc(15 * var(--layout-mobile-chrome-unit))",
   mobilePageTurnDuration: "260ms",
   mobilePageSlideDistance: "24%",
-  mobileMenuButtonSize: "40px",
-  mobileMenuIconSize: "24px",
-  mobileMenuListWidth: "180px",
-  mobileMenuListOffset: "6px", // gap between the button and the dropdown
-  mobileMenuItemPadding: "12px 16px",
-  mobileMenuFontSize: "16px",
+  mobileMenuButtonSize: "calc(40 * var(--layout-mobile-chrome-unit))",
+  mobileMenuIconSize: "calc(24 * var(--layout-mobile-chrome-unit))",
+  mobileMenuListWidth: "calc(180 * var(--layout-mobile-chrome-unit))",
+  mobileMenuListOffset: "calc(6 * var(--layout-mobile-chrome-unit))", // gap between the button and the dropdown
+  mobileMenuItemPadding: "calc(12 * var(--layout-mobile-chrome-unit)) calc(16 * var(--layout-mobile-chrome-unit))",
+  mobileMenuFontSize: "calc(16 * var(--layout-mobile-chrome-unit))",
   mobileMenuZIndex: "20", // above everything on the page, enlarged photos included
   contactLetterZIndex: "1000", // above every sheet, even one mid-turn (MOVING_SHEET_Z_INDEX_BASE and up)
   contactLetterOpenDuration: "350ms",
@@ -1499,6 +1508,7 @@ export const NOTEBOOK_CSS_VARIABLES = {
   "--cover-overhang-units": COVER_OVERHANG_UNITS,
   "--doodle-gray-filter": DOODLE_GRAY_FILTER,
   "--sticky-background-size": STICKY_BACKGROUND_SIZE,
+  "--paper-noise-tile-size-units": PAPER_NOISE.tileSizePageUnits,
   "--sticky-background-position": STICKY_BACKGROUND_POSITION,
   "--flip-photo-grown-padding": FLIP_PHOTO.grownPaddingUnits,
   "--flip-photo-grown-width": FLIP_PHOTO.grownWidthUnits,

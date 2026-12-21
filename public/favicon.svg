@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The notebook's front cover (colours from COLORS in src/notebook/constants.js), tilted like a book on a desk. -->
+  <defs>
+    <clipPath id="cover-shape">
+      <rect x="11.5" y="4" width="41" height="56" rx="2.5" />
+    </clipPath>
+  </defs>
+  <g transform="rotate(-10 32 32)">
+    <!-- contact shadow -->
+    <rect x="12.5" y="5.5" width="41" height="56" rx="2.5" fill="#000" opacity="0.2" />
+    <g clip-path="url(#cover-shape)">
+      <!-- bands: title band 0–15%, sky to 71%, ochre to 76.5%, green to the bottom -->
+      <rect x="11.5" y="4" width="41" height="8.4" fill="#eee8d9" />
+      <rect x="11.5" y="12.4" width="41" height="31.36" fill="#a3adae" />
+      <rect x="11.5" y="43.76" width="41" height="3.08" fill="#c6b37c" />
+      <rect x="11.5" y="46.84" width="41" height="13.16" fill="#879b87" />
+      <!-- spine: the board edge on the left -->
+      <rect x="11.5" y="4" width="3.5" height="56" fill="#56605b" />
+    </g>
+  </g>
+</svg>
