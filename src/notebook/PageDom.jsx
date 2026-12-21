@@ -18,12 +18,27 @@ import {
   DEFAULT_PATH_STROKE_WIDTH_UNITS,
   TAPE_HEIGHT_UNITS,
   TEXT_LINE_HEIGHT,
+  TICKET,
   COLORS,
 } from "./constants";
 import { paperNoiseUrl } from "./paperNoise";
+import { insetBox } from "./ticketShape";
 
 // Renders one page as DOM. Sizes use --page-unit (one page unit), defined in
 // page.css from the page's container width, so the page scales to any size.
+
+/**
+ * A picture's optional hover caption (HOVER_CAPTION in constants.js): a handwritten label over the middle
+ * of the picture, shown by page.css while its photo is hovered or focused at rest. Nothing when empty.
+ * aria-hidden: the photo's own label or alt text already carries it for screen readers.
+ */
+function HoverCaption({ text }) {
+  if (!text) return null;
+  return <span className="page-hover-caption" aria-hidden="true">{text}</span>;
+}
+
+/** The class that lets a photo show (and lift for) its hover caption, or "" when it has none. */
+const hoverCaptionClass = (item) => (item.hoverCaption ? " page-item-has-hover-caption" : "");
 
 // A paper band hanging in a U across the whole page, its text written along the curve.
 // One SVG in the file's own units: its viewBox is cropped to x = 0…fileLength (the page
@@ -100,6 +115,75 @@ function CurvedBannerItem({ item, positionStyle }) {
         </textPath>
       </text>
     </svg>
+  );
+}
+
+/**
+ * A project ticket (TICKET) with its stub torn off: both cream pieces with their dotted borders,
+ * and the stub's writing. The screenshot is a separate flip photo laid over the ticket's photo box
+ * (see projectTickets in notebookPages.js), so it opens like the other photos.
+ * Drawn in page units: the SVG's viewBox is the slot (geometry.width × geometry.height).
+ */
+function TicketItem({ item }) {
+  const filterIdBase = useId().replace(/[^a-zA-Z0-9_-]/g, ""); // url(#…) needs a plain id
+  const shadowId = `${filterIdBase}-shadow`;
+  const grainId = `${filterIdBase}-grain`;
+  const { geometry, stubTilt, stubNudge, colorName } = item;
+  const { shadow } = TICKET;
+  const borderColor = COLORS[TICKET.colors[colorName].border];
+  const printColor = COLORS[TICKET.colors[colorName].print];
+  const stubCenterX = geometry.stubBox.x + geometry.stubBox.width / 2;
+  const stubCenterY = geometry.stubBox.y + geometry.stubBox.height / 2;
+  const dottedBorder = (box) => {
+    const border = insetBox(box, TICKET.borderInsetUnits);
+    return <rect x={border.x} y={border.y} width={border.width} height={border.height} fill="none" stroke={borderColor} strokeWidth={TICKET.borderStrokeUnits} strokeDasharray={TICKET.borderDash} />;
+  };
+  const piece = (path, box) => (
+    <>
+      <path d={path} fill={COLORS.ticketPaper} filter={`url(#${shadowId})`} />
+      <path d={path} fill="#000" filter={`url(#${grainId})`} opacity={TICKET.grainOpacity} />
+      {dottedBorder(box)}
+    </>
+  );
+  const labelBox = insetBox(geometry.stubBox, TICKET.stubPaddingUnits);
+  return (
+    <div className="page-item page-ticket" style={{ "--item-x": item.x, "--item-y": item.y, "--item-width": geometry.width, "--item-height": geometry.height, "--item-rotation": item.rotation || 0 }}>
+      <svg className="page-ticket-paper" viewBox={`0 0 ${geometry.width} ${geometry.height}`} aria-hidden="true">
+        <defs>
+          <filter id={shadowId} x="-10%" y="-10%" width="125%" height="130%">
+            <feDropShadow dx={shadow.offsetXUnits} dy={shadow.offsetYUnits} stdDeviation={shadow.blurUnits} floodColor={COLORS.ink} floodOpacity={shadow.opacity} />
+          </filter>
+          <filter id={grainId} x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise" />
+            <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.12 0" result="speckle" />
+            <feComposite in="speckle" in2="SourceGraphic" operator="in" />
+          </filter>
+        </defs>
+        {piece(geometry.mainPath, geometry.mainBox)}
+        <g transform={`translate(${stubNudge.x} ${stubNudge.y}) rotate(${stubTilt} ${stubCenterX} ${stubCenterY})`}>{piece(geometry.stubPath, geometry.stubBox)}</g>
+      </svg>
+      <div
+        className="page-ticket-stub-label"
+        style={{
+          "--label-x": labelBox.x,
+          "--label-y": labelBox.y,
+          "--label-width": labelBox.width,
+          "--label-height": labelBox.height,
+          "--label-shift-x": stubNudge.x,
+          "--label-shift-y": stubNudge.y,
+          "--label-rotation": stubTilt,
+          "--ticket-print-color": printColor,
+          "--ticket-name-color": COLORS.ticketName,
+          "--ticket-name-font-size": TICKET.nameFontSizeUnits,
+          "--ticket-print-font-size": TICKET.smallPrintFontSizeUnits,
+          "--ticket-print-letter-spacing": TICKET.smallPrintLetterSpacingUnits,
+        }}
+      >
+        <span className="page-ticket-print" aria-hidden="true">{TICKET.stubLabel}</span>
+        <span className="page-ticket-name">{item.name}</span>
+        <span className="page-ticket-print" aria-hidden="true">{TICKET.numberLabel(item.number)}</span>
+      </div>
+    </div>
   );
 }
 
@@ -284,18 +368,19 @@ function PageItem({ item }) {
       const photoContent = (
         <>
           {item.src ? (
-            <img src={item.src} alt={item.caption || ""} draggable={false} style={imageHeightStyle} />
+            <img src={item.src} alt={item.caption || item.hoverCaption || ""} draggable={false} style={imageHeightStyle} />
           ) : (
             // No image yet: a grey placeholder the same size the photo will be.
             <div className="page-photo-placeholder" style={imageHeightStyle}>{item.placeholderLabel || "photo"}</div>
           )}
           {item.caption && <figcaption>{item.caption}</figcaption>}
+          <HoverCaption text={item.hoverCaption} />
         </>
       );
       return item.href ? (
-        <a className="page-item page-photo" style={positionStyle} href={item.href} target="_blank" rel="noreferrer" draggable={false}>{photoContent}</a>
+        <a className={`page-item page-photo${hoverCaptionClass(item)}`} style={positionStyle} href={item.href} target="_blank" rel="noreferrer" draggable={false}>{photoContent}</a>
       ) : (
-        <figure className="page-item page-photo" style={positionStyle}>{photoContent}</figure>
+        <figure className={`page-item page-photo${hoverCaptionClass(item)}`} style={positionStyle}>{photoContent}</figure>
       );
     }
     case "tape":
@@ -373,6 +458,8 @@ function PageItem({ item }) {
       return <DrapeBannerItem item={item} />;
     case "arrowNote":
       return <ArrowNoteItem item={item} positionStyle={positionStyle} />;
+    case "ticket":
+      return <TicketItem item={item} />;
     case "path":
       // Free-form line (e.g. a curvy timeline), in page units.
       return (
@@ -564,7 +651,7 @@ function FlipPhoto({ item, stage, onOpen, onClose }) {
   };
   return (
     <div
-      className={`page-item page-flip-photo page-flip-photo-${stage}${isFramed ? "" : " page-flip-photo-frameless"}${item.collageSlot ? " page-flip-photo-collage" : ""}${isSticky ? " page-flip-photo-sticky" : ""}`}
+      className={`page-item page-flip-photo page-flip-photo-${stage}${isFramed ? "" : " page-flip-photo-frameless"}${item.collageSlot ? " page-flip-photo-collage" : ""}${isSticky ? " page-flip-photo-sticky" : ""}${item.isOnTicket ? " page-flip-photo-on-ticket" : ""}${hoverCaptionClass(item)}`}
       style={style}
       role="button"
       tabIndex={0}
@@ -591,6 +678,7 @@ function FlipPhoto({ item, stage, onOpen, onClose }) {
         </div>
       </div>
       {item.connector && <Connector connector={item.connector} source={item.connector.frontSource || item.connector.source} />}
+      <HoverCaption text={item.hoverCaption} />
     </div>
   );
 }
@@ -686,11 +774,11 @@ function ExpandablePhoto({ item, stage, onOpen, onClose }) {
       activate(true);
     }
   };
-  const label = item.caption || "Photo";
+  const label = item.caption || item.hoverCaption || "Photo";
   const imageHeightStyle = { height: `calc(${item.height} * var(--page-unit))` };
   return (
     <figure
-      className={`page-item page-photo page-photo-expandable page-photo-expandable-${stage}`}
+      className={`page-item page-photo page-photo-expandable page-photo-expandable-${stage}${hoverCaptionClass(item)}`}
       style={style}
       role="button"
       tabIndex={0}
@@ -700,11 +788,12 @@ function ExpandablePhoto({ item, stage, onOpen, onClose }) {
       onKeyDown={handleKeyDown}
     >
       {item.src ? (
-        <img src={item.src} alt={item.caption || ""} draggable={false} style={imageHeightStyle} />
+        <img src={item.src} alt={item.caption || item.hoverCaption || ""} draggable={false} style={imageHeightStyle} />
       ) : (
         // No image yet: a grey placeholder the same size the photo will be.
         <div className="page-photo-placeholder" style={imageHeightStyle}>{item.placeholderLabel || "photo"}</div>
       )}
+      <HoverCaption text={item.hoverCaption} />
     </figure>
   );
 }

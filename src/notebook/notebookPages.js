@@ -8,7 +8,8 @@
 // cover aren't numbered.
 // Coordinates are page units on a PAGE_WIDTH_UNITS × PAGE_HEIGHT_UNITS page.
 
-import { ACTIVITIES, CLOUD_LABEL, PLAYING_CARD, QUARTER_NOTE, COLORS, LETTER_CIRCLES, FLAG_ARROW, FRONT_COVER_PAGE_NUMBER, HEADING_BANNER, NAMEPLATE, POLE_FLAG, SIDE_FLAG, HANGING_FLAG, PAGE_WIDTH_UNITS, PROJECTS, CONNECTOR_PLACEMENT, CONNECTOR_SOURCES, PAGE_LAYOUT_UNITS, COURSEWORK, COURSEWORK_PREVIEW, CURVED_ARROW_SOURCE, EDUCATION_BANNERS, RIBBON_BANNER, SCROLL_BANNER, EDUCATION, IF_FOUND_NOTE_TEXT, PROFILE_PHOTO_SOURCE, SKILL_GROUPS, SOCIAL_LINKS, TAPE_WIDTH_UNITS, TEXT_LINE_HEIGHT, TODO_LIST, WORK_CARD_BORDER, WORK_CARD_GROWN_HEIGHT_UNITS, WORK_EXPERIENCE, LETTER_BUNTING, BUBBLE_TITLE, CORNER_BRACKET, WORK_TITLE, WORK_INTRO_TEXT, VINE_DIVIDER_SOURCE, PROJECTS_TITLE, MORE_PROJECTS_NOTE_TEXT, MORE_TO_COME_NOTE_TEXT, HOBBIES } from "./constants";
+import { ACTIVITIES, CLOUD_LABEL, PLAYING_CARD, QUARTER_NOTE, COLORS, LETTER_CIRCLES, FLAG_ARROW, TITLE_CHARACTER_WIDTH_EM, FRONT_COVER_PAGE_NUMBER, HEADING_BANNER, NAMEPLATE, POLE_FLAG, SIDE_FLAG, HANGING_FLAG, PAGE_WIDTH_UNITS, PROJECTS, CONNECTOR_PLACEMENT, CONNECTOR_SOURCES, PAGE_LAYOUT_UNITS, COURSEWORK, COURSEWORK_PREVIEW, CURVED_ARROW_SOURCE, EDUCATION_BANNERS, RIBBON_BANNER, SCROLL_BANNER, EDUCATION, IF_FOUND_NOTE_TEXT, PROFILE_PHOTO_SOURCE, PROFILE_PHOTO_HOVER_CAPTION, SKILL_GROUPS, SOCIAL_LINKS, TAPE_WIDTH_UNITS, TEXT_LINE_HEIGHT, TODO_LIST, WORK_CARD_BORDER, WORK_CARD_GROWN_HEIGHT_UNITS, WORK_EXPERIENCE, LETTER_BUNTING, BUBBLE_TITLE, CORNER_BRACKET, WORK_TITLE, WORK_INTRO_TEXT, VINE_DIVIDER_SOURCE, PROJECTS_TITLE, MORE_PROJECTS_NOTE_TEXT, MORE_TO_COME_NOTE_TEXT, HOBBIES, TICKET } from "./constants";
+import { ticketGeometry, stubNudge } from "./ticketShape";
 
 
 /** A line through the points that leaves each one downward and enters the next from above. */
@@ -127,7 +128,7 @@ function photoTimeline(activities, { top = 34, rowStep = 120, leftX = 40, rightX
       const arrowX = isLeft ? photoX + photoWidth + arrowGap : photoX - arrowGap - arrowWidth;
       const captionX = isLeft ? arrowX + arrowWidth + 4 : arrowX - 4 - captionWidth;
       return [
-        { type: "flipPhoto", src: activity.photoSource, photoFit: activity.photoFit, photoBackground: activity.photoBackground, label: activity.caption, back: flipCardBack(activity), grownHeightUnits, isFramed, connector: connectorFor(activity.connector, photoWidth), border: borderFor(activity.border, photoWidth), x: photoX, y: photoY, width: photoWidth, height: imageHeight, rotation: tilts[index % tilts.length] },
+        { type: "flipPhoto", src: activity.photoSource, photoFit: activity.photoFit, photoBackground: activity.photoBackground, label: activity.caption, hoverCaption: activity.hoverCaption, back: flipCardBack(activity), grownHeightUnits, isFramed, connector: connectorFor(activity.connector, photoWidth), border: borderFor(activity.border, photoWidth), x: photoX, y: photoY, width: photoWidth, height: imageHeight, rotation: tilts[index % tilts.length] },
         { type: "doodle", src: CURVED_ARROW_SOURCE, x: arrowX, y: centerY - 22, width: arrowWidth, rotation: isLeft ? -8 : 8, mirrored: isLeft, gray: true },
         { type: "text", text: activity.caption, x: captionX, y: centerY - captionFontSize / 2, width: captionWidth, fontSize: captionFontSize, font: captionFont, color: COLORS.captionGray, align: isLeft ? "left" : "right" },
       ];
@@ -136,79 +137,94 @@ function photoTimeline(activities, { top = 34, rowStep = 120, leftX = 40, rightX
 }
 
 /**
- * Project photo slots per page, top to bottom. A slot is the centre of a photo,
- * the long side of its image and a tilt; the image decides whether that long
- * side runs across (landscape) or down (portrait). Photos zigzag left and
- * right, just overlapping at the corners, and each one's title sits in the
- * empty column beside it with an arrow pointing at the photo.
- * captionSide: where the title goes; captionX overrides its column's left edge, captionWidth its width.
+ * Where each project's ticket goes, per page, top to bottom, by project id. Page units: x, y is the
+ * slot's top-left corner (before its tilt). length runs along the ticket and height across it;
+ * stubLength is the torn-off stub's share of length. orientation: which end the stub is at
+ * ("stubLeft" | "stubRight" across the page, "stubTop" | "stubBottom" down it; see ticketShape.js).
+ * Pages 7 and 9: three tickets across, stubs alternating sides. Page 8: two tall tickets, for
+ * the narrowest screenshots (so less of their box is background). Page 10: two across.
  */
-const COLLAGE_SLOTS = {
-  // below the PROJECTS bunting, whose flags reach down to about y 140
+const TICKET_LAYOUT = {
+  // under the PROJECTS bunting, whose flags reach down to about y 140
   7: [
-    { centerX: 125, centerY: 215, longSide: 170, rotation: -3, captionSide: "right" },
-    { centerX: 275, centerY: 320, longSide: 170, rotation: 2.5, captionSide: "left" },
-    { centerX: 125, centerY: 425, longSide: 170, rotation: -2, captionSide: "right" },
+    { projectId: "nu-meal-exchange", x: 20, y: 150, length: 360, height: 106, stubLength: 106, orientation: "stubLeft", rotation: -1.2 },
+    { projectId: "flow-board", x: 20, y: 268, length: 360, height: 106, stubLength: 106, orientation: "stubRight", rotation: 0.8 },
+    { projectId: "healthy-huskies", x: 20, y: 386, length: 360, height: 106, stubLength: 106, orientation: "stubLeft", rotation: -0.6 },
   ],
   8: [
-    { centerX: 135, centerY: 125, longSide: 190, rotation: -3, captionSide: "right" },
-    { centerX: 270, centerY: 240, longSide: 190, rotation: 2.5, captionSide: "left" },
-    { centerX: 135, centerY: 350, longSide: 190, rotation: -2, captionSide: "right" },
+    { projectId: "ecovision", x: 35, y: 40, length: 330, height: 150, stubLength: 130, orientation: "stubBottom", rotation: 1.2 },
+    { projectId: "lstm-stock-predictor", x: 215, y: 75, length: 300, height: 150, stubLength: 130, orientation: "stubTop", rotation: -1 },
   ],
-  // mirrored from page 8, so "CookYourBooks" (one long word) gets the wider left column
+  // no bunting here, so the tickets are taller
   9: [
-    { centerX: 280, centerY: 125, longSide: 180, rotation: 3, captionSide: "left", captionWidth: 136 },
-    { centerX: 130, centerY: 240, longSide: 180, rotation: -2.5, captionSide: "right" },
-    { centerX: 280, centerY: 350, longSide: 180, rotation: 2, captionSide: "left" },
+    { projectId: "jlox-interpreter", x: 20, y: 40, length: 360, height: 130, stubLength: 120, orientation: "stubLeft", rotation: 1 },
+    { projectId: "fish-fish-game", x: 20, y: 195, length: 360, height: 130, stubLength: 120, orientation: "stubRight", rotation: -0.8 },
+    { projectId: "cook-your-books", x: 20, y: 350, length: 360, height: 130, stubLength: 120, orientation: "stubLeft", rotation: 0.6 },
   ],
-  // the spare page: one large portrait photo, with a note under it
+  // two across, like page 9's, leaving room for the "Working on more!" note underneath
   10: [
-    { centerX: 235, centerY: 200, longSide: 250, rotation: 3, captionSide: "left", captionX: 22 }, // portrait EcoVision
+    { projectId: "cs50", x: 20, y: 40, length: 360, height: 130, stubLength: 120, orientation: "stubRight", rotation: -0.8 },
+    { projectId: "cs50-ai", x: 20, y: 195, length: 360, height: 130, stubLength: 120, orientation: "stubLeft", rotation: 1 },
   ],
 };
-const COLLAGE_CAPTION = {
-  leftColumnX: 12, // left edge of a caption on the left of the page
-  rightColumnX: 288, // left edge of a caption on the right of the page
-  width: 104,
-  fontSize: 22,
-  arrowWidth: 50,
-  arrowGap: 2, // between a caption and its arrow
-};
+// The tickets in reading order: each one's number (from 1) and colour follow its place here.
+const TICKET_PROJECT_ORDER = Object.values(TICKET_LAYOUT).flat().map((slot) => slot.projectId);
 
-/**
- * A title in grey handwriting beside a photo or sticky, with a curved arrow
- * pointing at it. slot: its centre, captionSide ("left" | "right"), an optional
- * captionX (the caption's left edge; defaults to that side's column) and an
- * optional captionWidth (defaults to COLLAGE_CAPTION.width).
- */
-function captionWithArrow(title, slot) {
-  const isOnRight = slot.captionSide === "right";
-  const captionX = slot.captionX ?? (isOnRight ? COLLAGE_CAPTION.rightColumnX : COLLAGE_CAPTION.leftColumnX);
-  const captionWidth = slot.captionWidth ?? COLLAGE_CAPTION.width;
-  // the arrow sits between the caption and the photo, pointing at the photo
-  const arrowX = isOnRight
-    ? captionX - COLLAGE_CAPTION.arrowGap - COLLAGE_CAPTION.arrowWidth
-    : captionX + captionWidth + COLLAGE_CAPTION.arrowGap;
-  return [
-    { type: "doodle", src: CURVED_ARROW_SOURCE, x: arrowX, y: slot.centerY - 22, width: COLLAGE_CAPTION.arrowWidth, rotation: isOnRight ? -8 : 8, mirrored: isOnRight, gray: true },
-    { type: "text", text: title, x: captionX, y: slot.centerY - COLLAGE_CAPTION.fontSize / 2, width: captionWidth, fontSize: COLLAGE_CAPTION.fontSize, color: COLORS.captionGray, align: isOnRight ? "left" : "right" },
-  ];
+/** A point turned degrees (clockwise on the page) about a centre. */
+function rotatePoint({ x, y }, center, degrees) {
+  const radians = (degrees * Math.PI) / 180;
+  const offsetX = x - center.x, offsetY = y - center.y;
+  return { x: center.x + offsetX * Math.cos(radians) - offsetY * Math.sin(radians), y: center.y + offsetX * Math.sin(radians) + offsetY * Math.cos(radians) };
 }
 
-/** The projects on one page as flip photos in COLLAGE_SLOTS, each with a captioned arrow. */
-function projectCollage(pageNumber) {
-  const slots = COLLAGE_SLOTS[pageNumber];
-  const projects = PROJECTS.filter((project) => project.pageNumber === pageNumber);
-  const photos = projects.map((project, index) => ({
-    type: "flipPhoto",
-    src: project.imageSource,
-    label: project.title,
-    back: flipCardBack({ name: project.title, links: project.links, bullets: project.bullets, tech: project.tech }),
-    collageSlot: slots[index],
-    rotation: slots[index].rotation,
+/**
+ * The project tickets on one page (TICKET_LAYOUT): each ticket, then its screenshot as a flip
+ * photo laid over the ticket's photo box, turned with the ticket, so it opens to the project's
+ * details like the other photos.
+ */
+function projectTickets(pageNumber) {
+  const tickets = TICKET_LAYOUT[pageNumber].map((slot) => {
+    const project = PROJECTS.find((candidate) => candidate.id === slot.projectId);
+    const orderIndex = TICKET_PROJECT_ORDER.indexOf(slot.projectId);
+    const geometry = ticketGeometry({ ...slot, seed: orderIndex + 1 });
+    return { slot, project, orderIndex, geometry };
+  });
+  const ticketItems = tickets.map(({ slot, project, orderIndex, geometry }) => ({
+    type: "ticket",
+    x: slot.x,
+    y: slot.y,
+    rotation: slot.rotation,
+    geometry,
+    name: project.title,
+    number: orderIndex + 1,
+    colorName: TICKET.colorOrder[orderIndex % TICKET.colorOrder.length],
+    stubTilt: orderIndex % 2 === 0 ? -TICKET.stubTiltDegrees : TICKET.stubTiltDegrees,
+    stubNudge: stubNudge(slot.orientation),
   }));
-  // captions after every photo, so no photo covers another's title
-  return [...photos, ...projects.flatMap((project, index) => captionWithArrow(project.title, slots[index]))];
+  const photoItems = tickets.map(({ slot, project, geometry }) => {
+    const { photoBox } = geometry;
+    // the ticket turns about its own centre; the photo turns about its own, so move its centre to match
+    const ticketCenter = { x: slot.x + geometry.width / 2, y: slot.y + geometry.height / 2 };
+    const photoCenter = rotatePoint({ x: slot.x + photoBox.x + photoBox.width / 2, y: slot.y + photoBox.y + photoBox.height / 2 }, ticketCenter, slot.rotation);
+    return {
+      type: "flipPhoto",
+      src: project.imageSource,
+      label: project.title,
+      hoverCaption: project.hoverCaption,
+      back: flipCardBack({ name: project.title, links: project.links, bullets: project.bullets, tech: project.tech }),
+      photoFit: "contain",
+      photoBackground: COLORS.ticketPhotoBackground,
+      isFramed: false,
+      isOnTicket: true,
+      x: photoCenter.x - photoBox.width / 2,
+      y: photoCenter.y - photoBox.height / 2,
+      width: photoBox.width,
+      height: photoBox.height,
+      rotation: slot.rotation,
+    };
+  });
+  // photos after every ticket, so a lifted photo is never under a neighbour's ticket
+  return [...ticketItems, ...photoItems];
 }
 
 /**
@@ -440,7 +456,7 @@ function hangingFlag(name, { left, flagWidth, color }) {
   const writingLength = (flagFile.flagHeight - flagFile.foldHeight - flagFile.notchDepth) * flagScale;
   const writingCenterY = writingTop + writingLength / 2;
   const paddedWritingLength = writingLength * (1 - 2 * nameEndPaddingShare);
-  const fontSize = Math.floor(Math.min(flagWidth * nameFontSizeToFlagWidth, paddedWritingLength / (name.length * FLAG_ARROW.titleCharacterWidthEm))); // text items take whole-number sizes
+  const fontSize = Math.floor(Math.min(flagWidth * nameFontSizeToFlagWidth, paddedWritingLength / (name.length * TITLE_CHARACTER_WIDTH_EM))); // text items take whole-number sizes
   return [
     {
       type: "doodle",
@@ -508,11 +524,12 @@ function sideFlag(name, { left, top, height, flagWidth, color, toolName }) {
 /**
  * A framed photo of a picture, sized by its image: x and y are its frame's top-left corner, and
  * imageWidth × imageHeight the picture inside the frame (best kept near the picture's own shape,
- * since it's cropped to fill); a null source shows a grey placeholder until the picture comes.
- * It glows on hover and enlarges to the middle of the page on click.
+ * since it's cropped to fill). picture is a HOBBIES picture ({ source, hoverCaption }); null
+ * shows a grey placeholder until the picture comes.
+ * It glows on hover (and shows its hover caption) and enlarges to the middle of the page on click.
  */
-const framedPhoto = (source, x, y, imageWidth, imageHeight, rotation = 0) =>
-  ({ type: "photo", src: source, x, y, width: imageWidth + 2 * PAGE_LAYOUT_UNITS.photoPadding, height: imageHeight, rotation, isExpandable: true });
+const framedPhoto = (picture, x, y, imageWidth, imageHeight, rotation = 0) =>
+  ({ type: "photo", src: picture?.source, hoverCaption: picture?.hoverCaption, x, y, width: imageWidth + 2 * PAGE_LAYOUT_UNITS.photoPadding, height: imageHeight, rotation, isExpandable: true });
 
 // The Hobbies spread, laid out after the sketch. Left page: drawings around a heading banner, two
 // wide ones on top, two down the left and a tall one on the right under a cloud naming them. Right
@@ -525,30 +542,30 @@ const HOBBIES_LEFT_PAGE = [
   framedPhoto(HOBBIES.drawing.pictures.knight, 16, 228, 120, 148, -1),
   framedPhoto(HOBBIES.drawing.pictures.lighthouse, 80, 324, 124, 165, 1.5),
   framedPhoto(HOBBIES.drawing.pictures.flower, 226, 306, 146, 177, 2),
-  ...cloudLabel(HOBBIES.drawing.name, { centerX: 306, centerY: 258, width: 150, toolName: "pen" }),
+  ...cloudLabel(HOBBIES.drawing.name, { centerX: 306, centerY: 258, width: 130, toolName: "pen" }),
 ];
 const HOBBIES_RIGHT_PAGE = [
   // basketball: the team photo under the flag, the tall one on the right
-  framedPhoto(HOBBIES.basketball.pictures.intramuralTeam, 24, 112, 184, 138, -1.5),
+  framedPhoto(HOBBIES.basketball.pictures.intramuralTeam, 28, 118, 176, 132, -1.5),
   framedPhoto(HOBBIES.basketball.pictures.vsSean, 262, 50, 108, 180, 2),
   // tennis: the junior team photo overlaps the seniors' lower edge; the tall one sits under the flag
   framedPhoto(HOBBIES.tennis.pictures.seniors, 20, 290, 150, 112, 1.5),
   framedPhoto(HOBBIES.tennis.pictures.juniorTeamPhoto, 64, 396, 144, 96, -2),
   framedPhoto(HOBBIES.tennis.pictures.intramuralChampions, 250, 344, 120, 150, 1.5),
   // after the photos, so each arrow and its flag lie on top
-  ...flagArrow(HOBBIES.basketball.name, { left: 10, right: 280, shaftY: 38, direction: "right", flagCenterX: 108, flagWidth: 72, color: "citron", toolName: "pen" }),
+  ...flagArrow(HOBBIES.basketball.name, { left: 10, right: 280, shaftY: 38, direction: "right", flagCenterX: 108, flagWidth: 80, color: "citron", toolName: "pen" }),
   ...flagArrow(HOBBIES.tennis.name, { left: 150, right: 392, shaftY: 268, direction: "left", flagCenterX: 300, flagWidth: 72, color: "pink", toolName: "pen" }),
 ];
 
 // Page 13, Travel: a flag planted on a pole as the heading, two square photos down the left under
 // it, a tall photo on the right, and two wide photos along the bottom, the second overlapping the first.
 const TRAVEL_PAGE = [
-  framedPhoto(HOBBIES.travel.pictures.hawaiiTurtle, 30, 144, 92, 92, -2),
-  framedPhoto(HOBBIES.travel.pictures.maineWaterfall, 50, 258, 92, 92, 1.5),
-  framedPhoto(HOBBIES.travel.pictures.spainSagradaFamilia, 196, 40, 156, 208, 2),
-  framedPhoto(HOBBIES.travel.pictures.sanDiegoSunset, 24, 372, 156, 116, -1.5),
-  framedPhoto(HOBBIES.travel.pictures.romeColosseum, 180, 346, 156, 116, 2),
-  ...sideFlag(HOBBIES.travel.name, { left: 28, top: 16, height: 120, flagWidth: 130, color: "mint", toolName: "pen" }),
+  framedPhoto(HOBBIES.travel.pictures.hawaiiTurtle, 44, 150, 92, 92, -2),
+  framedPhoto(HOBBIES.travel.pictures.maineWaterfall, 64, 254, 92, 92, 1.5),
+  framedPhoto(HOBBIES.travel.pictures.spainSagradaFamilia, 184, 40, 156, 208, 2),
+  framedPhoto(HOBBIES.travel.pictures.sanDiegoSunset, 24, 362, 156, 116, -1.5),
+  framedPhoto(HOBBIES.travel.pictures.romeColosseum, 180, 340, 156, 116, 2),
+  ...sideFlag(HOBBIES.travel.name, { left: 28, top: 40, height: 120, flagWidth: 130, color: "mint", toolName: "pen" }),
 ];
 // The flag hung over the top of page 14 also shows on page 15, the back of the same sheet, in the
 // same spot seen from behind: mirrored left to right, with a different hobby written on each side.
@@ -710,7 +727,7 @@ const pageList = [
   {
     kind: "plain",
     items: [
-      { type: "photo", src: PROFILE_PHOTO_SOURCE, caption: "hey!", x: 28, y: 50, width: 136, height: 126, rotation: -3 },
+      { type: "photo", src: PROFILE_PHOTO_SOURCE, hoverCaption: PROFILE_PHOTO_HOVER_CAPTION, caption: "hey!", x: 28, y: 50, width: 136, height: 126, rotation: -3 },
       tape(60, 40, 5),
       // narrow, so each group's name sits above its skills; a group darkens under the pointer; click to enlarge
       textBox("Skills", null, 182, 36, 196, 230, 2, { rows: SKILL_GROUPS, isStacked: true, highlightsRowOnHover: true, isExpandable: true }),
@@ -759,21 +776,21 @@ const pageList = [
   // 6 — page 6: Work timeline
   { kind: "plain", items: photoTimeline(WORK_EXPERIENCE, { top: 22, rowStep: 94, imageHeight: 96, grownHeightUnits: WORK_CARD_GROWN_HEIGHT_UNITS, captionFont: "textExtraBold" }) },
 
-  // 7 — page 7: Projects: the title on bunting across the top, then the collage
-  { kind: "plain", items: [...letterBunting(PROJECTS_TITLE, { left: 8, right: 392, top: 14, toolName: "pen" }), ...projectCollage(7)] },
+  // 7 — page 7: Projects: the title on bunting across the top, then three project tickets
+  { kind: "plain", items: [...letterBunting(PROJECTS_TITLE, { left: 8, right: 392, top: 14, toolName: "pen" }), ...projectTickets(7)] },
 
-  // 8 — page 8: more projects
-  { kind: "plain", items: projectCollage(8) },
+  // 8 — page 8: two tall project tickets
+  { kind: "plain", items: projectTickets(8) },
 
-  // 9 — page 9: more projects
-  { kind: "plain", items: projectCollage(9) },
+  // 9 — page 9: three more project tickets
+  { kind: "plain", items: projectTickets(9) },
 
-  // 10 — page 10: the last project, and a note that more are coming (also keeps Hobbies on a left-hand page)
+  // 10 — page 10: the last two tickets, and a note that more are coming (also keeps Hobbies on a left-hand page)
   {
     kind: "plain",
     items: [
-      ...projectCollage(10),
-      { type: "text", text: MORE_PROJECTS_NOTE_TEXT, x: 50, y: 385, width: 300, fontSize: 30, color: COLORS.captionGray, align: "center", rotation: -3 },
+      ...projectTickets(10),
+      { type: "text", text: MORE_PROJECTS_NOTE_TEXT, x: 50, y: 375, width: 300, fontSize: 30, color: COLORS.captionGray, align: "center", rotation: -3 },
     ],
   },
 

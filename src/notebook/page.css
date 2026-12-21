@@ -128,6 +128,54 @@ a.page-photo * { pointer-events: none; }
 }
 .page-band-banner text { font-family: var(--band-banner-font, var(--font-title)); }
 
+/* ---------------------------------------------------------------- project ticket
+   TicketItem: the torn pieces as one SVG in page units (overflow visible, for the tilted stub and
+   the shadows), and the stub's writing as HTML over it, shifted and tilted with the stub. */
+.page-ticket {
+  height: calc(var(--item-height) * var(--page-unit));
+  pointer-events: none;
+}
+.page-ticket-paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.page-ticket-stub-label {
+  position: absolute;
+  left: calc(var(--label-x) * var(--page-unit));
+  top: calc(var(--label-y) * var(--page-unit));
+  width: calc(var(--label-width) * var(--page-unit));
+  height: calc(var(--label-height) * var(--page-unit));
+  transform:
+    translate(calc(var(--label-shift-x) * var(--page-unit)), calc(var(--label-shift-y) * var(--page-unit)))
+    rotate(calc(var(--label-rotation) * 1deg));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(3 * var(--page-unit));
+  text-align: center;
+}
+.page-ticket-name {
+  font-family: var(--font-title);
+  font-size: calc(var(--ticket-name-font-size) * var(--page-unit));
+  line-height: 1.05;
+  color: var(--ticket-name-color);
+}
+.page-ticket-print {
+  font-family: var(--font-text);
+  font-weight: 800;
+  font-size: calc(var(--ticket-print-font-size) * var(--page-unit));
+  letter-spacing: calc(var(--ticket-print-letter-spacing) * var(--page-unit));
+  color: var(--ticket-print-color);
+}
+/* The screenshot on a ticket: printed flat on it (no shadow while resting), shown whole on a
+   white background with only a thin margin. */
+.page-flip-photo-on-ticket.page-flip-photo-rest:not(:hover):not(:focus-visible) .page-flip-photo-face { box-shadow: none; }
+.page-flip-photo-on-ticket .page-flip-photo-front > img.page-flip-photo-image-contain { padding: 3%; }
+
 /* ---------------------------------------------------------------- arrow note
    The box is the note itself; the paper image is bigger (room for its shadow) and offset to match. */
 .page-arrow-note {
@@ -507,6 +555,43 @@ a.page-photo * { pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   .page-photo-expandable { transition: none; }
 }
+/* ---------------------------------------------------------------- hover caption
+   A picture's optional caption (HoverCaption in PageDom, HOVER_CAPTION in constants.js): a
+   handwritten label on a paper chip over the middle of the picture, turning with it. It fades in while
+   the photo is hovered (devices that can hover) or keyboard-focused, and only at rest, so it
+   hides while the photo is flipped or enlarged. It ignores the pointer, so it never steals the
+   photo's hover. */
+.page-hover-caption {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: max-content;
+  /* the % is of the photo's width (the photo is the caption's containing block), so long captions wrap onto it */
+  max-width: min(var(--hover-caption-maximum-width-share), calc(var(--hover-caption-maximum-width) * var(--page-unit)));
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  padding: calc(2 * var(--page-unit)) calc(6 * var(--page-unit));
+  background: var(--color-paper);
+  box-shadow: 0 calc(1 * var(--page-unit)) calc(4 * var(--page-unit)) rgba(var(--notebook-shadow-rgb), 0.22);
+  font: var(--font-weight-regular) calc(var(--hover-caption-font-size) * var(--page-unit)) / 1.15 var(--font-scribble);
+  text-align: center;
+  color: var(--color-caption-ink);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--hover-caption-fade-duration) ease;
+}
+@media (hover: hover) {
+  .page-item-has-hover-caption:is(.page-flip-photo-rest, .page-photo-expandable-rest, .page-photo:not(.page-photo-expandable)):hover > .page-hover-caption { opacity: 1; }
+  /* in front of its neighbours, so the caption isn't hidden under the next photo */
+  .page-item-has-hover-caption:is(.page-flip-photo-rest, .page-photo-expandable-rest, .page-photo:not(.page-photo-expandable)):hover { z-index: 10; }
+}
+.page-item-has-hover-caption:is(.page-flip-photo-rest, .page-photo-expandable-rest):focus-visible > .page-hover-caption { opacity: 1; }
+.page-item-has-hover-caption:is(.page-flip-photo-rest, .page-photo-expandable-rest):focus-visible { z-index: 10; }
+@media (prefers-reduced-motion: reduce) {
+  .page-hover-caption { transition: none; }
+}
+
 /* Hoverable: the row under the pointer goes from dark grey to black (finished to-dos stay faded). */
 .page-text-box-table-hoverable th,
 .page-text-box-table-hoverable td { transition: color var(--text-box-row-hover-duration) ease; }

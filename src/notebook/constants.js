@@ -252,6 +252,40 @@ export const LETTER_BUNTING = {
   letterFont: "textExtraBold", // a PAGE_FONTS key: plain print so the title reads easily
 };
 
+// ---------------------------------------------------------------- project tickets
+// Each project on a cream ticket with its stub torn off: the stub (the project's name) sits a gap
+// apart from the ticket (its screenshot), both with matching ragged edges where they tore, the stub
+// tilted a little as if stuck down by hand. Both pieces have a dotted border in one kit colour.
+// Drawn by TicketItem (PageDom.jsx) from ticketShape.js; laid out by TICKET_LAYOUT (notebookPages.js).
+export const TICKET = {
+  gapUnits: 6, // between the torn edges of the stub and the ticket
+  tearDepthUnits: 3, // how far a torn edge wanders in from a straight line
+  tearStepUnits: 0.9, // between the points along a torn edge
+  tearRoughness: 0.9, // how much the tear may change direction at each point (share of tearDepthUnits)
+  stubTiltDegrees: 4, // the stub's tilt, left and right in turn down the page
+  stubNudgeUnits: 3, // the stub sits this much further from the ticket than the gap
+  borderInsetUnits: 5, // the dotted border, in from each piece's edge
+  borderStrokeUnits: 1.4,
+  borderDash: "2 2",
+  photoInsetUnits: 10, // the screenshot, in from the ticket's edges (inside the dotted border)
+  grainOpacity: 0.45, // the paper's speckle
+  shadow: { offsetXUnits: 1.2, offsetYUnits: 2, blurUnits: 1.6, opacity: 0.28 },
+  stubPaddingUnits: 10, // around the stub's writing
+  nameFontSizeUnits: 17, // the project's name on the stub, in the title font
+  smallPrintFontSizeUnits: 6.5, // "KEEP THIS STUB" and the ticket number
+  smallPrintLetterSpacingUnits: 1.6,
+  stubLabel: "KEEP THIS STUB",
+  numberLabel: (number) => `Nº ${String(number).padStart(4, "0")}`,
+  // COLORS keys per kit colour: the dotted border, and the darker small print
+  colors: {
+    pink: { border: "ticketBorderPink", print: "ticketPrintPink" },
+    yellow: { border: "ticketBorderYellow", print: "ticketPrintYellow" },
+    blue: { border: "ticketBorderBlue", print: "ticketPrintBlue" },
+    mint: { border: "ticketBorderMint", print: "ticketPrintMint" },
+  },
+  colorOrder: ["pink", "yellow", "blue", "mint"], // the tickets take these in turn through the section
+};
+
 // ---------------------------------------------------------------- bubble title
 // A title in bold print between two rows of small pen bubbles, empty and filled in turn:
 //   ○●○●○●○
@@ -294,9 +328,13 @@ export const FLAG_ARROW = {
   // the flag's own box starts at (0, 0) inside the file's viewBox, which has room for its shadow
   pennantFile: { left: -16, top: -16, width: 132, flagWidth: 100, flagHeight: 96, sleeveHeight: 10, notchDepth: 18 },
   nameFontSize: 22, // shrunk to fit if the name is too long for the flag
-  nameSidePaddingUnits: 6, // kept clear between the name and each side of the flag
-  titleCharacterWidthEm: 0.46, // a capital's average width in Rustyne (the title font), for fitting names
+  nameSidePaddingUnits: 4, // kept clear between the name and each side of the flag
+  titleCharacterWidthEm: 0.34, // a letter's average width in the title font, measured from "Basketball" on its flag
 };
+
+// A capital's average width in Rustyne (the title font), used to fit names on the pole and hanging
+// flags; FLAG_ARROW keeps its own, tighter value
+export const TITLE_CHARACTER_WIDTH_EM = 0.46;
 
 // ---------------------------------------------------------------- pole flag
 // A tall paper flag (public/scrapbook/banners/pole-flag-*.svg) hanging down a pen or pencil pole
@@ -314,7 +352,7 @@ export const POLE_FLAG = {
   flagTopBelowKnob: 6, // in pole-file units: the gap between the knob's bottom and the flag's top
   nameFontSizeToFlagWidth: 0.42, // the name's font size ÷ the flag's width on the page, before shrinking to fit
   nameEndPaddingShare: 0.06, // of the flag's writing length, kept clear at each end of the name
-  titleCharacterWidthEm: FLAG_ARROW.titleCharacterWidthEm,
+  titleCharacterWidthEm: TITLE_CHARACTER_WIDTH_EM,
 };
 
 // ---------------------------------------------------------------- side flag
@@ -447,6 +485,7 @@ export const NAMEPLATE = {
 export const IF_FOUND_NOTE_TEXT = "if found, contact me";
 
 export const PROFILE_PHOTO_SOURCE = `${HOME_PICTURE_FOLDER}/Ryan%20Chang%20photo.png`;
+export const PROFILE_PHOTO_HOVER_CAPTION = ""; // shown when the photo is hovered; "" shows nothing
 export const NORTHEASTERN_LOGO_SOURCE = `${EDUCATION_PICTURE_FOLDER}/northeastern%20logo.png`;
 export const CURVED_ARROW_SOURCE = "/scrapbook/arrows/pencil-curved.svg";
 // The doodles are drawn in navy ink; this turns them into soft pencil grey.
@@ -523,6 +562,16 @@ export const EXPANDABLE_TEXT_BOX = {
   maximumGrownHeightUnits: 480, // a tall box grows less, so it stays on the page
 };
 
+// A picture's optional hoverCaption (set in the data below) fades in, handwritten, over the
+// middle of the picture while it is hovered or focused, and hides while the picture is flipped or
+// enlarged. Only on devices that can hover, so it doesn't stick after a tap on a phone. Page units.
+export const HOVER_CAPTION = {
+  fontSizeUnits: 15,
+  maximumWidthUnits: 260, // longer captions wrap
+  maximumWidthShareOfPicture: 0.9, // and never wider than this share of the picture's width, so they stay on it
+  fadeDurationMs: 180,
+};
+
 // A photo marked isExpandable (the drawings on the Hobbies page) scales up to the middle of the
 // page on click, frame and all, the same way as an expandable text box.
 export const EXPANDABLE_PHOTO = {
@@ -541,6 +590,7 @@ export const ACTIVITIES = [
     id: "oasis",
     caption: "Oasis",
     name: "Oasis Coding Club",
+    hoverCaption: "Oasis Coding Club",
     date: "Fall 2025",
     photoSource: `${EDUCATION_PICTURE_FOLDER}/oasis.jpg`,
     backPhotoSource: null,
@@ -548,9 +598,9 @@ export const ACTIVITIES = [
     bullets: PLACEHOLDER_BULLETS,
     tech: PLACEHOLDER_TECH,
   },
-  { id: "aces", caption: "ACES", name: "Alliance of Civically Engaged Students", date: "Date", photoSource: `${EDUCATION_PICTURE_FOLDER}/aces.png`, backPhotoSource: null, links: [], bullets: PLACEHOLDER_BULLETS, tech: PLACEHOLDER_TECH },
-  { id: "intervarsity", caption: "InterVarsity", name: "InterVarsity", date: "Date", photoSource: `${EDUCATION_PICTURE_FOLDER}/intervarsity.jpg`, photoFit: "contain", backPhotoSource: null, links: [], bullets: PLACEHOLDER_BULLETS, tech: [] },
-  { id: "forge", caption: "Forge", name: "Forge Engineering Club", date: "Date", photoSource: `${EDUCATION_PICTURE_FOLDER}/forge.jpg`, backPhotoSource: null, links: [], bullets: PLACEHOLDER_BULLETS, tech: PLACEHOLDER_TECH },
+  { id: "aces", caption: "ACES", name: "Alliance of Civically Engaged Students", hoverCaption: "Alliance of Civically Engaged Students", date: "Date", photoSource: `${EDUCATION_PICTURE_FOLDER}/aces.png`, backPhotoSource: null, links: [], bullets: PLACEHOLDER_BULLETS, tech: PLACEHOLDER_TECH },
+  { id: "intervarsity", caption: "InterVarsity", name: "InterVarsity", hoverCaption: "InterVarsity", date: "Date", photoSource: `${EDUCATION_PICTURE_FOLDER}/intervarsity.jpg`, photoFit: "contain", backPhotoSource: null, links: [], bullets: PLACEHOLDER_BULLETS, tech: [] },
+  { id: "forge", caption: "Forge", name: "Forge Engineering Club", hoverCaption: "Forge Engineering Club", date: "Date", photoSource: `${EDUCATION_PICTURE_FOLDER}/forge.jpg`, backPhotoSource: null, links: [], bullets: PLACEHOLDER_BULLETS, tech: PLACEHOLDER_TECH },
 ];
 
 // ---------------------------------------------------------------- work experience
@@ -568,6 +618,7 @@ export const WORK_EXPERIENCE = [
     connector: { type: "paperClip", variant: "steel", placement: { width: 44, y: -60 } },
     caption: "IBM",
     name: "IBM",
+    hoverCaption: "IBM",
     role: "Cybersecurity SkillsBuild Intern",
     location: "Remote",
     date: "Jun 2023 – Jul 2023",
@@ -584,6 +635,7 @@ export const WORK_EXPERIENCE = [
     connector: { type: "tape", variant: "washi-blue-solid" },
     caption: "Prometheus",
     name: "Prometheus",
+    hoverCaption: "Prometheus",
     role: "Back End Engineer",
     location: "Remote",
     date: "Jan 2026 – Mar 2026",
@@ -601,6 +653,7 @@ export const WORK_EXPERIENCE = [
     connector: { type: "pushpin" },
     caption: "Pison",
     name: "Pison Technology",
+    hoverCaption: "Pison Technology",
     role: "Data Analysis Intern",
     location: "Boston, MA",
     date: "Jan 2026 – Jun 2026",
@@ -618,6 +671,7 @@ export const WORK_EXPERIENCE = [
     connector: { type: "tape", variant: "washi-pink-gingham" },
     caption: "Meketa",
     name: "Meketa Investment Group",
+    hoverCaption: "Meketa Investment Group",
     role: "Data Science Intern",
     location: "Westwood, MA",
     date: "Jun 2026 – Aug 2026",
@@ -637,6 +691,7 @@ export const WORK_EXPERIENCE = [
     connector: { type: "tape", variant: "washi-mint-solid" },
     caption: "Vestmark",
     name: "Vestmark",
+    hoverCaption: "Vestmark",
     role: "Incoming Software Engineering Co-op",
     location: "Boston, MA",
     date: "Jan 2027 – May 2027",
@@ -650,14 +705,14 @@ export const WORK_EXPERIENCE = [
 export const WORK_CARD_GROWN_HEIGHT_UNITS = 470;
 
 // ---------------------------------------------------------------- projects
-// The Projects collage. pageNumber: which page (7, 8, 9 or 10) the photo goes on, in
-// zigzag order down the page (later ones lie on top where they overlap). imageSource's proportions decide
-// whether the photo is landscape or portrait.
+// The projects, each on a ticket (TICKET). Which page and slot a project's ticket takes is set by
+// id in TICKET_LAYOUT (notebookPages.js). imageSource is shown whole, with a background around it
+// where its shape doesn't match the ticket's.
 export const PROJECTS = [
   {
     id: "nu-meal-exchange",
-    pageNumber: 7,
     title: "NU Meal Exchange",
+    hoverCaption: "Northeastern Meal Exchange",
     imageSource: `${PROJECT_PICTURE_FOLDER}/NUMealExchange.png`,
     links: [{ label: "demo", href: "https://northeasternmealexchange.vercel.app/" }],
     bullets: ["A Northeastern meal exchange site to reduce food waste.", "Lets students exchange their meal swipes and dining dollars."],
@@ -665,8 +720,8 @@ export const PROJECTS = [
   },
   {
     id: "flow-board",
-    pageNumber: 7,
     title: "Flow Board",
+    hoverCaption: "Flow Board",
     imageSource: `${PROJECT_PICTURE_FOLDER}/Flow_board.png`,
     links: [{ label: "demo", href: "https://flow-board-home.vercel.app/" }],
     bullets: ["A comprehensive task planning website for assignments.", "Organizes tasks with labels, due dates, tags, and categories."],
@@ -674,8 +729,8 @@ export const PROJECTS = [
   },
   {
     id: "healthy-huskies",
-    pageNumber: 7,
     title: "Healthy Huskies",
+    hoverCaption: "Healthy Huskies",
     imageSource: `${PROJECT_PICTURE_FOLDER}/husky.png`,
     links: [{ label: "github", href: "https://github.com/Oasis-NEU/f25-group-11" }],
     bullets: ["A nutritional tracking app integrating the Northeastern dining API.", "Tracks and saves calories and other nutritional data."],
@@ -683,8 +738,8 @@ export const PROJECTS = [
   },
   {
     id: "ecovision",
-    pageNumber: 10, // on its own on the spare page, since page 7's top is the PROJECTS bunting
     title: "EcoVision",
+    hoverCaption: "EcoVision",
     imageSource: `${PROJECT_PICTURE_FOLDER}/Home-Page.png`,
     links: [{ label: "demo", href: "https://devpost.com/software/mata-2zoh1e" }],
     bullets: ["A mobile app that uses AI to verify and reward users for sustainable activities.", "Makes environmental responsibility fun and engaging."],
@@ -692,8 +747,8 @@ export const PROJECTS = [
   },
   {
     id: "lstm-stock-predictor",
-    pageNumber: 8,
     title: "LSTM Stock Predictor",
+    hoverCaption: "LSTM Stock Predictor",
     imageSource: `${PROJECT_PICTURE_FOLDER}/stock_prices.png`,
     links: [{ label: "github", href: "https://github.com/ryanjchang/LSTM-stock-price-predictor" }],
     bullets: ["Long short-term memory stock price predictor using time series data.", "Trained on 5 years of Microsoft stock prices."],
@@ -701,8 +756,8 @@ export const PROJECTS = [
   },
   {
     id: "jlox-interpreter",
-    pageNumber: 8,
     title: "JLox Interpreter",
+    hoverCaption: "JLox Interpreter",
     imageSource: `${PROJECT_PICTURE_FOLDER}/Crafting%20interpreters.png`,
     links: [],
     bullets: [
@@ -714,8 +769,8 @@ export const PROJECTS = [
   },
   {
     id: "fish-fish-game",
-    pageNumber: 8,
     title: "Fish Fish Game",
+    hoverCaption: "Fish Fish Game",
     imageSource: `${PROJECT_PICTURE_FOLDER}/fishing-boat.png`,
     links: [{ label: "demo", href: "https://razzxx.itch.io/fish-fish-clicker" }],
     bullets: ["A clicker game with upgrades, purchasable items, abilities, and a save/load system.", "Custom 2D pixel art and custom music soundtrack."],
@@ -723,8 +778,8 @@ export const PROJECTS = [
   },
   {
     id: "cook-your-books",
-    pageNumber: 9,
     title: "CookYourBooks",
+    hoverCaption: "CookYourBooks",
     imageSource: `${PROJECT_PICTURE_FOLDER}/CookYourBooks.png`,
     links: [{ label: "demo", href: "https://www.youtube.com/watch?v=LUKbz8nbTiQ" }],
     bullets: ["GUI and CLI allowing users to upload, scale, and edit recipes."],
@@ -732,8 +787,8 @@ export const PROJECTS = [
   },
   {
     id: "cs50-ai",
-    pageNumber: 9,
     title: "CS50 AI Projects",
+    hoverCaption: "CS50 AI Projects",
     imageSource: `${PROJECT_PICTURE_FOLDER}/CS50AI.png`,
     links: [{ label: "github", href: "https://github.com/ryanjchang/CS50AI" }],
     bullets: ["Harvard's CS50 AI: 7 weeks of projects.", "Search algorithms, optimization, machine learning, probability, neural networks, and natural language processing."],
@@ -741,8 +796,8 @@ export const PROJECTS = [
   },
   {
     id: "cs50",
-    pageNumber: 9,
     title: "CS50 Projects",
+    hoverCaption: "CS50 Projects",
     imageSource: `${PROJECT_PICTURE_FOLDER}/CS50.jpg`,
     links: [{ label: "github", href: "https://github.com/ryanjchang/CS50" }],
     bullets: ["Harvard's CS50: 10 weeks of projects.", "Image manipulation, navigating databases, and building full-stack websites."],
@@ -755,21 +810,80 @@ export const PROJECTS = [
 // layouts in notebookPages.js place the pictures and write the name; clicking a
 // picture enlarges it. Each hobby's pictures live in its own folder under
 // HOBBY_PICTURE_FOLDER (web-sized copies; see scripts/resize-hobby-pictures.ps1).
-// A picture is looked up by its file name without the extension, dashes turned to
-// camelCase: "junior-team-photo.jpg" → pictures.juniorTeamPhoto.
+// Each picture is listed as file name → hover caption (shown when the picture is hovered;
+// "" shows nothing). A picture is looked up by its file name without the extension, dashes
+// turned to camelCase: "junior-team-photo.jpg" → pictures.juniorTeamPhoto, which is
+// { source, hoverCaption }.
 const camelCaseFromDashed = (dashedName) => dashedName.replace(/-(\w)/g, (_, letter) => letter.toUpperCase());
-const hobbyPictures = (folderName, fileNames) =>
-  Object.fromEntries(fileNames.map((fileName) => [camelCaseFromDashed(fileName.replace(/\.\w+$/, "")), `${HOBBY_PICTURE_FOLDER}/${folderName}/${fileName}`]));
+const hobbyPictures = (folderName, hoverCaptionsByFileName) =>
+  Object.fromEntries(
+    Object.entries(hoverCaptionsByFileName).map(([fileName, hoverCaption]) => [
+      camelCaseFromDashed(fileName.replace(/\.\w+$/, "")),
+      { source: `${HOBBY_PICTURE_FOLDER}/${folderName}/${fileName}`, hoverCaption },
+    ]),
+  );
 
 export const HOBBIES = {
-  drawing: { name: "Drawing", pictures: hobbyPictures("drawing", ["car.jpg", "birds.jpg", "knight.jpg", "lighthouse.jpg", "flower.jpg", "duck.jpg", "pokemon.jpg"]) },
-  basketball: { name: "Basketball", pictures: hobbyPictures("basketball", ["intramural-team.jpg", "vs-sean.jpg"]) },
-  tennis: { name: "Tennis", pictures: hobbyPictures("tennis", ["seniors.jpg", "junior-team-photo.jpg", "intramural-champions.jpg"]) },
-  travel: { name: "Travel", pictures: hobbyPictures("travel", ["hawaii-turtle.jpg", "maine-waterfall.jpg", "spain-sagrada-familia.jpg", "san-diego-sunset.jpg", "rome-colosseum.jpg"]) },
-  gym: { name: "Gym", pictures: hobbyPictures("gym", ["muscle-up.jpg"]) },
+  drawing: {
+    name: "Drawing",
+    pictures: hobbyPictures("drawing", {
+      "car.jpg": "",
+      "birds.jpg": "",
+      "knight.jpg": "",
+      "lighthouse.jpg": "",
+      "flower.jpg": "",
+      "duck.jpg": "",
+      "pokemon.jpg": "",
+    }),
+  },
+  basketball: {
+    name: "Basketball",
+    pictures: hobbyPictures("basketball", {
+      "intramural-team.jpg": "Intramural Basketball",
+      "vs-sean.jpg": "Hoops at Stanford",
+    }),
+  },
+  tennis: {
+    name: "Tennis",
+    pictures: hobbyPictures("tennis", {
+      "seniors.jpg": "Hingham Tennis Seniors",
+      "junior-team-photo.jpg": "Hingham Varsity",
+      "intramural-champions.jpg": "Intramural Doubles Champions",
+    }),
+  },
+  travel: {
+    name: "Travel",
+    pictures: hobbyPictures("travel", {
+      "hawaii-turtle.jpg": "Hawaii",
+      "maine-waterfall.jpg": "Maine",
+      "spain-sagrada-familia.jpg": "Barcelona, Spain - La Sagrada Familia",
+      "san-diego-sunset.jpg": "San Diego",
+      "rome-colosseum.jpg": "Rome, Italy - The Colosseum",
+    }),
+  },
+  gym: {
+    name: "Gym",
+    pictures: hobbyPictures("gym", {
+      "muscle-up.jpg": "First muscle up",
+    }),
+  },
   magic: { name: "Magic", pictures: {} },
-  guitar: { name: "Guitar", pictures: hobbyPictures("guitar", ["guitar.jpg"]) },
-  game: { name: "Game", pictures: hobbyPictures("game", ["clash-of-clans.jpg", "terraria.jpg", "rocket-league.jpg", "valorant.jpg", "minecraft.jpg"]) },
+  guitar: {
+    name: "Guitar",
+    pictures: hobbyPictures("guitar", {
+      "guitar.jpg": "",
+    }),
+  },
+  game: {
+    name: "Game",
+    pictures: hobbyPictures("game", {
+      "clash-of-clans.jpg": "Clash of Clans",
+      "terraria.jpg": "Terraria",
+      "rocket-league.jpg": "Rocket League",
+      "valorant.jpg": "Valorant",
+      "minecraft.jpg": "Minecraft",
+    }),
+  },
   violin: { name: "Violin", pictures: {} },
   chess: { name: "Chess", pictures: {} },
   communityService: { name: "Community Service", pictures: {} },
@@ -780,7 +894,7 @@ export const WORK_TITLE = "Experience"; // between rows of bubbles (BUBBLE_TITLE
 
 // ---------------------------------------------------------------- projects page
 export const PROJECTS_TITLE = "Projects"; // hung on the bunting, one letter per flag
-export const MORE_PROJECTS_NOTE_TEXT = "Working on more!"; // under the last project, on the spare page
+export const MORE_PROJECTS_NOTE_TEXT = "Development in progress..."; // under the last tickets, on page 10
 export const MORE_TO_COME_NOTE_TEXT = "more to come!"; // in cursive on the inside back cover
 export const WORK_INTRO_TEXT = "I'm looking for summer internships anywhere in the U.S! Open to software engineering, data science, and product management.";
 export const VINE_DIVIDER_SOURCE = "/scrapbook/dividers/pen-vine.svg";
@@ -863,6 +977,18 @@ export const COLORS = {
   bannerText: "#ffffff", // writing on the red and black draping banners
   arrowNoteInk: "#2c3c6b", // navy, like the sticky-note outline (Image-Generation-Guidelines.md)
   captionGray: "#8a8278", // side captions beside arrows
+  ticketPaper: "#fbf5e4", // the project tickets' cream card
+  ticketName: "#2c3c6b", // a project's name on its ticket stub, in navy ink
+  ticketPhotoBackground: "#ffffff", // around a screenshot that doesn't fill its box
+  // each ticket's dotted border, and the small print on its stub, in one of the kit colours
+  ticketBorderPink: "#f19bb0",
+  ticketBorderYellow: "#f3cf3e",
+  ticketBorderBlue: "#9cc3ea",
+  ticketBorderMint: "#b5dba0",
+  ticketPrintPink: "#c9577a",
+  ticketPrintYellow: "#b48a12",
+  ticketPrintBlue: "#4f86bf",
+  ticketPrintMint: "#5f9a48",
   checklistDone: "#9a9186", // a finished to-do, struck through
   checkMark: "#2f2a24",
   flipBackdrop: "rgba(40, 28, 14, 0.28)", // dims the page behind a grown photo
@@ -1109,6 +1235,10 @@ export const NOTEBOOK_CSS_VARIABLES = {
   "--flip-photo-grow-duration": `${FLIP_PHOTO.growDurationMs}ms`,
   "--flip-photo-flip-duration": `${FLIP_PHOTO.flipDurationMs}ms`,
   "--flip-photo-hover-scale": FLIP_PHOTO.hoverScale,
+  "--hover-caption-font-size": HOVER_CAPTION.fontSizeUnits,
+  "--hover-caption-maximum-width": HOVER_CAPTION.maximumWidthUnits,
+  "--hover-caption-maximum-width-share": `${HOVER_CAPTION.maximumWidthShareOfPicture * 100}%`,
+  "--hover-caption-fade-duration": `${HOVER_CAPTION.fadeDurationMs}ms`,
   "--text-box-row-hover-duration": `${TEXT_BOX_ROW_HOVER_DURATION_MS}ms`,
   "--contact-letter-message-rows": CONTACT_LETTER.messageRowCount,
   "--contact-letter-send-arrow-width-to-length": CONTACT_LETTER.sendArrowWidthToLength,
