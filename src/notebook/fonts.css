@@ -14,7 +14,7 @@
   src: url("/fonts/rustyne.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: block; /* hidden for a moment rather than flashing a fallback cursive (preloaded in index.html) */
 }
 
 @font-face {
