@@ -853,7 +853,7 @@ const pageList = [
   },
 
   // 4 — page 4: Education timeline
-  { kind: "plain", items: [...photoTimeline(ACTIVITIES, { captionFor: blurbCaption }), ...detailsHint({ x: 194, y: 6 })] },
+  { kind: "plain", items: [...photoTimeline(ACTIVITIES, { captionFor: blurbCaption }), ...detailsHint({ x: 200, y: 16 })] },
 
   // 5 — page 5: Work (layout from paint/work.paint): the title between two drawn lines, a few lines
   // about work marked off by pen corner brackets, a dotted divider, and the to-do list at the bottom
@@ -869,7 +869,7 @@ const pageList = [
   },
 
   // 6 — page 6: Work timeline
-  { kind: "plain", items: [...photoTimeline(WORK_EXPERIENCE, { top: 22, rowStep: 94, imageHeight: 96, grownHeightUnits: WORK_CARD_GROWN_HEIGHT_UNITS, captionFor: roleAndDateCaption }), ...detailsHint({ x: 198, y: 2 })] },
+  { kind: "plain", items: [...photoTimeline(WORK_EXPERIENCE, { top: 22, rowStep: 94, imageHeight: 96, grownHeightUnits: WORK_CARD_GROWN_HEIGHT_UNITS, captionFor: roleAndDateCaption }), ...detailsHint({ x: 200, y: 12 })] },
 
   // 7 — page 7: Projects: the title on bunting across the top, then three project tickets
   { kind: "plain", items: [...letterBunting(PROJECTS_TITLE, { left: 8, right: 392, top: 14, toolName: "pen" }), ...projectTickets(7)] },
