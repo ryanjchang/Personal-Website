@@ -419,12 +419,11 @@ function PageItem({ item }) {
       const photoContent = (
         <>
           {item.src ? (
-            <img src={item.src} alt={item.caption || item.hoverCaption || ""} draggable={false} style={imageHeightStyle} />
+            <img src={item.src} alt={item.hoverCaption || ""} draggable={false} style={imageHeightStyle} />
           ) : (
             // No image yet: a grey placeholder the same size the photo will be.
             <div className="page-photo-placeholder" style={imageHeightStyle}>{item.placeholderLabel || "photo"}</div>
           )}
-          {item.caption && <figcaption>{item.caption}</figcaption>}
           <HoverCaption text={item.hoverCaption} />
         </>
       );
@@ -900,7 +899,7 @@ function ExpandablePhoto({ item, stage, onOpen, onClose }) {
       activate(true);
     }
   };
-  const label = item.caption || item.hoverCaption || "Photo";
+  const label = item.hoverCaption || "Photo";
   const imageHeightStyle = { height: `calc(${item.height} * var(--page-unit))` };
   return (
     <figure
@@ -914,7 +913,7 @@ function ExpandablePhoto({ item, stage, onOpen, onClose }) {
       onKeyDown={handleKeyDown}
     >
       {item.src ? (
-        <img src={item.src} alt={item.caption || item.hoverCaption || ""} draggable={false} style={imageHeightStyle} />
+        <img src={item.src} alt={item.hoverCaption || ""} draggable={false} style={imageHeightStyle} />
       ) : (
         // No image yet: a grey placeholder the same size the photo will be.
         <div className="page-photo-placeholder" style={imageHeightStyle}>{item.placeholderLabel || "photo"}</div>

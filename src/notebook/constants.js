@@ -15,7 +15,7 @@ export const PAGE_HEIGHT_UNITS = 520;
 // open one shows a thin board border around its pages.
 export const COVER_OVERHANG_UNITS = 8;
 
-// The notebook's font stacks: Rustyne for titles (and the profile photo's caption),
+// The notebook's font stacks: Rustyne for titles,
 // Corethan (400 regular, 700 bold, 800 extra bold) for all other text, and Inter
 // (sans) for the section tabs. Loaded by
 // fonts.css and index.css; reach CSS as --font-title etc.
@@ -1233,7 +1233,6 @@ export const COLORS = {
   computerScience: "#bfe3ff",
   math: "#ffb3b3",
   tape: "rgba(250, 244, 160, 0.9)",
-  tapeRed: "rgba(190, 74, 74, 0.82)", // a muted, see-through school red: the tape holding up the Education name card
   mutedNote: "#6b6258",
 
   nameplateInk: "#000000", // the printed "This journal belongs to" heading
@@ -1405,10 +1404,6 @@ export const PAGE_LAYOUT_UNITS = {
   photoPadding: 8,
   photoShadowOffsetY: 3,
   photoShadowBlur: 8,
-  captionHeight: 30,
-  captionPaddingTop: 0,
-  captionShiftUp: 8, // the caption's text is nudged up this far without changing the frame's size
-  captionFontSize: 40, // the profile photo's "hey!" (the only framed photo with a caption)
   notePadding: 18,
   noteFontSize: 26,
   noteShadowOffsetY: 4,

@@ -8,7 +8,7 @@
 // cover aren't numbered.
 // Coordinates are page units on a PAGE_WIDTH_UNITS × PAGE_HEIGHT_UNITS page.
 
-import { ACTIVITIES, CLOUD_LABEL, PLAYING_CARD, QUARTER_NOTE, COLORS, LETTER_CIRCLES, FLAG_ARROW, TITLE_CHARACTER_WIDTH_EM, FRONT_COVER_PAGE_NUMBER, HEADING_BANNER, NAMEPLATE, POLE_FLAG, SIDE_FLAG, HANGING_FLAG, PAGE_WIDTH_UNITS, PROJECTS, CONNECTOR_PLACEMENT, CONNECTOR_SOURCES, PAGE_LAYOUT_UNITS, COURSEWORK, COURSEWORK_PREVIEW, CURVED_ARROW_SOURCE, RIBBON_BANNER, SCROLL_BANNER, EDUCATION, SEND_LETTER_NOTE_TEXT, EXPAND_CAPTION_TEXT, DETAILS_CAPTION_TEXT, PROFILE_PHOTO_SOURCE, PROFILE_PHOTO_HOVER_CAPTION, SKILL_GROUPS, SOCIAL_LINKS, TAPE_WIDTH_UNITS, TAPE_HEIGHT_UNITS, TAPE_LABEL, TEXT_LINE_HEIGHT, TODO_LIST, WORK_CARD_BORDER, WORK_CARD_GROWN_HEIGHT_UNITS, WORK_EXPERIENCE, LETTER_BUNTING, BUBBLE_TITLE, LINE_TITLE, CORNER_BRACKET, WORK_TITLE, WORK_INTRO_TEXT, DOTS_DIVIDER_SOURCE, PROJECTS_TITLE, MORE_PROJECTS_NOTE_TEXT, MORE_TO_COME_NOTE_TEXT, HOBBIES, TICKET, TIMELINE_CAPTION } from "./constants";
+import { ACTIVITIES, CLOUD_LABEL, PLAYING_CARD, QUARTER_NOTE, COLORS, LETTER_CIRCLES, FLAG_ARROW, TITLE_CHARACTER_WIDTH_EM, FRONT_COVER_PAGE_NUMBER, HEADING_BANNER, NAMEPLATE, POLE_FLAG, SIDE_FLAG, HANGING_FLAG, PAGE_WIDTH_UNITS, PROJECTS, CONNECTOR_PLACEMENT, CONNECTOR_SOURCES, PAGE_LAYOUT_UNITS, COURSEWORK, COURSEWORK_PREVIEW, CURVED_ARROW_SOURCE, RIBBON_BANNER, SCROLL_BANNER, EDUCATION, SEND_LETTER_NOTE_TEXT, EXPAND_CAPTION_TEXT, DETAILS_CAPTION_TEXT, PROFILE_PHOTO_SOURCE, PROFILE_PHOTO_HOVER_CAPTION, SKILL_GROUPS, SOCIAL_LINKS, TAPE_WIDTH_UNITS, TAPE_LABEL, TEXT_LINE_HEIGHT, TODO_LIST, WORK_CARD_BORDER, WORK_CARD_GROWN_HEIGHT_UNITS, WORK_EXPERIENCE, LETTER_BUNTING, BUBBLE_TITLE, LINE_TITLE, CORNER_BRACKET, WORK_TITLE, WORK_INTRO_TEXT, DOTS_DIVIDER_SOURCE, PROJECTS_TITLE, MORE_PROJECTS_NOTE_TEXT, MORE_TO_COME_NOTE_TEXT, HOBBIES, TICKET, TIMELINE_CAPTION } from "./constants";
 import { ticketGeometry, stubNudge } from "./ticketShape";
 
 
@@ -802,8 +802,8 @@ const pageList = [
       { type: "nameplate", heading: NAMEPLATE.heading, ownerName: NAMEPLATE.ownerName, links: SOCIAL_LINKS, x: 50, y: 110, width: 300 },
       // the email is on the nameplate's third line (y ≈ 342) and the last rule ends at y ≈ 376;
       // the note sits below the rules and the arrow curls up-left from it to the email
-      { type: "doodle", src: CURVED_ARROW_SOURCE, x: 163, y: 328, width: 100, rotation: 25, mirrored: true, gray: true },
-      { type: "text", text: SEND_LETTER_NOTE_TEXT, x: 195, y: 384, width: 170, fontSize: 26, font: "textExtraBold", color: COLORS.captionGray, align: "center", rotation: -4 },
+      { type: "doodle", src: CURVED_ARROW_SOURCE, x: 160, y: 335, width: 80, rotation: 40, mirrored: true, gray: true },
+      { type: "text", text: SEND_LETTER_NOTE_TEXT, x: 145, y: 384, width: 170, fontSize: 26, font: "textExtraBold", color: COLORS.captionGray, align: "center", rotation: -4 },
     ],
   },
 
@@ -811,7 +811,7 @@ const pageList = [
   {
     kind: "plain",
     items: [
-      { type: "photo", src: PROFILE_PHOTO_SOURCE, hoverCaption: PROFILE_PHOTO_HOVER_CAPTION, caption: "hey!", x: 28, y: 50, width: 136, height: 134, rotation: -3 },
+      { type: "photo", src: PROFILE_PHOTO_SOURCE, hoverCaption: PROFILE_PHOTO_HOVER_CAPTION, x: 28, y: 50, width: 136, height: 134, rotation: -3, isExpandable: true },
       tape(60, 40, 5),
       // narrow, so each group's name sits above its skills; a group darkens under the pointer; click to enlarge.
       // No heading, to leave room for the skills; the caption and arrow under the photo name it instead.
@@ -819,8 +819,8 @@ const pageList = [
       // the caption sits under the photo (whose frame ends at y ≈ 222); one arrow rises from beside it up onto the
       // photo's bottom-left, the other dips under, then rises right onto the Skills box's bottom-left corner
       { type: "text", text: EXPAND_CAPTION_TEXT, x: 28, y: 238, width: 100, fontSize: 20, font: "textExtraBold", color: COLORS.captionGray, align: "center", rotation: -4 },
-      { type: "doodle", src: CURVED_ARROW_SOURCE, x: 14, y: 236, width: 54, rotation: -60, gray: true },
-      { type: "doodle", src: CURVED_ARROW_SOURCE, x: 112, y: 262, width: 70, rotation: -15, flippedVertically: true, gray: true },
+      { type: "doodle", src: CURVED_ARROW_SOURCE, x: 4, y: 230, width: 58, rotation: -90, gray: true },
+      { type: "doodle", src: CURVED_ARROW_SOURCE, x: 110, y: 260, width: 60, rotation: -15, flippedVertically: true, gray: true },
       textBox("About me", "I'm a developer who loves learning anything from web development to data automation. Apart from technical work, I enjoy music, sports, art, and traveling. I'm always looking to meet new people and expand my comfort zone so reach out!", 30, 284, 340, 208, -1, { headingFontSize: PAGE_LAYOUT_UNITS.aboutMeHeadingFontSize, glowsTextOnHover: true, isExpandable: true }),
     ],
   },
@@ -830,13 +830,13 @@ const pageList = [
     kind: "plain",
     items: [
       // the school's name on a rounded paper card (x 80 to 320, y 34 to 136), one word a line,
-      // held up by red tape across the middle of its top edge
+      // pinned up by a red pushpin in the middle of its top edge
       textBox(null, null, 80, 34, 240, 102, -1, { isRounded: true }),
       { type: "text", text: EDUCATION.schoolLines, x: 80, y: 44, width: 240, fontSize: 34, font: "textExtraBold", color: COLORS.textBoxHeading, align: "center", rotation: -1 },
       // a black pen underline under each word, a little wider than it ("Northeastern" ≈ 150, "University" ≈ 116 wide)
       drawnUnderline({ centerX: 198, lineY: 81, length: 160, rotation: -1 }),
       drawnUnderline({ centerX: 199, lineY: 120, length: 124, rotation: -1 }),
-      { type: "tape", x: 200 - TAPE_WIDTH_UNITS / 2, y: 34 - TAPE_HEIGHT_UNITS / 2, width: TAPE_WIDTH_UNITS, rotation: 2, color: COLORS.tapeRed },
+      { type: "doodle", src: CONNECTOR_SOURCES.pushpin().source, x: 200 + CONNECTOR_PLACEMENT.pushpin.x, y: 34 + CONNECTOR_PLACEMENT.pushpin.y, width: CONNECTOR_PLACEMENT.pushpin.width },
       // degree, graduation, honors college and GPA on paper strips in a 2 × 2 grid under the card:
       // the long lines on the left column (228 wide), the short ones on the right (132 wide), 8 apart,
       // with 16 to each page side; rows 30 tall, 6 apart, from y 160 to 226

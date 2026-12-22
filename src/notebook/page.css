@@ -70,15 +70,6 @@
 /* Linked photos: children ignore the pointer so the <a> itself is the click target. */
 a.page-photo { display: block; color: inherit; text-decoration: none; cursor: pointer; }
 a.page-photo * { pointer-events: none; }
-.page-photo figcaption {
-  height: calc(var(--page-caption-height) * var(--page-unit));
-  padding-top: calc(var(--page-caption-padding-top) * var(--page-unit));
-  position: relative;
-  top: calc(var(--page-caption-shift-up) * -1 * var(--page-unit));
-  font: var(--font-weight-regular) calc(var(--page-caption-font-size) * var(--page-unit)) / 1 var(--font-title);
-  text-align: center;
-  color: var(--color-caption-ink);
-}
 
 .page-tape { height: calc(var(--item-height) * var(--page-unit)); }
 
