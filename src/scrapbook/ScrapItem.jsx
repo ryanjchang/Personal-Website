@@ -28,7 +28,7 @@ export function ScrapContent({ item }) {
           className="sb-text"
           style={{
             fontSize: `calc(${item.size || 48} * var(--u))`,
-            fontFamily: FONTS[item.font] || FONTS.scribble,
+            fontFamily: FONTS[item.font] || FONTS.title,
             color: item.color || undefined,
           }}
         >

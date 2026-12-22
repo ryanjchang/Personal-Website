@@ -171,7 +171,7 @@ export function Scrapbook({ layout }) {
       <div
         ref={boardRef}
         className={`sb-board ${EDIT_MODE && showGrid ? "sb-show-grid" : ""}`}
-        style={{ "--board-w": board.width, "--board-h": board.height, "--grid": board.grid, "--font-scribble": FONT_FAMILIES.scribble }}
+        style={{ "--board-w": board.width, "--board-h": board.height, "--grid": board.grid, "--font-title": FONT_FAMILIES.title }}
         onPointerDown={() => EDIT_MODE && setSelectedId(null)}
       >
         {items.map((item) => {

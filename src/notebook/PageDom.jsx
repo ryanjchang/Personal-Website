@@ -327,9 +327,9 @@ function NameplateItem({ item, positionStyle }) {
   );
 }
 
-// "400 40px 'Runethia', cursive" → weight / size / family as inline styles, the size in page units.
+// "400 40px 'Corethan', system-ui, sans-serif" → weight / size / family as inline styles, the size in page units.
 function fontStyleFor(font, fontSize) {
-  const fontText = PAGE_FONTS[font || "scribble"].replace("{size}", fontSize || DEFAULT_FONT_SIZE_UNITS);
+  const fontText = PAGE_FONTS[font || "text"].replace("{size}", fontSize || DEFAULT_FONT_SIZE_UNITS);
   const [, fontWeight, fontSizeUnits, fontFamily] = fontText.match(/^(?:(\d+) )?(\d+)px (.+)$/);
   return { fontFamily, fontWeight: fontWeight || 400, fontSize: `calc(${fontSizeUnits} * var(--page-unit))` };
 }
@@ -339,10 +339,13 @@ function fontStyleFor(font, fontSize) {
  * two-column table of label / value rows, or a checklist.
  */
 function TextBoxContent({ item }) {
-  // headingFontSize (page units) overrides the shared heading size for this box only
+  // headingFontSize (page units) overrides the shared heading size for this box only;
+  // headingFont (a PAGE_FONTS key) swaps the title font for another family and weight
+  const headingFontStyle = item.headingFont ? fontStyleFor(item.headingFont) : null;
   const headingStyle = {
     ...(item.headingColor && { background: item.headingColor }),
     ...(item.headingFontSize && { "--page-text-box-heading-font-size": item.headingFontSize }),
+    ...(headingFontStyle && { fontFamily: headingFontStyle.fontFamily, fontWeight: headingFontStyle.fontWeight }),
   };
   return (
     <>

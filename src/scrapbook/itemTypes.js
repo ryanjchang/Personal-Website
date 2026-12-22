@@ -4,7 +4,6 @@ import { FONT_FAMILIES } from "../notebook/constants";
 
 // The notebook's three fonts (loaded by notebook/fonts.css), plus a typewriter face.
 export const FONTS = {
-  scribble: FONT_FAMILIES.scribble,
   title: FONT_FAMILIES.title,
   text: FONT_FAMILIES.text,
   type: "'Special Elite', 'Courier New', monospace",
@@ -42,5 +41,5 @@ export const CONTENT_FIELDS = {
 export const NEW_ITEMS = {
   photo: { w: 320, src: "/pictures/projects/website-icon.png", caption: "caption", frame: "polaroid", tape: true },
   note: { w: 280, text: "new note", color: "#fff3a8" },
-  text: { w: 360, text: "Heading", size: 56, font: "scribble" },
+  text: { w: 360, text: "Heading", size: 56, font: "title" },
 };

@@ -12,7 +12,6 @@ export const WEB_FONTS = [
   { source: "corethan/Corethan.otf", output: "corethan-regular.woff2" },
   { source: "corethan/Corethan Bold.otf", output: "corethan-bold.woff2" },
   { source: "corethan/Corethan Extra Bold.otf", output: "corethan-extra-bold.woff2" },
-  { source: "runethia/Runethia.otf", output: "runethia.woff2" },
   { source: "school/SchoolSerif.otf", output: "school-serif.woff2" }, // made by npm run fonts:school
 ];
 

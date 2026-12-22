@@ -96,7 +96,7 @@ a.sb-item:hover {
 }
 
 .sb-photo figcaption {
-  font-family: var(--font-scribble);
+  font-family: var(--font-title);
   font-size: calc(30 * var(--u));
   text-align: center;
   padding-top: calc(6 * var(--u));
@@ -119,7 +119,7 @@ a.sb-item:hover {
   box-sizing: border-box;
   height: 100%;
   padding: calc(22 * var(--u));
-  font-family: var(--font-scribble);
+  font-family: var(--font-title);
   font-size: calc(30 * var(--u));
   line-height: 1.2;
   white-space: pre-wrap;

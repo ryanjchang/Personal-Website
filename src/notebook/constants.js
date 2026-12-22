@@ -15,14 +15,13 @@ export const PAGE_HEIGHT_UNITS = 520;
 // open one shows a thin board border around its pages.
 export const COVER_OVERHANG_UNITS = 8;
 
-// The notebook's font stacks: Rustyne for titles, Corethan (400 regular, 700
-// bold, 800 extra bold) for all other text, Runethia for scribbled captions
-// such as arrow notes, and Inter (sans) for the section tabs. Loaded by
+// The notebook's font stacks: Rustyne for titles (and the profile photo's caption),
+// Corethan (400 regular, 700 bold, 800 extra bold) for all other text, and Inter
+// (sans) for the section tabs. Loaded by
 // fonts.css and index.css; reach CSS as --font-title etc.
 export const FONT_FAMILIES = {
   title: "'Rustyne', cursive",
   text: "'Corethan', system-ui, sans-serif",
-  scribble: "'Runethia', cursive",
   sans: "'Inter', system-ui, sans-serif",
   school: "'School Serif', Georgia, serif", // traced from the school's wordmark: only the letters of "Northeastern University"
 };
@@ -33,7 +32,6 @@ export const FONT_WEIGHTS = {
 };
 
 export const PAGE_FONTS = {
-  scribble: `${FONT_WEIGHTS.regular} {size}px ${FONT_FAMILIES.scribble}`,
   title: `{size}px ${FONT_FAMILIES.title}`,
   text: `${FONT_WEIGHTS.regular} {size}px ${FONT_FAMILIES.text}`,
   textExtraBold: `${FONT_WEIGHTS.extraBold} {size}px ${FONT_FAMILIES.text}`, // easier to read than regular
@@ -203,9 +201,9 @@ export const BOX_LABEL = {
   fileViewBox: { left: -12, top: -12, width: 174, height: 104 },
   fileBoxWidth: 150,
   fileBoxHeight: 80,
-  font: "scribble",
+  font: "text",
   fontSizeToBoxHeight: 0.38, // the name's font size ÷ the box's height on the page
-  scribbleCharacterWidthEm: 0.5, // a letter's average width in Runethia (the scribble font), mixed case, for fitting long names
+  textCharacterWidthEm: 0.5, // a letter's average width in the box's font, mixed case, for fitting long names
   nameSidePaddingShare: 0.08, // of the box's width, kept clear between the name and each side
 };
 
@@ -1150,7 +1148,7 @@ export const WORK_TITLE = "Experience"; // between two drawn lines (LINE_TITLE);
 // ---------------------------------------------------------------- projects page
 export const PROJECTS_TITLE = "Projects"; // hung on the bunting, one letter per flag
 export const MORE_PROJECTS_NOTE_TEXT = "Development in progress"; // under the last tickets, on page 10
-export const MORE_TO_COME_NOTE_TEXT = "more to come!"; // in cursive on the inside back cover
+export const MORE_TO_COME_NOTE_TEXT = "more to come!"; // in print on the inside back cover
 export const WORK_INTRO_TEXT =
   "I'm looking for summer internships anywhere in the U.S! Open to software engineering, data science, and product management.";
 export const DOTS_DIVIDER_SOURCE = "/scrapbook/dividers/pen-dots.svg";
@@ -1407,9 +1405,10 @@ export const PAGE_LAYOUT_UNITS = {
   photoPadding: 8,
   photoShadowOffsetY: 3,
   photoShadowBlur: 8,
-  captionHeight: 22,
-  captionPaddingTop: 8,
-  captionFontSize: 20,
+  captionHeight: 30,
+  captionPaddingTop: 0,
+  captionShiftUp: 8, // the caption's text is nudged up this far without changing the frame's size
+  captionFontSize: 40, // the profile photo's "hey!" (the only framed photo with a caption)
   notePadding: 18,
   noteFontSize: 26,
   noteShadowOffsetY: 4,

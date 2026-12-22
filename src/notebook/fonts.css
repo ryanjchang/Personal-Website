@@ -1,10 +1,9 @@
-/* The notebook's three fonts, served from public/fonts as .woff2
+/* The notebook's fonts, served from public/fonts as .woff2
    files that scripts/web-fonts/build.mjs makes (npm run fonts:web). Their family names
    match FONT_FAMILIES in constants.js, which reaches CSS as --font-title,
-   --font-text and --font-scribble.
-   - Rustyne: titles (banners, headings, names)
+   --font-text and --font-school.
+   - Rustyne: titles (banners, headings, names) and the profile photo's caption
    - Corethan: all other text, in regular, bold and extra bold
-   - Runethia: scribbled captions, such as arrow notes
    - School Serif: "Northeastern University" on the Education banners, traced from the
      school's wordmark by scripts/school-font/build.mjs (only those letters exist)
    Inter (the tabs' --font-sans) is loaded from Google Fonts in index.css. */
@@ -41,13 +40,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Runethia";
-  src: url("/fonts/runethia.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
 
 @font-face {
   font-family: "School Serif";

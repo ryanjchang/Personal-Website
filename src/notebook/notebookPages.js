@@ -811,7 +811,7 @@ const pageList = [
   {
     kind: "plain",
     items: [
-      { type: "photo", src: PROFILE_PHOTO_SOURCE, hoverCaption: PROFILE_PHOTO_HOVER_CAPTION, caption: "hey!", x: 28, y: 50, width: 136, height: 126, rotation: -3 },
+      { type: "photo", src: PROFILE_PHOTO_SOURCE, hoverCaption: PROFILE_PHOTO_HOVER_CAPTION, caption: "hey!", x: 28, y: 50, width: 136, height: 134, rotation: -3 },
       tape(60, 40, 5),
       // narrow, so each group's name sits above its skills; a group darkens under the pointer; click to enlarge.
       // No heading, to leave room for the skills; the caption and arrow under the photo name it instead.
@@ -864,7 +864,7 @@ const pageList = [
       ...cornerBrackets({ x: 52, y: 142, width: 296, height: 104, toolName: "pen" }),
       { type: "text", text: WORK_INTRO_TEXT, x: 52, y: 142, width: 296, fontSize: 24, font: "textExtraBold", color: COLORS.textBoxBody, rotation: -1 },
       { type: "doodle", src: DOTS_DIVIDER_SOURCE, x: 50, y: 278, width: 300 },
-      textBox("To do", null, 40, 352, 320, 140, -1, { checklist: TODO_LIST, highlightsRowOnHover: true, headingFontSize: PAGE_LAYOUT_UNITS.todoHeadingFontSize }),
+      textBox("To do", null, 40, 352, 320, 140, -1, { checklist: TODO_LIST, highlightsRowOnHover: true, headingFontSize: PAGE_LAYOUT_UNITS.todoHeadingFontSize, headingFont: "textExtraBold" }),
     ],
   },
 
@@ -885,7 +885,7 @@ const pageList = [
     kind: "plain",
     items: [
       ...projectTickets(10),
-      { type: "text", text: MORE_PROJECTS_NOTE_TEXT, x: 50, y: 375, width: 300, fontSize: 30, color: COLORS.captionGray, align: "center", rotation: -3 },
+      { type: "text", text: MORE_PROJECTS_NOTE_TEXT, x: 50, y: 375, width: 300, fontSize: 30, font: "textExtraBold", color: COLORS.captionGray, align: "center", rotation: -3 },
     ],
   },
 
@@ -909,7 +909,7 @@ const pageList = [
   // 16 — page 16: inside back cover, with a note that more is on the way
   {
     kind: "inside",
-    items: [{ type: "text", text: MORE_TO_COME_NOTE_TEXT, x: 50, y: 236, width: 300, fontSize: 40, font: "scribble", color: COLORS.captionGray, align: "center", rotation: -3 }],
+    items: [{ type: "text", text: MORE_TO_COME_NOTE_TEXT, x: 50, y: 236, width: 300, fontSize: 40, font: "textExtraBold", color: COLORS.captionGray, align: "center", rotation: -3 }],
   },
   // 17 — back cover
   { kind: "backcover", items: [] },

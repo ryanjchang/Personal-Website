@@ -73,7 +73,9 @@ a.page-photo * { pointer-events: none; }
 .page-photo figcaption {
   height: calc(var(--page-caption-height) * var(--page-unit));
   padding-top: calc(var(--page-caption-padding-top) * var(--page-unit));
-  font: var(--font-weight-regular) calc(var(--page-caption-font-size) * var(--page-unit)) / 1 var(--font-scribble);
+  position: relative;
+  top: calc(var(--page-caption-shift-up) * -1 * var(--page-unit));
+  font: var(--font-weight-regular) calc(var(--page-caption-font-size) * var(--page-unit)) / 1 var(--font-title);
   text-align: center;
   color: var(--color-caption-ink);
 }
@@ -83,7 +85,7 @@ a.page-photo * { pointer-events: none; }
 .page-note {
   height: calc(var(--item-height) * var(--page-unit));
   padding: calc(var(--page-note-padding) * var(--page-unit));
-  font: var(--font-weight-regular) calc(var(--page-note-font-size) * var(--page-unit)) / 1.2 var(--font-scribble);
+  font: var(--font-weight-regular) calc(var(--page-note-font-size) * var(--page-unit)) / 1.2 var(--font-text);
   color: var(--color-note-ink);
   box-shadow: 0 calc(var(--page-note-shadow-offset-y) * var(--page-unit)) calc(var(--page-note-shadow-blur) * var(--page-unit)) rgba(var(--notebook-shadow-rgb), 0.22);
 }
@@ -97,7 +99,7 @@ a.page-photo * { pointer-events: none; }
   align-items: center;
   justify-content: center;
   background: var(--color-photo-placeholder);
-  font: var(--font-weight-regular) calc(var(--page-photo-placeholder-font-size) * var(--page-unit)) / 1 var(--font-scribble);
+  font: var(--font-weight-regular) calc(var(--page-photo-placeholder-font-size) * var(--page-unit)) / 1 var(--font-text);
   color: var(--color-muted-note);
 }
 
