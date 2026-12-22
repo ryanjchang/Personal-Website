@@ -8,7 +8,7 @@
 // cover aren't numbered.
 // Coordinates are page units on a PAGE_WIDTH_UNITS × PAGE_HEIGHT_UNITS page.
 
-import { ACTIVITIES, CLOUD_LABEL, PLAYING_CARD, QUARTER_NOTE, COLORS, LETTER_CIRCLES, FLAG_ARROW, TITLE_CHARACTER_WIDTH_EM, FRONT_COVER_PAGE_NUMBER, HEADING_BANNER, NAMEPLATE, POLE_FLAG, SIDE_FLAG, HANGING_FLAG, PAGE_WIDTH_UNITS, PROJECTS, CONNECTOR_PLACEMENT, CONNECTOR_SOURCES, PAGE_LAYOUT_UNITS, COURSEWORK, COURSEWORK_PREVIEW, CURVED_ARROW_SOURCE, RIBBON_BANNER, SCROLL_BANNER, EDUCATION, IF_FOUND_NOTE_TEXT, SKILLS_CAPTION_TEXT, PROFILE_PHOTO_SOURCE, PROFILE_PHOTO_HOVER_CAPTION, SKILL_GROUPS, SOCIAL_LINKS, TAPE_WIDTH_UNITS, TAPE_HEIGHT_UNITS, TAPE_LABEL, TEXT_LINE_HEIGHT, TODO_LIST, WORK_CARD_BORDER, WORK_CARD_GROWN_HEIGHT_UNITS, WORK_EXPERIENCE, LETTER_BUNTING, BUBBLE_TITLE, LINE_TITLE, CORNER_BRACKET, WORK_TITLE, WORK_INTRO_TEXT, DOTS_DIVIDER_SOURCE, PROJECTS_TITLE, MORE_PROJECTS_NOTE_TEXT, MORE_TO_COME_NOTE_TEXT, HOBBIES, TICKET, TIMELINE_CAPTION } from "./constants";
+import { ACTIVITIES, CLOUD_LABEL, PLAYING_CARD, QUARTER_NOTE, COLORS, LETTER_CIRCLES, FLAG_ARROW, TITLE_CHARACTER_WIDTH_EM, FRONT_COVER_PAGE_NUMBER, HEADING_BANNER, NAMEPLATE, POLE_FLAG, SIDE_FLAG, HANGING_FLAG, PAGE_WIDTH_UNITS, PROJECTS, CONNECTOR_PLACEMENT, CONNECTOR_SOURCES, PAGE_LAYOUT_UNITS, COURSEWORK, COURSEWORK_PREVIEW, CURVED_ARROW_SOURCE, RIBBON_BANNER, SCROLL_BANNER, EDUCATION, SEND_LETTER_NOTE_TEXT, EXPAND_CAPTION_TEXT, DETAILS_CAPTION_TEXT, PROFILE_PHOTO_SOURCE, PROFILE_PHOTO_HOVER_CAPTION, SKILL_GROUPS, SOCIAL_LINKS, TAPE_WIDTH_UNITS, TAPE_HEIGHT_UNITS, TAPE_LABEL, TEXT_LINE_HEIGHT, TODO_LIST, WORK_CARD_BORDER, WORK_CARD_GROWN_HEIGHT_UNITS, WORK_EXPERIENCE, LETTER_BUNTING, BUBBLE_TITLE, LINE_TITLE, CORNER_BRACKET, WORK_TITLE, WORK_INTRO_TEXT, DOTS_DIVIDER_SOURCE, PROJECTS_TITLE, MORE_PROJECTS_NOTE_TEXT, MORE_TO_COME_NOTE_TEXT, HOBBIES, TICKET, TIMELINE_CAPTION } from "./constants";
 import { ticketGeometry, stubNudge } from "./ticketShape";
 
 
@@ -113,6 +113,17 @@ const roleAndDateCaption = (job) => ({
   subtextFont: TIMELINE_CAPTION.dateFont,
   subtextFontSize: TIMELINE_CAPTION.dateFontSize,
 });
+
+/**
+ * A gray "Click for details" note above and to the right of a timeline's first photo, with a curved
+ * arrow from the note's left end down onto the photo's top-right corner. x, y: the note's top-left.
+ */
+function detailsHint({ x, y }) {
+  return [
+    { type: "text", text: DETAILS_CAPTION_TEXT, x, y, width: 150, fontSize: 20, font: "textExtraBold", color: COLORS.captionGray, align: "center", rotation: -3 },
+    { type: "doodle", src: CURVED_ARROW_SOURCE, x: x - 44, y: y + 8, width: 50, rotation: -30, mirrored: true, gray: true },
+  ];
+}
 
 /**
  * Photos on a swooping grey line, alternating left and right, each with a black caption on the
@@ -792,7 +803,7 @@ const pageList = [
       // the email is on the nameplate's third line (y ≈ 342) and the last rule ends at y ≈ 376;
       // the note sits below the rules and the arrow curls up-left from it to the email
       { type: "doodle", src: CURVED_ARROW_SOURCE, x: 163, y: 328, width: 100, rotation: 25, mirrored: true, gray: true },
-      { type: "text", text: IF_FOUND_NOTE_TEXT, x: 215, y: 384, width: 130, fontSize: 26, font: "textExtraBold", color: COLORS.captionGray, align: "center", rotation: -4 },
+      { type: "text", text: SEND_LETTER_NOTE_TEXT, x: 195, y: 384, width: 170, fontSize: 26, font: "textExtraBold", color: COLORS.captionGray, align: "center", rotation: -4 },
     ],
   },
 
@@ -805,10 +816,12 @@ const pageList = [
       // narrow, so each group's name sits above its skills; a group darkens under the pointer; click to enlarge.
       // No heading, to leave room for the skills; the caption and arrow under the photo name it instead.
       textBox(null, null, 182, 36, 196, 230, 2, { label: "Skills", rows: SKILL_GROUPS, isStacked: true, highlightsRowOnHover: true, isExpandable: true }),
-      // the caption sits under the photo; the arrow dips under, then rises right onto the Skills box's bottom-left corner
-      { type: "text", text: SKILLS_CAPTION_TEXT, x: 94, y: 257, width: 60, fontSize: 20, font: "textExtraBold", color: COLORS.captionGray, align: "center", rotation: -4 },
-      { type: "doodle", src: CURVED_ARROW_SOURCE, x: 124, y: 258, width: 70, rotation: -20, flippedVertically: true, gray: true },
-      textBox("About me", "I'm a developer who loves learning anything from web development to data automation. Apart from technical work, I enjoy music, sports, art, and traveling. I'm always looking to meet new people and expand my comfort zone so reach out!", 30, 284, 340, 208, -1, { headingFontSize: PAGE_LAYOUT_UNITS.aboutMeHeadingFontSize, glowsTextOnHover: true }),
+      // the caption sits under the photo (whose frame ends at y ≈ 222); one arrow rises from beside it up onto the
+      // photo's bottom-left, the other dips under, then rises right onto the Skills box's bottom-left corner
+      { type: "text", text: EXPAND_CAPTION_TEXT, x: 28, y: 238, width: 100, fontSize: 20, font: "textExtraBold", color: COLORS.captionGray, align: "center", rotation: -4 },
+      { type: "doodle", src: CURVED_ARROW_SOURCE, x: 14, y: 236, width: 54, rotation: -60, gray: true },
+      { type: "doodle", src: CURVED_ARROW_SOURCE, x: 112, y: 262, width: 70, rotation: -15, flippedVertically: true, gray: true },
+      textBox("About me", "I'm a developer who loves learning anything from web development to data automation. Apart from technical work, I enjoy music, sports, art, and traveling. I'm always looking to meet new people and expand my comfort zone so reach out!", 30, 284, 340, 208, -1, { headingFontSize: PAGE_LAYOUT_UNITS.aboutMeHeadingFontSize, glowsTextOnHover: true, isExpandable: true }),
     ],
   },
 
@@ -840,7 +853,7 @@ const pageList = [
   },
 
   // 4 — page 4: Education timeline
-  { kind: "plain", items: photoTimeline(ACTIVITIES, { captionFor: blurbCaption }) },
+  { kind: "plain", items: [...photoTimeline(ACTIVITIES, { captionFor: blurbCaption }), ...detailsHint({ x: 194, y: 6 })] },
 
   // 5 — page 5: Work (layout from paint/work.paint): the title between two drawn lines, a few lines
   // about work marked off by pen corner brackets, a dotted divider, and the to-do list at the bottom
@@ -856,7 +869,7 @@ const pageList = [
   },
 
   // 6 — page 6: Work timeline
-  { kind: "plain", items: photoTimeline(WORK_EXPERIENCE, { top: 22, rowStep: 94, imageHeight: 96, grownHeightUnits: WORK_CARD_GROWN_HEIGHT_UNITS, captionFor: roleAndDateCaption }) },
+  { kind: "plain", items: [...photoTimeline(WORK_EXPERIENCE, { top: 22, rowStep: 94, imageHeight: 96, grownHeightUnits: WORK_CARD_GROWN_HEIGHT_UNITS, captionFor: roleAndDateCaption }), ...detailsHint({ x: 198, y: 2 })] },
 
   // 7 — page 7: Projects: the title on bunting across the top, then three project tickets
   { kind: "plain", items: [...letterBunting(PROJECTS_TITLE, { left: 8, right: 392, top: 14, toolName: "pen" }), ...projectTickets(7)] },

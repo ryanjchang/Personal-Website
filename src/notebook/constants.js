@@ -577,9 +577,11 @@ export const NAMEPLATE = {
   nameBoxHeightRatio: 1.4, // name box height ÷ name font size: room for ascenders, descenders and the tilt
 };
 // A handwritten note under the nameplate, with an arrow pointing up at the email line.
-export const IF_FOUND_NOTE_TEXT = "if found, contact me";
-// A handwritten caption under the About me photo, with an arrow pointing right at the (unheaded) Skills box.
-export const SKILLS_CAPTION_TEXT = "skills";
+export const SEND_LETTER_NOTE_TEXT = "send me a letter!";
+// A handwritten caption under the About me photo, with one arrow up at the photo and one right at the (unheaded) Skills box.
+export const EXPAND_CAPTION_TEXT = "Click to\nexpand";
+// A handwritten note above the first photo on the Education and Work timelines, with an arrow down at it.
+export const DETAILS_CAPTION_TEXT = "Click for details";
 
 export const PROFILE_PHOTO_SOURCE = `${HOME_PICTURE_FOLDER}/Ryan%20Chang%20photo.png`;
 export const PROFILE_PHOTO_HOVER_CAPTION = ""; // shown when the photo is hovered; "" shows nothing
@@ -587,6 +589,7 @@ export const NORTHEASTERN_LOGO_SOURCE = `${EDUCATION_PICTURE_FOLDER}/northeaster
 export const CURVED_ARROW_SOURCE = "/scrapbook/arrows/pencil-curved.svg";
 // The doodles are drawn in navy ink; this turns them into soft pencil grey.
 export const DOODLE_GRAY_FILTER = "grayscale(1) opacity(0.55)";
+export const DOODLE_BLACK_FILTER = "brightness(0)"; // a pencil doodle inked solid black (the "and more" arrows)
 
 // ---------------------------------------------------------------- connectors
 // What holds a frameless photo to the page. A paper clip comes in two parts:
@@ -1245,6 +1248,8 @@ export const COLORS = {
   textBoxBody: "#4a4238",
   textBoxRule: "rgba(74, 66, 56, 0.3)", // table lines
   textBoxText: "#000000", // About me, skill groups, coursework and to-do rows
+  flipBackInk: "#000000", // everything on a card's detailed back (Education, Work, Projects): title and date, subtitle, links, bullets, tech tree
+  moreNoteInk: "#000000", // "and more!" under a shortened list (its arrow is inked black by DOODLE_BLACK_FILTER)
   timelineCaptionInk: "#000000", // the blurb (Education) or role and dates (Work) beside each timeline photo
   bannerText: "#ffffff", // writing on the red and black draping banners
   arrowNoteInk: "#2c3c6b", // navy, like the sticky-note outline (Image-Generation-Guidelines.md)
@@ -1434,6 +1439,9 @@ export const PAGE_LAYOUT_UNITS = {
   todoHeadingFontSize: 28, // the Experience page's "To do" heading, matching About me
   textBoxHeadingMarginBottom: 6,
   textBoxBodyFontSize: 20,
+  // Corethan has no semi bold: a thin outline in the text's own colour thickens the regular
+  // weight a little (regular-weight text in text boxes and on card backs; page.css). 0 is plain regular; about 1 nears bold.
+  regularTextStrokeWidth: 0.2,
   textBoxShadowOffsetY: 3,
   textBoxShadowBlur: 8,
   textBoxTableLabelWidth: 92,
@@ -1520,6 +1528,7 @@ export const NOTEBOOK_CSS_VARIABLES = {
   "--page-height-units": PAGE_HEIGHT_UNITS,
   "--cover-overhang-units": COVER_OVERHANG_UNITS,
   "--doodle-gray-filter": DOODLE_GRAY_FILTER,
+  "--doodle-black-filter": DOODLE_BLACK_FILTER,
   "--sticky-background-size": STICKY_BACKGROUND_SIZE,
   "--paper-noise-tile-size-units": PAPER_NOISE.tileSizePageUnits,
   "--sticky-background-position": STICKY_BACKGROUND_POSITION,
