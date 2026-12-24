@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { PageDom } from "./PageDom";
-import { ContactLetter, ContactLetterContext } from "./ContactLetter";
-import { Chevron } from "./Chevron";
-import { MobileNotebook } from "./MobileNotebook";
-import { SimpleModeLink } from "./SimpleModeLink";
-import { useIsNarrowScreen } from "./useIsNarrowScreen";
-import { playNotebookSound, preloadNotebookSounds } from "./notebookSounds";
-import { pages, SECTIONS, PAGE_COUNT, leftPageIndexForPageNumber, pageNumberForLeftPageIndex } from "./notebookPages";
+import { PageDom } from "./pages/PageDom";
+import { ContactLetter, ContactLetterContext } from "./contactLetter/ContactLetter";
+import { Chevron } from "./shared/Chevron";
+import { MobileNotebook } from "./mobile/MobileNotebook";
+import { useIsNarrowScreen } from "./mobile/useIsNarrowScreen";
+import { playNotebookSound, preloadNotebookSounds } from "./shared/notebookSounds";
+import { pages, SECTIONS, PAGE_COUNT, leftPageIndexForPageNumber, pageNumberForLeftPageIndex } from "./pages/notebookPages";
 import {
   SPRING_STIFFNESS,
   SPRING_DAMPING,
@@ -33,10 +32,12 @@ import {
   ENLARGED_ITEM_SELECTOR,
   PAGE_WIDTH_UNITS,
   NOTEBOOK_CSS_VARIABLES,
+  SIMPLE_MODE_LINK_TEXT,
 } from "./constants";
-import "./fonts.css";
-import "./page.css";
-import "./notebook.css";
+import { SIMPLE_ROUTE_PATH } from "../simple/constants";
+import "./styles/fonts.css";
+import "./pages/page.css";
+import "./styles/notebook.css";
 
 // The notebook: a CSS 3D "stiff hinge" book. Each sheet is one 3D element with a
 // front face (a right-hand page) and a back face (the left-hand page once
@@ -465,9 +466,11 @@ function BookNotebook({ initialPageIndex, onShownPageChange, isLetterOpen, onClo
 
   return (
     <main className="notebook" style={NOTEBOOK_CSS_VARIABLES}>
-      {/* Front cover only: the switch to the simple page (kept in place, hidden, once the cover opens). */}
+      {/* Front cover only: a link to the simple page (kept in place, hidden, once the cover opens). */}
       <div className="notebook-simple-mode-row">
-        <SimpleModeLink isVisible={closedSide === "front"} />
+        <a className="notebook-simple-mode-link" href={SIMPLE_ROUTE_PATH} inert={closedSide !== "front"}>
+          {SIMPLE_MODE_LINK_TEXT}
+        </a>
       </div>
 
       <div className="notebook-stage">

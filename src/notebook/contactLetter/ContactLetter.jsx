@@ -1,7 +1,7 @@
 import { createContext, useEffect, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
-import { CONTACT_LETTER } from "./constants";
-import { paperNoiseUrl } from "./paperNoise";
+import { CONTACT_LETTER } from "../constants";
+import { paperNoiseUrl } from "../shared/paperNoise";
 import "./contactLetter.css";
 
 // A sheet of ruled paper, written as a letter to Ryan:

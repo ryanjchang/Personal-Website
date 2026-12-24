@@ -1,5 +1,5 @@
 // Values for the simple page (/simple): a plain, scrollable version of the
-// notebook. Its content comes from ../notebook/constants.js so both stay in sync.
+// notebook. Its content comes from ../content/siteContent.js, shared with the notebook.
 
 import { COLORS } from "../notebook/constants";
 

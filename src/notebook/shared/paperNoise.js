@@ -1,5 +1,5 @@
 // One shared paper-grain tile, used as a background on every page.
-import { PAPER_NOISE } from "./constants";
+import { PAPER_NOISE } from "../constants";
 
 let noiseTile;
 

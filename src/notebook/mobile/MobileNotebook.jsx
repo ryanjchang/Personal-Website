@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { PageDom } from "./PageDom";
-import { ContactLetter } from "./ContactLetter";
-import { Chevron } from "./Chevron";
+import { PageDom } from "../pages/PageDom";
+import { ContactLetter } from "../contactLetter/ContactLetter";
+import { Chevron } from "../shared/Chevron";
 import { MobileSectionMenu } from "./MobileSectionMenu";
-import { SimpleModeLink } from "./SimpleModeLink";
-import { pages, MENU_ENTRIES, PAGE_COUNT } from "./notebookPages";
-import { MOBILE_SWIPE_MIN_DISTANCE_PX, PAGE_TURN_HINT_TEXT, PAGE_TURN_KEYS, NOTEBOOK_CSS_VARIABLES, ENLARGED_ITEM_SELECTOR } from "./constants";
-import "./fonts.css";
-import "./page.css";
-import "./notebook.css";
+import { pages, MENU_ENTRIES, PAGE_COUNT } from "../pages/notebookPages";
+import { MOBILE_SWIPE_MIN_DISTANCE_PX, PAGE_TURN_HINT_TEXT, PAGE_TURN_KEYS, NOTEBOOK_CSS_VARIABLES, ENLARGED_ITEM_SELECTOR, SIMPLE_MODE_LINK_TEXT } from "../constants";
+import { SIMPLE_ROUTE_PATH } from "../../simple/constants";
+import "../styles/fonts.css";
+import "../pages/page.css";
+import "../styles/notebook.css";
 import "./mobileNotebook.css";
 
 // The notebook on a narrow screen: one page at a time, every page in order from
@@ -112,8 +112,10 @@ export function MobileNotebook({ initialPageIndex, onShownPageChange, isLetterOp
     >
       <div className="notebook-mobile-column">
         <header className="notebook-mobile-header">
-          {/* Front cover only: the switch to the simple page, on the left of the menu row. */}
-          <SimpleModeLink isVisible={shownPosition === 0} />
+          {/* Front cover only: a link to the simple page, on the left of the menu row (kept in place, hidden, on other pages). */}
+          <a className="notebook-simple-mode-link" href={SIMPLE_ROUTE_PATH} inert={shownPosition !== 0}>
+            {SIMPLE_MODE_LINK_TEXT}
+          </a>
           <MobileSectionMenu currentSectionId={sectionIdForPageIndex(shownPage.index)} onSelectSection={goToSection} />
         </header>
 

@@ -1,4 +1,4 @@
-// The shape of a project ticket (TICKET in constants.js): a ticket with its stub torn off, the
+// The shape of a project ticket (TICKET in constants/pageArt.js): a ticket with its stub torn off, the
 // two pieces sitting a gap apart with matching ragged edges where they tore.
 //
 // A ticket is laid out in its own frame first: length along x, height along y, the stub at the
@@ -9,7 +9,7 @@
 //   "stubBottom" down the page, stub at the bottom
 // Every number is in page units.
 
-import { TICKET } from "./constants";
+import { TICKET } from "../constants";
 
 /** A repeatable random number generator: the same seed gives the same tear every time. */
 function seededRandom(seed) {

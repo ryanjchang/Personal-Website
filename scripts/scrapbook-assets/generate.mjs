@@ -1608,7 +1608,7 @@ Object.keys(ARROW_TOOLS).forEach((toolName, toolIndex) => {
 
 // ================================================================ LETTER BUNTING
 // A title hung one letter per coloured flag on a sagging line. The page writes the letters and works out
-// where each flag hangs from the same DRAWN_LETTER_BUNTING numbers (LETTER_BUNTING in src/notebook/constants.js).
+// where each flag hangs from the same DRAWN_LETTER_BUNTING numbers (LETTER_BUNTING in src/notebook/constants/pageArt.js).
 GROUP = "Letter bunting";
 
 /** The bunting's line: from (0, startY) to (stringLength, endY), dipping sag at its middle. */
@@ -1690,7 +1690,7 @@ Object.keys(ARROW_TOOLS).forEach((toolName, toolIndex) => {
 
 // ================================================================ BUBBLES
 // Small circles in rows above and below a title, empty and filled in turn (BUBBLE_TITLE in
-// src/notebook/constants.js places them). Comes after the letter circles: it draws with their helpers.
+// src/notebook/constants/pageArt.js places them). Comes after the letter circles: it draws with their helpers.
 GROUP = "Bubbles";
 
 /** The circle's points pulled toward its middle by share, for the ink inside a filled bubble. */

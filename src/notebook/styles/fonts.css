@@ -1,6 +1,6 @@
 /* The notebook's fonts, served from public/fonts as .woff2
    files that scripts/web-fonts/build.mjs makes (npm run fonts:web). Their family names
-   match FONT_FAMILIES in constants.js, which reaches CSS as --font-title,
+   match FONT_FAMILIES in constants/pageGeometry.js, which reaches CSS as --font-title,
    --font-text and --font-school.
    - Rustyne: titles (banners, headings, names)
    - Corethan: all other text, in regular, bold and extra bold

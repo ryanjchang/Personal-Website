@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MOBILE_BREAKPOINT_PX } from "./constants";
+import { MOBILE_BREAKPOINT_PX } from "../constants";
 
 const NARROW_SCREEN_QUERY = `(max-width: ${MOBILE_BREAKPOINT_PX}px)`;
 

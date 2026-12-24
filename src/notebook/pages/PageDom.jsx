@@ -1,5 +1,5 @@
 import { useContext, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { ContactLetterContext } from "./ContactLetter";
+import { ContactLetterContext } from "../contactLetter/ContactLetter";
 import {
   ARROW_NOTE,
   CURVED_ARROW_SOURCE,
@@ -22,15 +22,15 @@ import {
   TEXT_LINE_HEIGHT,
   TICKET,
   COLORS,
-} from "./constants";
-import { paperNoiseUrl } from "./paperNoise";
+} from "../constants";
+import { paperNoiseUrl } from "../shared/paperNoise";
 import { insetBox } from "./ticketShape";
 
 // Renders one page as DOM. Sizes use --page-unit (one page unit), defined in
 // page.css from the page's container width, so the page scales to any size.
 
 /**
- * A picture's optional hover caption (HOVER_CAPTION in constants.js): a handwritten label over the middle
+ * A picture's optional hover caption (HOVER_CAPTION in constants/pageArt.js): a handwritten label over the middle
  * of the picture, shown by page.css while its photo is hovered or focused at rest. Nothing when empty.
  * aria-hidden: the photo's own label or alt text already carries it for screen readers.
  */

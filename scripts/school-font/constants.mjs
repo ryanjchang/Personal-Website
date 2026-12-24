@@ -4,7 +4,7 @@
 
 export const SOURCE_IMAGE = "scripts/school-font/northeastern-wordmark.png";
 export const OUTPUT_FONT = "scripts/scrapbook-assets/fonts/school/SchoolSerif.otf";
-export const FONT_FAMILY_NAME = "School Serif"; // must match FONT_FAMILIES.school in src/notebook/constants.js
+export const FONT_FAMILY_NAME = "School Serif"; // must match FONT_FAMILIES.school in src/notebook/constants/pageGeometry.js
 
 // Where the wordmark is in the image. Ink left of wordmarkLeft (the red seal) is ignored,
 // and each line of the wordmark is the band of rows between its top and bottom.

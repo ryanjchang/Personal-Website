@@ -3,7 +3,7 @@
 
 // ---------------------------------------------------------------- shared
 // The font for text drawn into assets (the cover title), relative to this folder: Rustyne,
-// the notebook's title font (FONT_FAMILIES.title in src/notebook/constants.js).
+// the notebook's title font (FONT_FAMILIES.title in src/notebook/constants/pageGeometry.js).
 export const TITLE_FONT_FILE = "./fonts/rustyne/Rustyne.ttf";
 export const SHADOW_COLOR = "#2a1d10";
 export const NAVY_INK = "#2c3c6b";
@@ -48,7 +48,7 @@ export const STICKY_NOTE = {
 };
 
 // Muted colours made only as arrow notes and strip notes, on top of the sticky-note ones: the
-// section tabs' colours (COLORS.tab* in src/notebook/constants.js), each a touch lighter toward
+// section tabs' colours (COLORS.tab* in src/notebook/constants/colors.js), each a touch lighter toward
 // the bottom. New colours go at the end, so the notes already made keep their seeds.
 export const NOTE_TAB_COLORS = {
   periwinkle: { top: "#9aafd6", bottom: "#b0c1e0" },
@@ -77,7 +77,7 @@ export const ARROW_NOTE = {
 // A plain rectangle of sticky-note paper, stuck along its left end; the right end lifts a little.
 // Made at several lengths at one height (notes/strip-note/{color}-{length}.svg), so a strip of any
 // proportions uses the closest file and is stretched only by the small remainder. Change the
-// numbers together with STRIP_NOTE in src/notebook/constants.js.
+// numbers together with STRIP_NOTE in src/notebook/constants/pageArt.js.
 export const STRIP_NOTE = {
   lengths: [192, 256, 320, 384, 448, 512, 576], // 3 to 9 times the height
   height: 64,
@@ -265,7 +265,7 @@ export const DRAWN_BANNER = {
 // in from the top band's left. foldWidth and foldShift are picked so the fold is about 90% as thick
 // as the bands, measured square to its slant: foldWidth × gap ÷ hypot(gap, foldShift) ≈ 0.9 × height.
 // flapApexShare: how far along a flap's base its point sits. The site places it
-// (EDUCATION_DOUBLE_BANNER in src/notebook/constants.js), so change both together.
+// (EDUCATION_DOUBLE_BANNER in src/notebook/constants/pageArt.js), so change both together.
 export const DRAWN_DOUBLE_BANNER = {
   name: "education-double-drawn",
   tool: "pen",

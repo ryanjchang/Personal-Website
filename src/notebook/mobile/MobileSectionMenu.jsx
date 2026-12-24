@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { MENU_ENTRIES } from "./notebookPages";
+import { MENU_ENTRIES } from "../pages/notebookPages";
 
 // The narrow screen's stand-in for the section tabs: a hamburger button that
 // drops down the cover and the sections. Choosing one, tapping outside or pressing

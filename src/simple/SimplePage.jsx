@@ -2,13 +2,13 @@ import {
   ABOUT_ME,
   COURSEWORK,
   EDUCATION,
-  NAMEPLATE,
+  OWNER_NAME,
   PROJECTS,
   SKILL_GROUPS,
   SOCIAL_LINKS,
   WORK_EXPERIENCE,
   WORK_INTRO_TEXT,
-} from "../notebook/constants";
+} from "../content/siteContent";
 import {
   CONTENTS_HEADING,
   CONTENTS_LINKS,
@@ -19,7 +19,7 @@ import {
 } from "./constants";
 import "./simple.css";
 
-// The simple page (/simple): the notebook's content as one plain, scrollable page,
+// The simple page (/simple): the site's content as one plain, scrollable page,
 // for readers who'd rather not turn pages.
 
 // The notebook lists jobs oldest first; here the newest comes first.
@@ -178,7 +178,7 @@ export default function SimplePage() {
     <main className="simple-page" style={SIMPLE_CSS_VARIABLES}>
       <div className="simple-page-content">
         <header>
-          <h1>{NAMEPLATE.ownerName}</h1>
+          <h1>{OWNER_NAME}</h1>
           <p>{ABOUT_ME.text}</p>
           <a href="/">{NOTEBOOK_LINK_TEXT}</a>
         </header>

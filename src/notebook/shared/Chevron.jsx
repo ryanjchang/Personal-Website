@@ -1,4 +1,4 @@
-import { PAGE_TURN_ARROW_STROKE_WIDTH } from "./constants";
+import { PAGE_TURN_ARROW_STROKE_WIDTH } from "../constants";
 
 /** A hand-drawn chevron for the page-turn buttons. direction: "left" | "right". */
 export const Chevron = ({ direction }) => (

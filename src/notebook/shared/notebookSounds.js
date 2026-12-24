@@ -1,4 +1,4 @@
-import { NOTEBOOK_SOUNDS } from "./constants";
+import { NOTEBOOK_SOUNDS } from "../constants";
 
 // One preloaded <audio> per sound. Playing clones it, so overlapping plays stack
 // (several riffling sheets each get their own flip) instead of restarting one sound.

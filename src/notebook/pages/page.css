@@ -1,5 +1,5 @@
 /* Page rendering (PageDom): page surfaces and the items placed on them.
-   Colours (--color-*) and sizes (--page-*) come from constants.js through
+   Colours (--color-*) and sizes (--page-*) come from constants/ through
    NOTEBOOK_CSS_VARIABLES on the notebook's root element. */
 
 .page {
@@ -672,7 +672,7 @@ a.page-photo * { pointer-events: none; }
   .page-photo-expandable { transition: none; }
 }
 /* ---------------------------------------------------------------- hover caption
-   A picture's optional caption (HoverCaption in PageDom, HOVER_CAPTION in constants.js): a
+   A picture's optional caption (HoverCaption in PageDom, HOVER_CAPTION in constants/pageArt.js): a
    handwritten label on a paper chip over the middle of the picture, turning with it. It fades in while
    the photo is hovered (devices that can hover) or keyboard-focused, and only at rest, so it
    hides while the photo is flipped or enlarged. It ignores the pointer, so it never steals the
@@ -709,7 +709,7 @@ a.page-photo * { pointer-events: none; }
 }
 
 /* Regular-weight writing in text boxes and on card backs: a thin outline in the text's own
-   colour thickens it a little (Corethan has no semi bold; regularTextStrokeWidth in constants.js). */
+   colour thickens it a little (Corethan has no semi bold; regularTextStrokeWidth in constants/layout.js). */
 .page-text-box-body,
 .page-text-box-table td,
 .page-text-box-more,
@@ -957,7 +957,7 @@ a.page-photo * { pointer-events: none; }
 
 /* ---------------------------------------------------------------- sticky notes
    A flip photo drawn as a sticky note: both faces use the sticky art, cropped
-   to its paper square (--sticky-background-*, from constants.js). The front
+   to its paper square (--sticky-background-*, from constants/pageArt.js). The front
    shows the hobby's name; the back, its description. */
 .page-flip-photo-sticky .page-flip-photo-face {
   background: var(--sticky-source) var(--sticky-background-position) / var(--sticky-background-size) no-repeat;

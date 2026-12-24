@@ -1,5 +1,5 @@
 /* The notebook on a narrow screen: one page, centred, with turn buttons under it.
-   Distances (--layout-mobile-*) come from LAYOUT in constants.js. */
+   Distances (--layout-mobile-*) come from LAYOUT in constants/layout.js. */
 
 .notebook-mobile {
   justify-content: flex-start;
