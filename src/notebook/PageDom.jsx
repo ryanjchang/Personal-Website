@@ -8,6 +8,7 @@ import {
   EXPANDABLE_TEXT_BOX,
   FLIP_PHOTO,
   NAMEPLATE,
+  PAPER_STACK_PHOTO,
   PAGE_LAYOUT_UNITS,
   PAGE_WIDTH_UNITS,
   PAGE_HEIGHT_UNITS,
@@ -525,6 +526,9 @@ function PageItem({ item }) {
 
 // The grown box is centred on the page; its size can be set per photo (grownWidthUnits, grownHeightUnits).
 const FLIP_CLOSE_DURATION_MS = Math.max(FLIP_PHOTO.growDurationMs, FLIP_PHOTO.flipDurationMs);
+// A paper stack closes in two steps, one after the other: the paper shrinks home, then the photo lands on it.
+const PAPER_STACK_CLOSE_DURATION_MS = PAPER_STACK_PHOTO.expandDurationMs + PAPER_STACK_PHOTO.liftDurationMs;
+const closeDurationFor = (item) => (item?.variant === "paperStack" ? PAPER_STACK_CLOSE_DURATION_MS : FLIP_CLOSE_DURATION_MS);
 
 // Links on the card open without closing it.
 const stopEvent = (event) => event.stopPropagation();
@@ -734,6 +738,8 @@ const PhotoBorder = ({ border }) => (
  * A photo that, on click, grows to the middle of the page and flips over to
  * its back in one motion. stage: "rest" | "open" | "closing" (flipping face-up
  * and shrinking home, still drawn above the page). The page (PageDom) owns it.
+ * variant "paperStack": no flip; the details are on a sheet under the photo, which
+ * lifts away before the sheet grows (see PAPER_STACK_PHOTO).
  */
 function FlipPhoto({ item, stage, onOpen, onClose }) {
   const isOpen = stage === "open";
@@ -756,6 +762,7 @@ function FlipPhoto({ item, stage, onOpen, onClose }) {
   const grownWidthUnits = item.grownWidthUnits ?? FLIP_PHOTO.grownWidthUnits;
   const grownHeightUnits = item.grownHeightUnits ?? FLIP_PHOTO.grownHeightUnits;
   const isSticky = item.variant === "sticky";
+  const isPaperStack = item.variant === "paperStack";
   const style = {
     "--flip-photo-grown-width": grownWidthUnits, // these two size the back's content box
     "--flip-photo-grown-height": grownHeightUnits,
@@ -774,9 +781,17 @@ function FlipPhoto({ item, stage, onOpen, onClose }) {
       activate(true);
     }
   };
+  // what's on the photo's face, the same in both layouts
+  const frontContent = isSticky ? (
+    <div className="sticky-front-title">{item.label}</div>
+  ) : item.src ? (
+    <img ref={imageElement} className={item.photoFit === "contain" ? "page-flip-photo-image-contain" : undefined} style={item.photoBackground ? { background: item.photoBackground } : undefined} src={item.src} alt="" draggable={false} onLoad={measureImage} />
+  ) : (
+    <div className="page-photo-placeholder">{item.label}</div>
+  );
   return (
     <div
-      className={`page-item page-flip-photo page-flip-photo-${stage}${isFramed ? "" : " page-flip-photo-frameless"}${item.collageSlot ? " page-flip-photo-collage" : ""}${isSticky ? " page-flip-photo-sticky" : ""}${item.isOnTicket ? " page-flip-photo-on-ticket" : ""}${hoverCaptionClass(item)}`}
+      className={`page-item page-flip-photo page-flip-photo-${stage}${isFramed ? "" : " page-flip-photo-frameless"}${item.collageSlot ? " page-flip-photo-collage" : ""}${isSticky ? " page-flip-photo-sticky" : ""}${item.isOnTicket ? " page-flip-photo-on-ticket" : ""}${isPaperStack ? " page-flip-photo-paper-stack" : ""}${hoverCaptionClass(item)}`}
       style={style}
       role="button"
       tabIndex={0}
@@ -788,20 +803,26 @@ function FlipPhoto({ item, stage, onOpen, onClose }) {
       {item.border && <PhotoBorder border={item.border} />}
       {/* a paper clip's whole clip goes behind the photo; its front loop, tape and pins go on top */}
       {item.connector?.frontSource && <Connector connector={item.connector} source={item.connector.source} />}
-      <div className="page-flip-photo-card">
-        <div className="page-flip-photo-face page-flip-photo-front" aria-hidden={isOpen}>
-          {isSticky ? (
-            <div className="sticky-front-title">{item.label}</div>
-          ) : item.src ? (
-            <img ref={imageElement} className={item.photoFit === "contain" ? "page-flip-photo-image-contain" : undefined} style={item.photoBackground ? { background: item.photoBackground } : undefined} src={item.src} alt="" draggable={false} onLoad={measureImage} />
-          ) : (
-            <div className="page-photo-placeholder">{item.label}</div>
-          )}
+      {isPaperStack ? (
+        <>
+          {/* the details, on a sheet tucked under the photo; it grows to the middle once the photo has lifted away */}
+          <div className="paper-stack-sheet" aria-hidden={!isOpen}>
+            <FlipPhotoBack back={item.back} isInteractive={isOpen} />
+          </div>
+          <div className="page-flip-photo-face page-flip-photo-front paper-stack-photo" aria-hidden={isOpen}>
+            {frontContent}
+          </div>
+        </>
+      ) : (
+        <div className="page-flip-photo-card">
+          <div className="page-flip-photo-face page-flip-photo-front" aria-hidden={isOpen}>
+            {frontContent}
+          </div>
+          <div className="page-flip-photo-face page-flip-photo-back" aria-hidden={!isOpen}>
+            {isSticky ? <StickyBack back={item.back} /> : <FlipPhotoBack back={item.back} isInteractive={isOpen} />}
+          </div>
         </div>
-        <div className="page-flip-photo-face page-flip-photo-back" aria-hidden={!isOpen}>
-          {isSticky ? <StickyBack back={item.back} /> : <FlipPhotoBack back={item.back} isInteractive={isOpen} />}
-        </div>
-      </div>
+      )}
       {item.connector && <Connector connector={item.connector} source={item.connector.frontSource || item.connector.source} />}
       <HoverCaption text={item.hoverCaption} />
     </div>
@@ -960,7 +981,7 @@ export function PageDom({ page, isActive = true, onFlipOpenChange, isDimmed = fa
     if (!openFlip.isKeyboardOpened && pageElement.current?.contains(focusedElement)) focusedElement.blur();
     setOpenFlip({ ...openFlip, stage: "closing" });
     clearTimeout(closeTimer.current);
-    closeTimer.current = setTimeout(() => setOpenFlip(null), FLIP_CLOSE_DURATION_MS);
+    closeTimer.current = setTimeout(() => setOpenFlip(null), closeDurationFor(page.items[openFlip.itemIndex]));
   };
 
   const isFlipOpen = openFlip?.stage === "open";

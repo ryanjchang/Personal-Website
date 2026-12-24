@@ -128,8 +128,9 @@ function detailsHint({ x, y }) {
 /**
  * Photos on a swooping grey line, alternating left and right, each with a black caption on the
  * other side, centred on the photo. captionFor(activity) gives the caption's text item fields.
+ * variant: "paperStack" puts the details on a sheet under the photo instead of on its back (see PAPER_STACK_PHOTO).
  */
-function photoTimeline(activities, { captionFor, top = 34, rowStep = 120, leftX = 40, rightX = 240, photoWidth = 120, imageHeight = 84, grownHeightUnits, isFramed = true } = {}) {
+function photoTimeline(activities, { captionFor, top = 34, rowStep = 120, leftX = 40, rightX = 240, photoWidth = 120, imageHeight = 84, grownHeightUnits, isFramed = true, variant } = {}) {
   const photoHeight = isFramed ? imageHeight + 2 * PAGE_LAYOUT_UNITS.photoPadding : imageHeight;
   const { gapUnits, pageMarginUnits } = TIMELINE_CAPTION;
   const tilts = [-3, 2.5, -2, 3]; // a little hand-placed wobble per photo
@@ -145,10 +146,12 @@ function photoTimeline(activities, { captionFor, top = 34, rowStep = 120, leftX 
     { type: "path", pathData: swoopPath(rows.map((row) => ({ x: row.centerX, y: row.centerY }))), color: COLORS.captionGray },
     ...rows.flatMap(({ activity, index, isLeft, photoX, photoY, centerY }) => {
       // the caption fills the space between the photo and the page's far edge
-      const captionLeft = isLeft ? photoX + photoWidth + gapUnits : pageMarginUnits;
+      // a paperStack sheet sticks out on the photo's right, so a caption there sits further off
+      const rightGapUnits = variant === "paperStack" ? gapUnits + TIMELINE_CAPTION.paperStackExtraGapUnits : gapUnits;
+      const captionLeft = isLeft ? photoX + photoWidth + rightGapUnits : pageMarginUnits;
       const captionRight = isLeft ? PAGE_WIDTH_UNITS - pageMarginUnits : photoX - gapUnits;
       return [
-        { type: "flipPhoto", src: activity.photoSource, photoFit: activity.photoFit, photoBackground: activity.photoBackground, label: activity.caption, hoverCaption: activity.hoverCaption, back: flipCardBack(activity), grownHeightUnits, isFramed, connector: connectorFor(activity.connector, photoWidth), border: borderFor(activity.border, photoWidth), x: photoX, y: photoY, width: photoWidth, height: imageHeight, rotation: tilts[index % tilts.length] },
+        { type: "flipPhoto", src: activity.photoSource, photoFit: activity.photoFit, photoBackground: activity.photoBackground, label: activity.caption, hoverCaption: activity.hoverCaption, back: flipCardBack(activity), grownHeightUnits, isFramed, variant, connector: connectorFor(activity.connector, photoWidth), border: borderFor(activity.border, photoWidth), x: photoX, y: photoY, width: photoWidth, height: imageHeight, rotation: tilts[index % tilts.length] },
         { type: "text", ...captionFor(activity), x: captionLeft, y: centerY, isVerticallyCentered: true, width: captionRight - captionLeft, color: COLORS.timelineCaptionInk, align: isLeft ? "left" : "right" },
       ];
     }),
@@ -853,7 +856,7 @@ const pageList = [
   },
 
   // 4 — page 4: Education timeline
-  { kind: "plain", items: [...photoTimeline(ACTIVITIES, { captionFor: blurbCaption }), ...detailsHint({ x: 200, y: 16 })] },
+  { kind: "plain", items: [...photoTimeline(ACTIVITIES, { captionFor: blurbCaption, variant: "paperStack" }), ...detailsHint({ x: 200, y: 16 })] },
 
   // 5 — page 5: Work (layout from paint/work.paint): the title between two drawn lines, a few lines
   // about work marked off by pen corner brackets, a dotted divider, and the to-do list at the bottom
@@ -869,7 +872,7 @@ const pageList = [
   },
 
   // 6 — page 6: Work timeline
-  { kind: "plain", items: [...photoTimeline(WORK_EXPERIENCE, { top: 22, rowStep: 94, imageHeight: 96, grownHeightUnits: WORK_CARD_GROWN_HEIGHT_UNITS, captionFor: roleAndDateCaption }), ...detailsHint({ x: 200, y: 12 })] },
+  { kind: "plain", items: [...photoTimeline(WORK_EXPERIENCE, { top: 18, rowStep: 94, imageHeight: 96, grownHeightUnits: WORK_CARD_GROWN_HEIGHT_UNITS, captionFor: roleAndDateCaption, variant: "paperStack" }), ...detailsHint({ x: 200, y: 12 })] },
 
   // 7 — page 7: Projects: the title on bunting across the top, then three project tickets
   { kind: "plain", items: [...letterBunting(PROJECTS_TITLE, { left: 8, right: 392, top: 14, toolName: "pen" }), ...projectTickets(7)] },

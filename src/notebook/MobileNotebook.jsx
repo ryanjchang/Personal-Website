@@ -4,7 +4,7 @@ import { ContactLetter } from "./ContactLetter";
 import { Chevron } from "./Chevron";
 import { MobileSectionMenu } from "./MobileSectionMenu";
 import { pages, MENU_ENTRIES, PAGE_COUNT } from "./notebookPages";
-import { MOBILE_SWIPE_MIN_DISTANCE_PX, PAGE_TURN_KEYS, NOTEBOOK_CSS_VARIABLES, ENLARGED_ITEM_SELECTOR } from "./constants";
+import { MOBILE_SWIPE_MIN_DISTANCE_PX, PAGE_TURN_HINT_TEXT, PAGE_TURN_KEYS, NOTEBOOK_CSS_VARIABLES, ENLARGED_ITEM_SELECTOR } from "./constants";
 import "./fonts.css";
 import "./page.css";
 import "./notebook.css";
@@ -126,9 +126,14 @@ export function MobileNotebook({ initialPageIndex, onShownPageChange, isLetterOp
           <button className="notebook-mobile-arrow" onClick={() => goToPosition(shownPosition - 1)} disabled={shownPosition === 0} aria-label="Previous page">
             <Chevron direction="left" />
           </button>
-          {/* Read-only "# / #"; empty on the unnumbered covers (the span keeps the arrows in place). */}
+          {/* Read-only "# / #"; the "click or swipe" hint on the front cover, empty on the back
+              cover (the span keeps the arrows in place). */}
           <span className="notebook-mobile-pager" aria-live="polite">
-            {shownPage.showPageNumber && `${shownPage.pageNumber} / ${PAGE_COUNT}`}
+            {shownPosition === 0 ? (
+              <span className="notebook-page-turn-hint">{PAGE_TURN_HINT_TEXT}</span>
+            ) : (
+              shownPage.showPageNumber && `${shownPage.pageNumber} / ${PAGE_COUNT}`
+            )}
           </span>
           <button className="notebook-mobile-arrow" onClick={() => goToPosition(shownPosition + 1)} disabled={shownPosition === LAST_POSITION} aria-label="Next page">
             <Chevron direction="right" />

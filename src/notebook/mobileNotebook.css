@@ -60,6 +60,8 @@
   color: var(--color-ink);
 }
 
+.notebook-mobile-pager .notebook-page-turn-hint { font-size: var(--layout-mobile-page-turn-hint-font-size); }
+
 .notebook-mobile-arrow {
   width: var(--layout-mobile-arrow-width);
   height: var(--layout-mobile-arrow-height);

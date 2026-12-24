@@ -88,6 +88,7 @@ export const DRAG_START_DISTANCE_PX = 4; // less movement than this is a click
 export const DRAG_VELOCITY_SAMPLE_COUNT = 6;
 export const DRAG_VELOCITY_PROJECTION_SECONDS = 0.15; // how far ahead a release is projected
 export const PAGE_NUMBER_INPUT_MAX_DIGITS = 3;
+export const PAGE_TURN_ARROW_STROKE_WIDTH = 3; // the chevrons beside the book (in their 20 × 60 viewBox)
 // ---------------------------------------------------------------- keyboard
 export const PAGE_TURN_KEYS = { previous: "ArrowLeft", next: "ArrowRight" };
 export const COVER_JUMP_KEYS = {
@@ -580,6 +581,9 @@ export const SEND_LETTER_NOTE_TEXT = "send me a letter!";
 export const EXPAND_CAPTION_TEXT = "Click to\nexpand";
 // A handwritten note above the first photo on the Education and Work timelines, with an arrow down at it.
 export const DETAILS_CAPTION_TEXT = "Click for details";
+// A handwritten hint on the front cover only: under the book in place of the page numbers
+// (wide screens), or between the turn buttons (narrow screens).
+export const PAGE_TURN_HINT_TEXT = "Click or swipe to turn";
 
 export const PROFILE_PHOTO_SOURCE = `${HOME_PICTURE_FOLDER}/Ryan%20Chang%20photo.png`;
 export const PROFILE_PHOTO_HOVER_CAPTION = ""; // shown when the photo is hovered; "" shows nothing
@@ -684,6 +688,23 @@ export const FLIP_PHOTO = {
   techCharacterWidthEm: 0.42,
 };
 
+// The paperStack flip photo (the Education and Work timelines): a sheet of paper, the card's
+// details, peeks out from under the photo. Click: the photo lifts and fades, then the paper
+// straightens and expands to the grown box. Close: the paper shrinks home, then the photo lands
+// back on it. Hover: the paper slides a little further out, and it and the photo glow. Page units and degrees.
+export const PAPER_STACK_PHOTO = {
+  restOffsetXUnits: 7, // how far the paper peeks out, down and to the right
+  restOffsetYUnits: 9,
+  restRotationDegrees: 5, // on top of the photo's own tilt
+  hoverOffsetXUnits: 9,
+  hoverOffsetYUnits: 11,
+  hoverRotationDegrees: 6,
+  liftDistanceUnits: 24, // the photo rises this far before it's gone
+  liftScale: 1.08,
+  liftDurationMs: 250, // the photo's lift and fade
+  expandDurationMs: 450, // the paper's grow to the middle of the page
+};
+
 // A text box marked isExpandable (the Skills card) scales up to the middle of
 // the page on click, keeping its layout; it opens and closes like a flip photo.
 export const EXPANDABLE_TEXT_BOX = {
@@ -713,6 +734,7 @@ export const EXPANDABLE_PHOTO = {
 // on the photo's middle. Fonts are PAGE_FONTS keys.
 export const TIMELINE_CAPTION = {
   gapUnits: 12, // between a photo's edge and its caption
+  paperStackExtraGapUnits: 8, // more room on the right of a paperStack photo, where its sheet peeks out (and slides out on hover)
   pageMarginUnits: 10, // between a caption and the page's edge
   // Education: a one-liner in bold print
   blurbFont: "textExtraBold",
@@ -813,7 +835,7 @@ export const WORK_EXPERIENCE = [
     connector: {
       type: "paperClip",
       variant: "steel",
-      placement: { width: 44, y: -60 },
+      placement: { width: 44, y: -50 },
     },
     caption: "IBM",
     name: "IBM",
@@ -891,7 +913,7 @@ export const WORK_EXPERIENCE = [
     caption: "Vestmark",
     name: "Vestmark",
     hoverCaption: "Vestmark",
-    role: "Incoming Software Engineering Co-op",
+    role: "Incoming Software \nEngineering Co-op",
     location: "Boston, MA",
     date: "Jan 2027 – May 2027",
     photoSource: `${WORK_PICTURE_FOLDER}/vestmark.webp`,
@@ -1363,6 +1385,7 @@ export const LAYOUT = {
 
   pagerGap: "8px",
   pagerFontSize: "15px",
+  pageTurnHintFontSize: "17px",
   controlRadius: "6px",
 
   // narrow screens: one page at a time
@@ -1379,6 +1402,7 @@ export const LAYOUT = {
   mobileArrowWidth: "calc(28 * var(--layout-mobile-chrome-unit))",
   mobileArrowHeight: "calc(48 * var(--layout-mobile-chrome-unit))",
   mobilePagerFontSize: "calc(15 * var(--layout-mobile-chrome-unit))",
+  mobilePageTurnHintFontSize: "calc(17 * var(--layout-mobile-chrome-unit))",
   mobilePageTurnDuration: "260ms",
   mobilePageSlideDistance: "24%",
   mobileMenuButtonSize: "calc(40 * var(--layout-mobile-chrome-unit))",
@@ -1533,6 +1557,16 @@ export const NOTEBOOK_CSS_VARIABLES = {
   "--flip-photo-grow-duration": `${FLIP_PHOTO.growDurationMs}ms`,
   "--flip-photo-flip-duration": `${FLIP_PHOTO.flipDurationMs}ms`,
   "--flip-photo-hover-scale": FLIP_PHOTO.hoverScale,
+  "--paper-stack-rest-offset-x": PAPER_STACK_PHOTO.restOffsetXUnits,
+  "--paper-stack-rest-offset-y": PAPER_STACK_PHOTO.restOffsetYUnits,
+  "--paper-stack-rest-rotation": `${PAPER_STACK_PHOTO.restRotationDegrees}deg`,
+  "--paper-stack-hover-offset-x": PAPER_STACK_PHOTO.hoverOffsetXUnits,
+  "--paper-stack-hover-offset-y": PAPER_STACK_PHOTO.hoverOffsetYUnits,
+  "--paper-stack-hover-rotation": `${PAPER_STACK_PHOTO.hoverRotationDegrees}deg`,
+  "--paper-stack-lift-distance": PAPER_STACK_PHOTO.liftDistanceUnits,
+  "--paper-stack-lift-scale": PAPER_STACK_PHOTO.liftScale,
+  "--paper-stack-lift-duration": `${PAPER_STACK_PHOTO.liftDurationMs}ms`,
+  "--paper-stack-expand-duration": `${PAPER_STACK_PHOTO.expandDurationMs}ms`,
   "--hover-caption-font-size": HOVER_CAPTION.fontSizeUnits,
   "--hover-caption-maximum-width": HOVER_CAPTION.maximumWidthUnits,
   "--hover-caption-maximum-width-share": `${HOVER_CAPTION.maximumWidthShareOfPicture * 100}%`,

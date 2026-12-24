@@ -443,6 +443,99 @@ a.page-photo * { pointer-events: none; }
   .page-flip-photo-face { transition: none; }
 }
 
+/* ---------------------------------------------------------------- paper stack photo
+   The Education and Work timelines (variant "paperStack", see PAPER_STACK_PHOTO): a sheet of
+   paper peeks out from under the photo. Opening runs in two steps: the photo lifts and fades
+   (lift duration), then the sheet straightens and grows to the middle (expand duration).
+   Closing runs them backwards. */
+.page-flip-photo-paper-stack {
+  --paper-stack-grow-transition:
+    left var(--paper-stack-expand-duration) ease,
+    top var(--paper-stack-expand-duration) ease,
+    width var(--paper-stack-expand-duration) ease,
+    height var(--paper-stack-expand-duration) ease,
+    transform var(--paper-stack-expand-duration) ease;
+  transition: var(--paper-stack-grow-transition);
+}
+/* opening: the box waits for the photo to clear before it grows */
+.page-flip-photo-paper-stack.page-flip-photo-open {
+  transition: var(--paper-stack-grow-transition);
+  transition-delay: var(--paper-stack-lift-duration);
+}
+/* the whole item doesn't grow on hover: the sheet slides out instead */
+.page-flip-photo-paper-stack.page-flip-photo-rest:hover,
+.page-flip-photo-paper-stack.page-flip-photo-rest:focus-visible { scale: none; }
+
+/* the sheet: plain paper under the photo; its writing shows once it has grown */
+.paper-stack-sheet {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--paper-noise), var(--color-text-box);
+  background-size: calc(var(--paper-noise-tile-size-units) * var(--page-unit)) auto, auto;
+  color: var(--color-flip-back-ink);
+  box-shadow: 0 calc(var(--page-photo-shadow-offset-y) * var(--page-unit)) calc(var(--page-photo-shadow-blur) * var(--page-unit)) rgba(var(--notebook-shadow-rgb), 0.28);
+  transform:
+    translate(calc(var(--paper-stack-rest-offset-x) * var(--page-unit)), calc(var(--paper-stack-rest-offset-y) * var(--page-unit)))
+    rotate(var(--paper-stack-rest-rotation));
+  transition:
+    transform var(--paper-stack-expand-duration) ease,
+    box-shadow 0.2s ease;
+}
+.paper-stack-sheet > .flip-back-content {
+  opacity: 0;
+  transition: opacity var(--paper-stack-lift-duration) ease;
+}
+.page-flip-photo-paper-stack.page-flip-photo-rest:hover .paper-stack-sheet,
+.page-flip-photo-paper-stack.page-flip-photo-rest:focus-visible .paper-stack-sheet {
+  transform:
+    translate(calc(var(--paper-stack-hover-offset-x) * var(--page-unit)), calc(var(--paper-stack-hover-offset-y) * var(--page-unit)))
+    rotate(var(--paper-stack-hover-rotation));
+  box-shadow:
+    0 0 0 calc(2 * var(--page-unit)) var(--color-interactive-highlight),
+    0 0 calc(14 * var(--page-unit)) calc(3 * var(--page-unit)) var(--color-interactive-highlight),
+    0 calc(var(--page-photo-shadow-offset-y) * var(--page-unit)) calc(var(--page-photo-shadow-blur) * var(--page-unit)) rgba(var(--notebook-shadow-rgb), 0.28);
+}
+/* open: straight and filling the grown box, lifted off the page; the writing fades in as it lands */
+.page-flip-photo-paper-stack.page-flip-photo-open .paper-stack-sheet {
+  transform: none;
+  cursor: default;
+  box-shadow: 0 calc(14 * var(--page-unit)) calc(34 * var(--page-unit)) rgba(var(--notebook-shadow-rgb), 0.4);
+  transition-delay: var(--paper-stack-lift-duration), 0s; /* transform waits for the photo; the hover glow goes at once */
+}
+.page-flip-photo-paper-stack.page-flip-photo-open .paper-stack-sheet > .flip-back-content {
+  opacity: 1;
+  transition-delay: calc(var(--paper-stack-lift-duration) + var(--paper-stack-expand-duration) * 0.5);
+}
+
+/* the photo: lifts toward the reader and fades away, then lands back once the sheet is home */
+.paper-stack-photo {
+  transition:
+    opacity var(--paper-stack-lift-duration) ease,
+    transform var(--paper-stack-lift-duration) ease,
+    box-shadow 0.2s ease;
+}
+/* it glows on hover like the other photos, but keeps its resting frame when open */
+.page-flip-photo-paper-stack.page-flip-photo-open .paper-stack-photo {
+  padding: calc(var(--page-photo-padding) * var(--page-unit));
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(calc(var(--paper-stack-lift-distance) * -1 * var(--page-unit))) scale(var(--paper-stack-lift-scale));
+  box-shadow: 0 calc(14 * var(--page-unit)) calc(34 * var(--page-unit)) rgba(var(--notebook-shadow-rgb), 0.4);
+}
+.page-flip-photo-paper-stack.page-flip-photo-closing .paper-stack-photo {
+  transition-delay: var(--paper-stack-expand-duration);
+}
+.page-flip-photo-paper-stack.page-flip-photo-frameless .paper-stack-photo { padding: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-flip-photo-paper-stack,
+  .page-flip-photo-paper-stack.page-flip-photo-open,
+  .paper-stack-sheet,
+  .paper-stack-sheet > .flip-back-content,
+  .paper-stack-photo { transition: none; }
+}
+
 /* ---------------------------------------------------------------- text box */
 .page-text-box {
   height: calc(var(--item-height) * var(--page-unit));

@@ -215,6 +215,15 @@
   gap: var(--layout-pager-gap);
   font-size: var(--layout-pager-font-size);
 }
+/* "Click or swipe to turn": handwritten gray, on the front cover only (the page numbers'
+   spot under the book on wide screens, between the turn buttons on narrow ones). */
+.notebook-page-turn-hint {
+  margin: 0;
+  font-size: var(--layout-page-turn-hint-font-size);
+  font-weight: var(--font-weight-extra-bold);
+  color: var(--color-caption-gray);
+  white-space: nowrap;
+}
 .notebook-page-input {
   width: 2.6em;
   padding: 4px 6px;

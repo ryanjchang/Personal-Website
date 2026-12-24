@@ -26,6 +26,7 @@ import {
   DRAG_VELOCITY_SAMPLE_COUNT,
   DRAG_VELOCITY_PROJECTION_SECONDS,
   PAGE_NUMBER_INPUT_MAX_DIGITS,
+  PAGE_TURN_HINT_TEXT,
   PAGE_TURN_KEYS,
   COVER_JUMP_KEYS,
   ENLARGED_ITEM_SELECTOR,
@@ -529,7 +530,9 @@ function BookNotebook({ initialPageIndex, onShownPageChange, isLetterOpen, onClo
         ))}
       </nav>
 
+      {/* Open: the page numbers. Front cover: the "click or swipe" hint in their place. */}
       <div className="notebook-pager">
+        {closedSide === "front" && <p className="notebook-page-turn-hint">{PAGE_TURN_HINT_TEXT}</p>}
         {!closedSide && (
           <>
             <label>
