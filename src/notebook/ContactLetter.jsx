@@ -77,7 +77,7 @@ export function ContactLetter({ layoutClassName, onClose }) {
     if (sendStatus !== SEND_STATUS.sending) setSendStatus(SEND_STATUS.idle); // writing again clears the note beside Send
   };
 
-  // Sent through EmailJS, like the old contact form (src/components/Contact.jsx), with the same template fields.
+  // Sent through EmailJS (VITE_EMAILJS_* in .env), with the same template fields as the old site's contact form.
   const handleSubmit = async (submitEvent) => {
     submitEvent.preventDefault();
     if (sendStatus === SEND_STATUS.sending) return;

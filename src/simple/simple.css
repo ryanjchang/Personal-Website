@@ -1,0 +1,55 @@
+/* The simple page (/simple). Values come from SIMPLE_CSS_VARIABLES in ./constants.js. */
+
+/* Fills the screen with the background; the content is centred inside. */
+.simple-page {
+  min-height: 100vh;
+  color: var(--simple-text-color);
+  background-color: var(--simple-background-color);
+}
+
+.simple-page-content {
+  max-width: var(--simple-page-max-width);
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+.simple-page ::selection {
+  color: var(--simple-selection-text-color);
+  background: var(--simple-selection-background-color);
+}
+
+.simple-page a {
+  color: var(--simple-text-color);
+}
+
+.simple-project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--simple-card-min-width), 1fr));
+  gap: 1rem;
+}
+
+.simple-project-card {
+  color: var(--simple-card-text-color);
+  background-color: var(--simple-card-background-color);
+  border: 1px solid var(--simple-card-border-color);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.simple-page .simple-project-card a {
+  color: var(--simple-card-text-color);
+}
+
+.simple-project-card h3 {
+  margin-top: 0;
+}
+
+/* Fit the whole image on a background, never crop it. */
+.simple-project-image {
+  display: block;
+  width: 100%;
+  height: var(--simple-card-image-height);
+  object-fit: contain;
+  background-color: var(--simple-card-image-background-color);
+  border-radius: 4px;
+}

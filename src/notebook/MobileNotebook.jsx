@@ -3,6 +3,7 @@ import { PageDom } from "./PageDom";
 import { ContactLetter } from "./ContactLetter";
 import { Chevron } from "./Chevron";
 import { MobileSectionMenu } from "./MobileSectionMenu";
+import { SimpleModeLink } from "./SimpleModeLink";
 import { pages, MENU_ENTRIES, PAGE_COUNT } from "./notebookPages";
 import { MOBILE_SWIPE_MIN_DISTANCE_PX, PAGE_TURN_HINT_TEXT, PAGE_TURN_KEYS, NOTEBOOK_CSS_VARIABLES, ENLARGED_ITEM_SELECTOR } from "./constants";
 import "./fonts.css";
@@ -111,6 +112,8 @@ export function MobileNotebook({ initialPageIndex, onShownPageChange, isLetterOp
     >
       <div className="notebook-mobile-column">
         <header className="notebook-mobile-header">
+          {/* Front cover only: the switch to the simple page, on the left of the menu row. */}
+          <SimpleModeLink isVisible={shownPosition === 0} />
           <MobileSectionMenu currentSectionId={sectionIdForPageIndex(shownPage.index)} onSelectSection={goToSection} />
         </header>
 

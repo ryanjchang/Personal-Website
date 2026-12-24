@@ -15,7 +15,7 @@
   color-scheme: light;
   font-family: var(--font-text);
 }
-/* Highlighted text turns grey on a soft warm highlight (index.css turns it white for the old site). */
+/* Highlighted text turns grey on a soft warm highlight. */
 .notebook ::selection {
   background: var(--color-selection-background);
   color: var(--color-selection-text);

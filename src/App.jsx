@@ -1,19 +1,20 @@
 import { lazy, Suspense } from 'react'
 import { Notebook } from './notebook/Notebook'
+import { SIMPLE_ROUTE_PATH } from './simple/constants'
 
-// Routes (query-string based for now):
+// Routes:
 //   /            the notebook (the site)
-//   /?board      the free-form scrapbook board and its editor (?board&edit)
-// The board loads on demand so it stays out of the main bundle.
-const Board = lazy(() => import('./scrapbook/Board'))
+//   /simple      the same content as one plain page (rewritten to index.html in vercel.json)
+// The simple page loads on demand so it stays out of the main bundle.
+const SimplePage = lazy(() => import('./simple/SimplePage'))
 
-const params = new URLSearchParams(window.location.search)
+const pathname = window.location.pathname.replace(/\/+$/, '') // "/simple/" counts as "/simple"
 
 function App() {
-  if (params.has('board')) {
+  if (pathname === SIMPLE_ROUTE_PATH) {
     return (
       <Suspense fallback={null}>
-        <Board />
+        <SimplePage />
       </Suspense>
     )
   }

@@ -1,0 +1,36 @@
+/* The "Simple mode" link above the front cover (SimpleModeLink.jsx).
+   Sizes (--layout-simple-mode-link-*) come from constants.js through NOTEBOOK_CSS_VARIABLES. */
+
+/* Wide screens: its own row, centred above the book. */
+.notebook-simple-mode-row {
+  display: flex;
+  justify-content: center;
+}
+
+.simple-mode-link {
+  font-size: var(--layout-simple-mode-link-font-size);
+  font-weight: var(--font-weight-extra-bold);
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: var(--layout-simple-mode-link-underline-offset);
+  white-space: nowrap;
+  transition: opacity var(--layout-simple-mode-link-fade-duration), visibility var(--layout-simple-mode-link-fade-duration);
+}
+.simple-mode-link:focus-visible {
+  outline: 2px solid var(--color-focus-outline);
+  outline-offset: 4px;
+  border-radius: var(--layout-control-radius);
+}
+.simple-mode-link-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Narrow screens: on the left of the menu row, its font scaled with the rest of the controls. */
+.notebook-mobile .simple-mode-link {
+  font-size: var(--layout-mobile-simple-mode-link-font-size);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .simple-mode-link { transition: none; }
+}

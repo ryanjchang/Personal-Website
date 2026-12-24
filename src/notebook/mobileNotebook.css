@@ -80,7 +80,8 @@
    the dropdown opens over the page, right-aligned under the button. */
 .notebook-mobile-header {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between; /* the "Simple mode" switch on the left (front cover only), the menu on the right */
+  align-items: center;
 }
 
 .notebook-mobile-menu {

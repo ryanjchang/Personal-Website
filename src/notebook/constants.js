@@ -584,8 +584,16 @@ export const DETAILS_CAPTION_TEXT = "Click for details";
 // A handwritten hint on the front cover only: under the book in place of the page numbers
 // (wide screens), or between the turn buttons (narrow screens).
 export const PAGE_TURN_HINT_TEXT = "Click or swipe to turn";
+// An underlined link above the front cover only (SimpleModeLink.jsx) to the simple page (/simple).
+export const SIMPLE_MODE_LINK_TEXT = "Simple mode";
 
-export const PROFILE_PHOTO_SOURCE = `${HOME_PICTURE_FOLDER}/Ryan%20Chang%20photo.png`;
+// The About me text box (page 2), also the intro on the simple page (/simple).
+export const ABOUT_ME = {
+  heading: "About me",
+  text: "I'm a developer who loves learning anything from web development to data automation. Apart from technical work, I enjoy music, sports, art, and traveling. I'm always looking to meet new people and expand my comfort zone so reach out!",
+};
+
+export const PROFILE_PHOTO_SOURCE =`${HOME_PICTURE_FOLDER}/Ryan%20Chang%20photo.png`;
 export const PROFILE_PHOTO_HOVER_CAPTION = ""; // shown when the photo is hovered; "" shows nothing
 export const NORTHEASTERN_LOGO_SOURCE = `${EDUCATION_PICTURE_FOLDER}/northeastern%20logo.png`;
 export const CURVED_ARROW_SOURCE = "/scrapbook/arrows/pencil-curved.svg";
@@ -1388,6 +1396,11 @@ export const LAYOUT = {
   pageTurnHintFontSize: "17px",
   controlRadius: "6px",
 
+  // the "Simple mode" link above the front cover (SimpleModeLink.jsx)
+  simpleModeLinkFontSize: "15px",
+  simpleModeLinkUnderlineOffset: "0.2em",
+  simpleModeLinkFadeDuration: "200ms", // fading out as the cover opens, back in as it closes
+
   // narrow screens: one page at a time
   // Every mobile distance is a multiple of this unit: 1px on a normal phone, shrinking
   // in proportion once the window is shorter than 700px or narrower than 360px (e.g. when
@@ -1403,6 +1416,7 @@ export const LAYOUT = {
   mobileArrowHeight: "calc(48 * var(--layout-mobile-chrome-unit))",
   mobilePagerFontSize: "calc(15 * var(--layout-mobile-chrome-unit))",
   mobilePageTurnHintFontSize: "calc(17 * var(--layout-mobile-chrome-unit))",
+  mobileSimpleModeLinkFontSize: "calc(15 * var(--layout-mobile-chrome-unit))",
   mobilePageTurnDuration: "260ms",
   mobilePageSlideDistance: "24%",
   mobileMenuButtonSize: "calc(40 * var(--layout-mobile-chrome-unit))",

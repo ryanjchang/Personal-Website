@@ -3,6 +3,7 @@ import { PageDom } from "./PageDom";
 import { ContactLetter, ContactLetterContext } from "./ContactLetter";
 import { Chevron } from "./Chevron";
 import { MobileNotebook } from "./MobileNotebook";
+import { SimpleModeLink } from "./SimpleModeLink";
 import { useIsNarrowScreen } from "./useIsNarrowScreen";
 import { playNotebookSound, preloadNotebookSounds } from "./notebookSounds";
 import { pages, SECTIONS, PAGE_COUNT, leftPageIndexForPageNumber, pageNumberForLeftPageIndex } from "./notebookPages";
@@ -464,6 +465,11 @@ function BookNotebook({ initialPageIndex, onShownPageChange, isLetterOpen, onClo
 
   return (
     <main className="notebook" style={NOTEBOOK_CSS_VARIABLES}>
+      {/* Front cover only: the switch to the simple page (kept in place, hidden, once the cover opens). */}
+      <div className="notebook-simple-mode-row">
+        <SimpleModeLink isVisible={closedSide === "front"} />
+      </div>
+
       <div className="notebook-stage">
         <button className="notebook-arrow notebook-arrow-left" onClick={() => goToTurnedCount(turnedSheetCount - 1)} disabled={turnedSheetCount === 0} aria-label="Previous page">
           <Chevron direction="left" />
