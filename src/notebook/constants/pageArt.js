@@ -564,8 +564,8 @@ export const PAPER_STACK_PHOTO = {
   hoverRotationDegrees: 6,
   liftDistanceUnits: 24, // the photo rises this far before it's gone
   liftScale: 1.08,
-  liftDurationMs: 250, // the photo's lift and fade
-  expandDurationMs: 450, // the paper's grow to the middle of the page
+  liftDurationMs: 180, // the photo's lift and fade
+  expandDurationMs: 200, // the paper's grow to the middle of the page
 };
 
 // A text box marked isExpandable (the Skills card) scales up to the middle of

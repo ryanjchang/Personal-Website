@@ -492,7 +492,7 @@ export const EDUCATION = {
 export const SKILL_GROUPS = [
   {
     label: "Languages & Markup",
-    value: "Python, Java, SQL, JavaScript, TypeScript, HTML, CSS, C#",
+    value: "Python, Java, SQL, JavaScript, TypeScript, HTML, CSS, C#, R",
   },
   {
     label: "Frameworks & Libraries",
