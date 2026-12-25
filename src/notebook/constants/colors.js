@@ -53,7 +53,7 @@ export const COLORS = {
   moreNoteInk: "#000000", // "and more!" under a shortened list (its arrow is inked black by DOODLE_BLACK_FILTER)
   timelineCaptionInk: "#000000", // the blurb (Education) or role and dates (Work) beside each timeline photo
   bannerText: "#ffffff", // writing on the red and black draping banners
-  arrowNoteInk: "#2c3c6b", // navy, like the sticky-note outline (Image-Generation-Guidelines.md)
+  arrowNoteInk: "#000000", // the word on an arrow note (Hobbies: "Drawing"), in black like the other labels
   stripNoteInk: "#000000", // the writing on the paper strips (Education: degree, graduation, honors, GPA)
   captionGray: "#8a8278", // side captions beside arrows and timeline photos, and the timeline string
   ticketPaper: "#fbf5e4", // the project tickets' cream card
@@ -84,10 +84,11 @@ export const COLORS = {
   controlFocusBackground: "#ffffff",
   focusOutline: "rgba(58, 51, 43, 0.33)",
 
-  mobileMenuBackground: "#fffdf6",
-  mobileMenuItemHover: "#f1eadb",
-  mobileMenuCurrentItem: "#e4dccb", // the section you're in
-  mobileMenuDivider: "rgba(74, 66, 56, 0.15)",
+  // the hamburger's dropdown (shared/SectionMenu.jsx)
+  menuBackground: "#fffdf6",
+  menuItemHover: "#f1eadb",
+  menuCurrentItem: "#e4dccb", // the section you're in
+  menuDivider: "rgba(74, 66, 56, 0.15)",
 };
 
 // ---------------------------------------------------------------- coursework

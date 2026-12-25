@@ -75,62 +75,21 @@
 .notebook-mobile-arrow svg { width: 100%; height: 100%; }
 .notebook-mobile-arrow:disabled { opacity: 0.2; cursor: default; }
 
-/* ---------------------------------------------------------------- section menu
-   A hamburger in its own row above the page (so it never covers a page number);
-   the dropdown opens over the page, right-aligned under the button. */
+/* ---------------------------------------------------------------- header row
+   "Simple mode" on the left, the hamburger (styled in notebook.css) on the right, in their
+   own row above the page so the menu never covers a page number. */
 .notebook-mobile-header {
   display: flex;
-  justify-content: space-between; /* the "Simple mode" switch on the left (front cover only), the menu on the right */
+  justify-content: space-between;
   align-items: center;
+  /* The menu at phone sizes. It reads --layout-menu-*; the open book's values are inline on
+     .notebook (NOTEBOOK_CSS_VARIABLES), so they're swapped here, one level down, to win. */
+  --layout-menu-button-size: var(--layout-mobile-menu-button-size);
+  --layout-menu-icon-size: var(--layout-mobile-menu-icon-size);
+  --layout-menu-list-width: var(--layout-mobile-menu-list-width);
+  --layout-menu-list-offset: var(--layout-mobile-menu-list-offset);
+  --layout-menu-item-padding: var(--layout-mobile-menu-item-padding);
+  --layout-menu-font-size: var(--layout-mobile-menu-font-size);
 }
-
-.notebook-mobile-menu {
-  position: relative;
-  z-index: var(--layout-mobile-menu-z-index);
-}
-
-.notebook-mobile-menu-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--layout-mobile-menu-button-size);
-  height: var(--layout-mobile-menu-button-size);
-  padding: 0;
-  border: 1px solid var(--color-button-border);
-  border-radius: var(--layout-control-radius);
-  background: var(--color-control-background);
-  color: var(--color-ink);
-  cursor: pointer;
-}
-.notebook-mobile-menu-button svg {
-  width: var(--layout-mobile-menu-icon-size);
-  height: var(--layout-mobile-menu-icon-size);
-}
-
-.notebook-mobile-menu-list {
-  position: absolute;
-  top: calc(100% + var(--layout-mobile-menu-list-offset));
-  right: 0;
-  width: var(--layout-mobile-menu-list-width);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--color-button-border);
-  border-radius: var(--layout-control-radius);
-  background: var(--color-mobile-menu-background);
-  box-shadow: var(--cover-contact-shadow);
-}
-
-.notebook-mobile-menu-item {
-  padding: var(--layout-mobile-menu-item-padding);
-  border: 0;
-  border-bottom: 1px solid var(--color-mobile-menu-divider);
-  background: none;
-  color: var(--color-ink);
-  font: var(--font-weight-regular) var(--layout-mobile-menu-font-size) var(--font-text);
-  text-align: left;
-  cursor: pointer;
-}
-.notebook-mobile-menu-item:last-child { border-bottom: 0; }
-.notebook-mobile-menu-item:hover { background: var(--color-mobile-menu-item-hover); }
-.notebook-mobile-menu-item[aria-current="page"] { background: var(--color-mobile-menu-current-item); font-weight: var(--font-weight-bold); }
+/* Stays on the right even when it's alone (off the front cover, without "Simple mode"). */
+.notebook-mobile-header .notebook-menu { margin-left: auto; }

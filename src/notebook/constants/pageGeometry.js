@@ -14,12 +14,12 @@ export const PAGE_HEIGHT_UNITS = 520;
 export const COVER_OVERHANG_UNITS = 8;
 
 // The notebook's font stacks: Rustyne for titles,
-// Corethan (400 regular, 700 bold, 800 extra bold) for all other text, and Inter
+// Fishes Friends (400 regular; 700 and 800 both use its bold) for all other text, and Inter
 // (sans) for the section tabs. Loaded by
 // fonts.css and index.css; reach CSS as --font-title etc.
 export const FONT_FAMILIES = {
   title: "'Rustyne', cursive",
-  text: "'Corethan', system-ui, sans-serif",
+  text: "'Fishes Friends', system-ui, sans-serif",
   sans: "'Inter', system-ui, sans-serif",
   school: "'School Serif', Georgia, serif", // traced from the school's wordmark: only the letters of "Northeastern University"
 };

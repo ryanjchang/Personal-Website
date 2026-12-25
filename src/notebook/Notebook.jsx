@@ -5,7 +5,8 @@ import { Chevron } from "./shared/Chevron";
 import { MobileNotebook } from "./mobile/MobileNotebook";
 import { useIsNarrowScreen } from "./mobile/useIsNarrowScreen";
 import { playNotebookSound, preloadNotebookSounds } from "./shared/notebookSounds";
-import { pages, SECTIONS, PAGE_COUNT, leftPageIndexForPageNumber, pageNumberForLeftPageIndex } from "./pages/notebookPages";
+import { SectionMenu } from "./shared/SectionMenu";
+import { pages, SECTIONS, PAGE_COUNT, leftPageIndexForPageNumber, pageNumberForLeftPageIndex, sectionIdForPageIndex } from "./pages/notebookPages";
 import {
   SPRING_STIFFNESS,
   SPRING_DAMPING,
@@ -466,12 +467,20 @@ function BookNotebook({ initialPageIndex, onShownPageChange, isLetterOpen, onClo
 
   return (
     <main className="notebook" style={NOTEBOOK_CSS_VARIABLES}>
-      {/* Front cover only: a link to the simple page (kept in place, hidden, once the cover opens). */}
-      <div className="notebook-simple-mode-row">
-        <a className="notebook-simple-mode-link" href={SIMPLE_ROUTE_PATH} inert={closedSide !== "front"}>
-          {SIMPLE_MODE_LINK_TEXT}
-        </a>
-      </div>
+      {/* Above the book: a link to the simple page centred (front cover only, like the page-turn
+          hint), the sections menu over the open book's top-right corner (hidden while the book is closed on either cover). */}
+      <header className="notebook-header">
+        {closedSide === "front" && (
+          <a className="notebook-simple-mode-link" href={SIMPLE_ROUTE_PATH}>
+            {SIMPLE_MODE_LINK_TEXT}
+          </a>
+        )}
+        <SectionMenu
+          currentSectionId={sectionIdForPageIndex(shownLeftPageIndex)}
+          onSelectSection={goToSection}
+          isHidden={closedSide !== null}
+        />
+      </header>
 
       <div className="notebook-stage">
         <button className="notebook-arrow notebook-arrow-left" onClick={() => goToTurnedCount(turnedSheetCount - 1)} disabled={turnedSheetCount === 0} aria-label="Previous page">
@@ -531,13 +540,6 @@ function BookNotebook({ initialPageIndex, onShownPageChange, isLetterOpen, onClo
           <Chevron direction="right" />
         </button>
       </div>
-
-      {/* Keyboard / screen-reader section navigation (the visual tabs live on the sheets). */}
-      <nav className="visually-hidden" aria-label="Sections">
-        {SECTIONS.map((section) => (
-          <button key={section.id} onClick={() => goToSection(section)}>{section.label}</button>
-        ))}
-      </nav>
 
       {/* Open: the page numbers. Front cover: the "click or swipe" hint in their place. */}
       <div className="notebook-pager">

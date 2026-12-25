@@ -28,6 +28,7 @@
   align-items: center;
   justify-content: center;
   padding: 0 var(--layout-stage-side-padding);
+  margin: auto 0; /* takes the spare height: the link stays at the top, the pager at the bottom */
 }
 
 .notebook-arrow {
@@ -57,8 +58,8 @@
    its left edge (the spine). */
 .notebook-shift {
   position: relative;
-  width: min(100%, var(--layout-book-max-width));
-  transition: transform var(--layout-closed-shift-duration) cubic-bezier(0.3, 0.7, 0.3, 1);
+  width: min(100%, var(--layout-book-width)); /* LAYOUT.bookWidth: fits the window's width and height */
+  transition: transform var(--layout-closed-shift-duration) var(--layout-closed-shift-easing);
 }
 
 .notebook-book {
@@ -182,7 +183,8 @@
   writing-mode: vertical-rl;
   margin: auto;
   white-space: nowrap;
-  font-size: min(var(--layout-tab-font-size), var(--layout-tab-text-max-height-share), var(--layout-tab-text-max-width-share));
+  /* 1em is the tab's font size (LAYOUT.tabFontSize); the cq units measure the tab. */
+  font-size: min(1em, var(--layout-tab-text-max-height-share), var(--layout-tab-text-max-width-share));
 }
 .notebook-tab:hover { filter: brightness(1.05); }
 
@@ -224,31 +226,88 @@
   color: var(--color-caption-gray);
   white-space: nowrap;
 }
-/* "Simple mode": an underlined link to the simple page, above the front cover only (centred
-   above the book on wide screens, on the left of the menu row on narrow ones). Off the front
-   cover it's inert (unclickable) and fades out, keeping its space so the book doesn't move. */
-.notebook-simple-mode-row {
-  display: flex;
-  justify-content: center;
+/* The row above the book, as wide as the open book: "Simple mode" centred (front cover only),
+   the hamburger over the top-right corner. Three columns, so the outer two are always equal and
+   the link stays exactly centred whatever the menu's width. The hamburger keeps the row's
+   height, so the book doesn't move when the link goes. */
+.notebook-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  align-self: center;
+  width: var(--layout-open-book-outer-width);
 }
+.notebook-header > .notebook-simple-mode-link { grid-column: 2; }
+.notebook-header > .notebook-menu { grid-column: 3; justify-self: end; }
+/* While the desktop book is closed on either cover the menu keeps its space (so the book doesn't jump when it opens) but is hidden. */
+.notebook-menu-hidden { visibility: hidden; }
+/* "Simple mode": an underlined link to the simple page, on the front cover only (centred above
+   the book on wide screens, on the left of the menu row on narrow ones). */
 .notebook-simple-mode-link {
   font-size: var(--layout-simple-mode-link-font-size);
   font-weight: var(--font-weight-extra-bold);
   color: var(--color-ink);
   text-underline-offset: var(--layout-simple-mode-link-underline-offset);
   white-space: nowrap;
-  transition: opacity var(--layout-simple-mode-link-fade-duration), visibility var(--layout-simple-mode-link-fade-duration);
-}
-.notebook-simple-mode-link[inert] {
-  opacity: 0;
-  visibility: hidden;
 }
 .notebook-mobile .notebook-simple-mode-link {
   font-size: var(--layout-mobile-simple-mode-link-font-size);
 }
-@media (prefers-reduced-motion: reduce) {
-  .notebook-simple-mode-link { transition: none; }
+
+/* ---------------------------------------------------------------- section menu
+   The hamburger (shared/SectionMenu.jsx) at the right of the header row; its dropdown
+   opens over the book, right-aligned under the button. Sizes: --layout-menu-* (swapped
+   for the phone sizes in mobileNotebook.css). */
+.notebook-menu {
+  position: relative;
+  z-index: var(--layout-menu-z-index);
 }
+
+.notebook-menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--layout-menu-button-size);
+  height: var(--layout-menu-button-size);
+  padding: 0;
+  border: 1px solid var(--color-button-border);
+  border-radius: var(--layout-control-radius);
+  background: var(--color-control-background);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.notebook-menu-button svg {
+  width: var(--layout-menu-icon-size);
+  height: var(--layout-menu-icon-size);
+}
+
+.notebook-menu-list {
+  position: absolute;
+  top: calc(100% + var(--layout-menu-list-offset));
+  right: 0;
+  width: var(--layout-menu-list-width);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-button-border);
+  border-radius: var(--layout-control-radius);
+  background: var(--color-menu-background);
+  box-shadow: var(--cover-contact-shadow);
+}
+
+.notebook-menu-item {
+  padding: var(--layout-menu-item-padding);
+  border: 0;
+  border-bottom: 1px solid var(--color-menu-divider);
+  background: none;
+  color: var(--color-ink);
+  font: var(--font-weight-regular) var(--layout-menu-font-size) var(--font-text);
+  text-align: left;
+  cursor: pointer;
+}
+.notebook-menu-item:last-child { border-bottom: 0; }
+.notebook-menu-item:hover { background: var(--color-menu-item-hover); }
+.notebook-menu-item[aria-current="page"] { background: var(--color-menu-current-item); font-weight: var(--font-weight-bold); }
 
 .notebook-page-input {
   width: 2.6em;

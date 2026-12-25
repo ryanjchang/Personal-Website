@@ -50,8 +50,6 @@ export const ABOUT_ME = {
 // Stops on the Education timeline (page 4). Each photo flips over to a card
 // with the details below. A null photo source shows a placeholder; empty
 // links / bullets / tech lists are left off the card.
-const PLACEHOLDER_BULLETS = ["Utilized x to do y", "Made this with that"];
-const PLACEHOLDER_TECH = ["tech 1", "tech 2"];
 export const ACTIVITIES = [
   {
     id: "oasis",
@@ -59,7 +57,7 @@ export const ACTIVITIES = [
     name: "Oasis Coding Club",
     hoverCaption: "Oasis Coding Club",
     date: "Fall 2025",
-    blurb: "Built my first full-stack app with a team",
+    blurb: "My first full-stack app",
     photoSource: `${EDUCATION_PICTURE_FOLDER}/oasis.jpg`,
     backPhotoSource: `${EDUCATION_PICTURE_FOLDER}/oasis.jpg`,
     links: [
@@ -77,7 +75,7 @@ export const ACTIVITIES = [
     name: "Alliance of Civically Engaged Students",
     hoverCaption: "Alliance of Civically Engaged Students",
     date: "Fall 2025 - Present",
-    blurb: "Tutor and volunteer with the community",
+    blurb: "Volunteer around Boston",
     photoSource: `${EDUCATION_PICTURE_FOLDER}/aces.png`,
     backPhotoSource: `${EDUCATION_PICTURE_FOLDER}/aces team 1.jpg`,
     links: [],
@@ -93,7 +91,7 @@ export const ACTIVITIES = [
     name: "InterVarsity",
     hoverCaption: "InterVarsity",
     date: "Fall 2025 - Present",
-    blurb: "Learn more about the Word",
+    blurb: "Learn about the Word",
     photoSource: `${EDUCATION_PICTURE_FOLDER}/intervarsity.jpg`,
     photoFit: "contain",
     backPhotoSource: `${EDUCATION_PICTURE_FOLDER}/intervarsity fall con.jpg`,
@@ -107,7 +105,7 @@ export const ACTIVITIES = [
     name: "Forge Engineering Club",
     hoverCaption: "Forge Engineering Club",
     date: "Fall 2026 - Present",
-    blurb: "Led my own software team",
+    blurb: "Led a software team",
     photoSource: `${EDUCATION_PICTURE_FOLDER}/forge.jpg`,
     backPhotoSource: `${EDUCATION_PICTURE_FOLDER}/forge showcase.png`,
     links: [],
@@ -142,7 +140,7 @@ export const WORK_EXPERIENCE = [
     hoverCaption: "IBM",
     role: "Cybersecurity SkillsBuild Intern",
     location: "Remote",
-    date: "Jun 2023 – Jul 2023",
+    date: "Jun 2023 - Jul 2023",
     photoSource: `${WORK_PICTURE_FOLDER}/ibm.png`,
     links: [],
     bullets: [
@@ -159,7 +157,7 @@ export const WORK_EXPERIENCE = [
     hoverCaption: "Prometheus",
     role: "Back End Engineer",
     location: "Remote",
-    date: "Jan 2026 – Mar 2026",
+    date: "Jan 2026 - Mar 2026",
     photoSource: `${WORK_PICTURE_FOLDER}/prometheus.png`,
     links: [],
     bullets: [
@@ -177,7 +175,7 @@ export const WORK_EXPERIENCE = [
     hoverCaption: "Pison Technology",
     role: "Data Analysis Intern",
     location: "Boston, MA",
-    date: "Jan 2026 – Jun 2026",
+    date: "Jan 2026 - Jun 2026",
     photoSource: `${WORK_PICTURE_FOLDER}/pison.jpg`,
     links: [],
     bullets: [
@@ -195,7 +193,7 @@ export const WORK_EXPERIENCE = [
     hoverCaption: "Meketa Investment Group",
     role: "Data Science Intern",
     location: "Westwood, MA",
-    date: "Jun 2026 – Aug 2026",
+    date: "Jun 2026 - Aug 2026",
     photoSource: `${WORK_PICTURE_FOLDER}/meketa.png`,
     photoFit: "contain", // a wide logo that runs edge to edge: show all of it
     links: [],
@@ -215,7 +213,7 @@ export const WORK_EXPERIENCE = [
     hoverCaption: "Vestmark",
     role: "Incoming Software \nEngineering Co-op",
     location: "Boston, MA",
-    date: "Jan 2027 – May 2027",
+    date: "Jan 2027 - May 2027",
     photoSource: `${WORK_PICTURE_FOLDER}/vestmark.webp`,
     links: [],
     bullets: [
@@ -466,7 +464,7 @@ export const HOBBIES = {
 // ---------------------------------------------------------------- work intro
 // Under the Experience title on the Work page, and at the top of Experience on the simple page.
 export const WORK_INTRO_TEXT =
-  "I'm looking for summer internships anywhere in the U.S! Open to software engineering, data science, and product management.";
+  "I'm looking for summer internships in the U.S! Open to software engineering, data science, and product management.";
 
 // ---------------------------------------------------------------- to-do list
 // The checklist on the Work page (page 5). done: true draws a check mark.

@@ -9,10 +9,10 @@ export const OUTPUT_FONT_DIRECTORY = "public/fonts";
 // Each source font → the .woff2 file fonts.css loads.
 export const WEB_FONTS = [
   { source: "rustyne/Rustyne.ttf", output: "rustyne.woff2" },
-  { source: "corethan/Corethan.otf", output: "corethan-regular.woff2" },
-  { source: "corethan/Corethan Bold.otf", output: "corethan-bold.woff2" },
-  { source: "corethan/Corethan Extra Bold.otf", output: "corethan-extra-bold.woff2" },
+  { source: "fishes-friends/Fishes_Friends.otf", output: "fishes-friends-regular.woff2" },
+  { source: "fishes-friends/Fishes_Friends_Bold.otf", output: "fishes-friends-bold.woff2" },
   { source: "school/SchoolSerif.otf", output: "school-serif.woff2" }, // made by npm run fonts:school
+  { source: "inter/Inter-VariableFont_opsz,wght.ttf", output: "inter.woff2" }, // variable: every weight in one file
 ];
 
 // The characters kept in every web font: printable ASCII, Latin-1 letters

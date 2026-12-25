@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { PageDom } from "../pages/PageDom";
 import { ContactLetter } from "../contactLetter/ContactLetter";
 import { Chevron } from "../shared/Chevron";
-import { MobileSectionMenu } from "./MobileSectionMenu";
-import { pages, MENU_ENTRIES, PAGE_COUNT } from "../pages/notebookPages";
+import { SectionMenu } from "../shared/SectionMenu";
+import { pages, PAGE_COUNT, sectionIdForPageIndex } from "../pages/notebookPages";
 import { MOBILE_SWIPE_MIN_DISTANCE_PX, PAGE_TURN_HINT_TEXT, PAGE_TURN_KEYS, NOTEBOOK_CSS_VARIABLES, ENLARGED_ITEM_SELECTOR, SIMPLE_MODE_LINK_TEXT } from "../constants";
 import { SIMPLE_ROUTE_PATH } from "../../simple/constants";
 import "../styles/fonts.css";
@@ -20,10 +20,6 @@ const LAST_POSITION = pages.length - 1;
 
 /** Where a page sits in the run of pages (its index), kept within the book. */
 const positionForPageIndex = (pageIndex) => Math.max(0, Math.min(LAST_POSITION, pageIndex));
-
-/** The menu entry a page belongs to: the last one starting at or before it (the front cover is its own). */
-const sectionIdForPageIndex = (pageIndex) =>
-  MENU_ENTRIES.findLast((section) => section.leftPageIndex <= pageIndex)?.id ?? null;
 
 const isItemEnlarged = () => Boolean(document.querySelector(ENLARGED_ITEM_SELECTOR));
 
@@ -76,7 +72,7 @@ export function MobileNotebook({ initialPageIndex, onShownPageChange, isLetterOp
   // to the browser and hands horizontal movement to us.
   const handlePointerDown = (pointerEvent) => {
     if (!pointerEvent.isPrimary) return;
-    if (pointerEvent.target.closest(".notebook-mobile-menu")) return; // dragging over the open menu isn't a swipe
+    if (pointerEvent.target.closest(".notebook-menu")) return; // dragging over the open menu isn't a swipe
     swipeStart.current = { x: pointerEvent.clientX, y: pointerEvent.clientY };
     didSwipe.current = false;
   };
@@ -112,11 +108,13 @@ export function MobileNotebook({ initialPageIndex, onShownPageChange, isLetterOp
     >
       <div className="notebook-mobile-column">
         <header className="notebook-mobile-header">
-          {/* Front cover only: a link to the simple page, on the left of the menu row (kept in place, hidden, on other pages). */}
-          <a className="notebook-simple-mode-link" href={SIMPLE_ROUTE_PATH} inert={shownPosition !== 0}>
-            {SIMPLE_MODE_LINK_TEXT}
-          </a>
-          <MobileSectionMenu currentSectionId={sectionIdForPageIndex(shownPage.index)} onSelectSection={goToSection} />
+          {/* Front cover only: a link to the simple page, on the left of the menu row. */}
+          {shownPosition === 0 && (
+            <a className="notebook-simple-mode-link" href={SIMPLE_ROUTE_PATH}>
+              {SIMPLE_MODE_LINK_TEXT}
+            </a>
+          )}
+          <SectionMenu currentSectionId={sectionIdForPageIndex(shownPage.index)} onSelectSection={goToSection} />
         </header>
 
         <div className="notebook-mobile-page-frame">

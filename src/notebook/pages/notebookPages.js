@@ -806,8 +806,8 @@ const pageList = [
       { type: "nameplate", heading: NAMEPLATE.heading, ownerName: NAMEPLATE.ownerName, links: SOCIAL_LINKS, x: 50, y: 110, width: 300 },
       // the email is on the nameplate's third line (y ≈ 342) and the last rule ends at y ≈ 376;
       // the note sits below the rules and the arrow curls up-left from it to the email
-      { type: "doodle", src: CURVED_ARROW_SOURCE, x: 160, y: 335, width: 80, rotation: 40, mirrored: true, gray: true },
-      { type: "text", text: SEND_LETTER_NOTE_TEXT, x: 145, y: 384, width: 170, fontSize: 26, font: "textExtraBold", color: COLORS.captionGray, align: "center", rotation: -4 },
+      { type: "doodle", src: CURVED_ARROW_SOURCE, x: 170, y: 335, width: 80, rotation: 40, mirrored: true, gray: true },
+      { type: "text", text: SEND_LETTER_NOTE_TEXT, x: 155, y: 384, width: 170, fontSize: 26, font: "textExtraBold", color: COLORS.captionGray, align: "center", rotation: -4 },
     ],
   },
 
@@ -822,9 +822,9 @@ const pageList = [
       textBox(null, null, 182, 36, 196, 230, 2, { label: "Skills", rows: SKILL_GROUPS, isStacked: true, highlightsRowOnHover: true, isExpandable: true }),
       // the caption sits under the photo (whose frame ends at y ≈ 222); one arrow rises from beside it up onto the
       // photo's bottom-left, the other dips under, then rises right onto the Skills box's bottom-left corner
-      { type: "text", text: EXPAND_CAPTION_TEXT, x: 28, y: 238, width: 100, fontSize: 20, font: "textExtraBold", color: COLORS.captionGray, align: "center", rotation: -4 },
-      { type: "doodle", src: CURVED_ARROW_SOURCE, x: 4, y: 230, width: 58, rotation: -90, gray: true },
-      { type: "doodle", src: CURVED_ARROW_SOURCE, x: 110, y: 260, width: 60, rotation: -15, flippedVertically: true, gray: true },
+      { type: "text", text: EXPAND_CAPTION_TEXT, x: 38, y: 230, width: 100, fontSize: 20, font: "textExtraBold", color: COLORS.captionGray, align: "center", rotation: -4 },
+      { type: "doodle", src: CURVED_ARROW_SOURCE, x: 14, y: 230, width: 58, rotation: -100, gray: true },
+      { type: "doodle", src: CURVED_ARROW_SOURCE, x: 115, y: 260, width: 60, rotation: -15, flippedVertically: true, gray: true },
       textBox(ABOUT_ME.heading, ABOUT_ME.text, 30, 284, 340, 208, -1, { headingFontSize: PAGE_LAYOUT_UNITS.aboutMeHeadingFontSize, glowsTextOnHover: true, isExpandable: true }),
     ],
   },
@@ -946,10 +946,14 @@ export const SECTIONS = [
 ];
 
 /**
- * The hamburger menu's entries on narrow screens: the front cover, then the
- * sections. (The book has no tab for its cover, so this stays out of SECTIONS.)
+ * The hamburger menu's entries: the front cover, then the sections. (The book
+ * has no tab for its cover, so this stays out of SECTIONS.)
  */
 export const MENU_ENTRIES = [{ id: "cover", label: "Cover", leftPageIndex: 0 }, ...SECTIONS];
+
+/** The menu entry a page belongs to: the last one starting at or before it (the front cover is its own). */
+export const sectionIdForPageIndex = (pageIndex) =>
+  MENU_ENTRIES.findLast((section) => section.leftPageIndex <= pageIndex)?.id ?? null;
 
 /** The left-page index of the spread that shows a page number (0: the closed front cover). */
 export const leftPageIndexForPageNumber = (pageNumber) => {

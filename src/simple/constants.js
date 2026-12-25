@@ -38,7 +38,7 @@ export const SIMPLE_CSS_VARIABLES = {
   // highlighted (selected) text: black on blue
   "--simple-selection-text-color": "#000000",
   "--simple-selection-background-color": "#b3d7ff",
-  "--simple-card-background-color": "#a5cfae", // a project card: sage green
+  "--simple-card-background-color": "#DDEFDA", // a project card: sage green
   "--simple-card-text-color": "#000000",
   "--simple-card-image-background-color": "#ffffff", // behind a project image that doesn't fill its box
   "--simple-card-border-color": "#76997d",

@@ -11,6 +11,20 @@
   overflow: hidden;
   background-color: var(--color-paper);
 }
+/* The page's items, laid out at a fixed size (one page unit = 1px) and scaled down to the page
+   as one picture (--page-content-scale, set by PageDom). Text then keeps the same proportions
+   and line breaks at any window size, never held up by the browser's minimum font size or
+   by glyph widths rounding to whole pixels. */
+.page-content {
+  --page-unit: 1px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--page-width-units) * 1px);
+  height: calc(var(--page-height-units) * 1px);
+  transform: scale(var(--page-content-scale, 1));
+  transform-origin: 0 0;
+}
 /* A connector sticks up over the top edge (see topOverhangs in notebookPages.js):
    let it show there, still clipping the other three sides (the edge shadow's few pixels kept). */
 .page-overhang-top {
@@ -27,11 +41,7 @@
   top: calc(var(--page-ruled-lines-top) * var(--page-unit));
   width: calc(var(--page-ruled-lines-width) * var(--page-unit));
   height: calc(var(--page-ruled-lines-height) * var(--page-unit));
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0 calc((var(--page-ruled-line-gap) - var(--page-ruled-line-thickness)) * var(--page-unit)),
-    var(--color-ruled-line) calc((var(--page-ruled-line-gap) - var(--page-ruled-line-thickness)) * var(--page-unit)) calc(var(--page-ruled-line-gap) * var(--page-unit))
-  );
+  background: var(--ruled-lines-image) 0 0 / 100% 100% no-repeat; /* ruledLinesImage() in constants/layout.js */
 }
 .page-plain { background: var(--paper-noise), var(--color-plain-paper); }
 .page-inside { background: var(--paper-noise), var(--color-inside-cover); }
@@ -195,7 +205,8 @@ a.page-photo * { pointer-events: none; }
   display: flex;
   align-items: center;
   justify-content: center;
-  font: var(--font-weight-extra-bold) calc(var(--arrow-note-font-size) * var(--page-unit)) / 1 var(--font-text);
+  /* the title font (cursive), like the names on the Hobbies flags; it has only a regular weight */
+  font: var(--font-weight-regular) calc(var(--arrow-note-font-size) * var(--page-unit)) / 1 var(--font-title);
   color: var(--color-arrow-note-ink);
   white-space: nowrap;
 }
@@ -709,7 +720,7 @@ a.page-photo * { pointer-events: none; }
 }
 
 /* Regular-weight writing in text boxes and on card backs: a thin outline in the text's own
-   colour thickens it a little (Corethan has no semi bold; regularTextStrokeWidth in constants/layout.js). */
+   colour thickens it a little (the text font has no semi bold; regularTextStrokeWidth in constants/layout.js). */
 .page-text-box-body,
 .page-text-box-table td,
 .page-text-box-more,

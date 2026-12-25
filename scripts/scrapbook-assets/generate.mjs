@@ -2139,10 +2139,10 @@ const preview = `<!doctype html>
 <title>Scrapbook Kit</title>
 <style>
   @font-face { font-family: "Rustyne"; src: url(/fonts/rustyne.woff2) format("woff2"); font-display: swap; }
-  @font-face { font-family: "Corethan"; src: url(/fonts/corethan-regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
-  @font-face { font-family: "Corethan"; src: url(/fonts/corethan-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Fishes Friends"; src: url(/fonts/fishes-friends-regular.woff2) format("woff2"); font-weight: 400; font-display: swap; size-adjust: 60%; }
+  @font-face { font-family: "Fishes Friends"; src: url(/fonts/fishes-friends-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; size-adjust: 60%; }
   :root { --bg: url(${FOLDERS.backgrounds}/paper.svg); --label: #4a3f33; }
-  body { margin: 0; font: 14px/1.4 Corethan, system-ui, sans-serif; color: var(--label); background: #f6f0e3 var(--bg); }
+  body { margin: 0; font: 14px/1.4 'Fishes Friends', system-ui, sans-serif; color: var(--label); background: #f6f0e3 var(--bg); }
   body[data-bg="dark"] { --bg: none; --label: #ddd; background-color: #1d1d20; }
   body[data-bg="check"] { --bg: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 20px 20px; }
   header { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between; padding: 24px 16px 8px; max-width: 1280px; margin: 0 auto; }

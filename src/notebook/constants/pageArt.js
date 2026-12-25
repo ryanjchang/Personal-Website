@@ -391,7 +391,7 @@ export const EDUCATION_DOUBLE_BANNER = {
   y: 30, // the top flap reaches 16 above y and the bottom one 16 below the bottom band, to y 162
   fontSize: 26,
   font: "text",
-  fontWeight: FONT_WEIGHTS.extraBold, // Corethan Extra Bold, like the other easy-read headings
+  fontWeight: FONT_WEIGHTS.extraBold, // the text font's bold, like the other easy-read headings
 };
 
 // ---------------------------------------------------------------- arrow note
@@ -623,7 +623,7 @@ export const DOTS_DIVIDER_SOURCE = "/scrapbook/dividers/pen-dots.svg";
 
 // ---------------------------------------------------------------- coursework preview
 export const COURSEWORK_PREVIEW = {
-  courseCount: 5, // a box with no more courses than this shows no "more" arrow (Math has 4)
+  courseCount: 4, // courses a box lists before it's opened; one with no more than this shows no "more" arrow
   moreLabel: "and more!",
   // Opened (clicked), a box lists every course, laid out this wide (page units, before it is
   // scaled up to EXPANDABLE_TEXT_BOX.grownWidthUnits) and as tall as the list needs.

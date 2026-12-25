@@ -328,7 +328,7 @@ function NameplateItem({ item, positionStyle }) {
   );
 }
 
-// "400 40px 'Corethan', system-ui, sans-serif" → weight / size / family as inline styles, the size in page units.
+// "400 40px 'Fishes Friends', system-ui, sans-serif" → weight / size / family as inline styles, the size in page units.
 function fontStyleFor(font, fontSize) {
   const fontText = PAGE_FONTS[font || "text"].replace("{size}", fontSize || DEFAULT_FONT_SIZE_UNITS);
   const [, fontWeight, fontSizeUnits, fontFamily] = fontText.match(/^(?:(\d+) )?(\d+)px (.+)$/);
@@ -1015,6 +1015,16 @@ export function PageDom({ page, isActive = true, onFlipOpenChange, isDimmed = fa
 
   useEffect(() => () => clearTimeout(closeTimer.current), []);
 
+  // Scale the fixed-size content (.page-content) to the page's width, before the first paint and on every resize.
+  useLayoutEffect(() => {
+    const page = pageElement.current;
+    const updateContentScale = () => page.style.setProperty("--page-content-scale", page.clientWidth / PAGE_WIDTH_UNITS);
+    updateContentScale();
+    const resizeObserver = new ResizeObserver(updateContentScale);
+    resizeObserver.observe(page);
+    return () => resizeObserver.disconnect();
+  }, []);
+
   return (
     <div
       ref={pageElement}
@@ -1022,25 +1032,27 @@ export function PageDom({ page, isActive = true, onFlipOpenChange, isDimmed = fa
       style={{ aspectRatio: `${PAGE_WIDTH_UNITS} / ${PAGE_HEIGHT_UNITS}`, "--paper-noise": `url(${paperNoiseUrl()})` }}
       inert={!isActive}
     >
-      {page.items.map((item, itemIndex) => {
-        const OpenableItem = openableComponentFor(item);
-        return OpenableItem ? (
-          <OpenableItem
-            key={itemIndex}
-            item={item}
-            stage={openFlip?.itemIndex === itemIndex ? openFlip.stage : "rest"}
-            onOpen={(isKeyboardOpened) => openFlipPhoto(itemIndex, isKeyboardOpened)}
-            onClose={closeFlipPhoto}
-          />
-        ) : (
-          <PageItem key={itemIndex} item={item} />
-        );
-      })}
-      {isFlipOpen && <div className="page-flip-backdrop" onClick={closeFlipPhoto} />}
-      {isDimmed && !isFlipOpen && <div className="page-flip-backdrop" onClick={onDimmedClick} />}
-      {page.pageNumber != null && page.showPageNumber && (
-        <span className={`page-number page-number-${page.side || "right"}`}>{page.pageNumber}</span>
-      )}
+      <div className="page-content">
+        {page.items.map((item, itemIndex) => {
+          const OpenableItem = openableComponentFor(item);
+          return OpenableItem ? (
+            <OpenableItem
+              key={itemIndex}
+              item={item}
+              stage={openFlip?.itemIndex === itemIndex ? openFlip.stage : "rest"}
+              onOpen={(isKeyboardOpened) => openFlipPhoto(itemIndex, isKeyboardOpened)}
+              onClose={closeFlipPhoto}
+            />
+          ) : (
+            <PageItem key={itemIndex} item={item} />
+          );
+        })}
+        {isFlipOpen && <div className="page-flip-backdrop" onClick={closeFlipPhoto} />}
+        {isDimmed && !isFlipOpen && <div className="page-flip-backdrop" onClick={onDimmedClick} />}
+        {page.pageNumber != null && page.showPageNumber && (
+          <span className={`page-number page-number-${page.side || "right"}`}>{page.pageNumber}</span>
+        )}
+      </div>
     </div>
   );
 }

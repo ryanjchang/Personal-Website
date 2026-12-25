@@ -7,14 +7,45 @@ import { CONTACT_LETTER, DOODLE_BLACK_FILTER, DOODLE_GRAY_FILTER, FLIP_PHOTO, HO
 import { COVER_OVERHANG_UNITS, FONT_FAMILIES, FONT_WEIGHTS, PAGE_HEIGHT_UNITS, PAGE_WIDTH_UNITS, PAPER_NOISE } from "./pageGeometry";
 
 // ---------------------------------------------------------------- layout distances (CSS)
+// The book's chrome (tabs, the pager, the "Simple mode" link) scales with the book: its sizes
+// are given as they look on a book this wide, and grow or shrink in proportion.
+const BOOK_REFERENCE_WIDTH_PIXELS = 800;
+const scaledWithBook = (pixels) => `calc(var(--layout-book-width) * ${pixels / BOOK_REFERENCE_WIDTH_PIXELS})`;
+
+const PAGE_GAP_PIXELS = 12; // between the header row ("Simple mode", the menu), the book and the pager
+// The header row sits this close to the window's top and the pager to its bottom; the
+// connectors (paper clips) that stick up above the book reach into the header row and gap.
+const PAGE_PADDING_TOP_PIXELS = 8;
+const PAGE_PADDING_BOTTOM_PIXELS = 8;
+const PAGER_FONT_SIZE_PIXELS = 15;
+const PAGE_TURN_HINT_FONT_SIZE_PIXELS = 17;
+const SIMPLE_MODE_LINK_FONT_SIZE_PIXELS = 15;
+const MENU_BUTTON_SIZE_PIXELS = 32; // the hamburger, on the same row as the "Simple mode" link
+const CHROME_LINE_HEIGHT = 1.6; // a text row's height per pixel of font size, room for the page input's padding included
+
+// The open book's height per pixel of its width, cover overhang included.
+const BOOK_HEIGHT_PER_WIDTH = (PAGE_HEIGHT_UNITS + 2 * COVER_OVERHANG_UNITS) / (2 * PAGE_WIDTH_UNITS);
+// The header row is as tall as its taller item: the "Simple mode" link or the hamburger button.
+const HEADER_ROW_HEIGHT_PIXELS = Math.max(CHROME_LINE_HEIGHT * SIMPLE_MODE_LINK_FONT_SIZE_PIXELS, MENU_BUTTON_SIZE_PIXELS);
+// The header row and the pager row grow with the book, so they take a share of its width too.
+const CHROME_TEXT_HEIGHT_PER_WIDTH =
+  (HEADER_ROW_HEIGHT_PIXELS + CHROME_LINE_HEIGHT * PAGE_TURN_HINT_FONT_SIZE_PIXELS) / BOOK_REFERENCE_WIDTH_PIXELS;
+const CHROME_FIXED_HEIGHT_PIXELS = PAGE_PADDING_TOP_PIXELS + PAGE_PADDING_BOTTOM_PIXELS + 2 * PAGE_GAP_PIXELS;
+
 export const LAYOUT = {
-  bookMaxWidth: "800px",
+  bookMaxWidth: "1400px", // the widest the open book gets, on big monitors
+  // The open book's width: as wide as the stage, the max width and the window's height allow
+  // (book, padding, gaps and the text rows above and below it all fitting on screen).
+  bookWidth: `min(100vw - 2 * var(--layout-stage-side-padding), var(--layout-book-max-width), (100dvh - ${CHROME_FIXED_HEIGHT_PIXELS}px) / ${BOOK_HEIGHT_PER_WIDTH + CHROME_TEXT_HEIGHT_PER_WIDTH})`,
   bookPerspective: "2600px",
   bookPerspectiveOrigin: "50% 35%",
   closedShiftDuration: "0.9s", // slow slide once the cover has closed
-  pageGap: "20px",
-  pagePaddingTop: "30px", // room for connectors (paper clips) that stick up above the book
-  pagePaddingBottom: "32px",
+  closedShiftEasing: "cubic-bezier(0.3, 0.7, 0.3, 1)",
+  // The open book from one cover's outer edge to the other's (the header row above it is this wide).
+  openBookOuterWidth: `calc(var(--layout-book-width) * ${1 + COVER_OVERHANG_UNITS / PAGE_WIDTH_UNITS})`,
+  pageGap: `${PAGE_GAP_PIXELS}px`,
+  pagePaddingTop: `${PAGE_PADDING_TOP_PIXELS}px`,
+  pagePaddingBottom: `${PAGE_PADDING_BOTTOM_PIXELS}px`,
 
   stageSidePadding: "clamp(48px, 8vw, 110px)",
   arrowWidth: "32px",
@@ -22,13 +53,13 @@ export const LAYOUT = {
   arrowInset: "clamp(8px, 3vw, 48px)",
   arrowHoverNudge: "3px",
 
-  tabWidth: "clamp(22px, 3.6vw, 34px)",
+  tabWidth: scaledWithBook(34),
   tabFirstTop: "3%",
   tabSlotStep: "19%",
   tabHeight: "17%",
   tabTuck: "3px", // how far a tab tucks under its page
   tabRadius: "5px",
-  tabFontSize: "clamp(10px, 1.4vw, 14px)", // the largest a tab label gets
+  tabFontSize: scaledWithBook(14), // the largest a tab label gets
   // A label also shrinks to fit its tab (cq units resolve against the tab):
   // its length runs along the tab's height, its letters across the width.
   tabTextMaxHeightShare: "14cqh", // ~1/7 of the height keeps "Education" inside with a margin
@@ -40,14 +71,23 @@ export const LAYOUT = {
   pageOverhangTop: "20%",
 
   pagerGap: "8px",
-  pagerFontSize: "15px",
-  pageTurnHintFontSize: "17px",
+  pagerFontSize: scaledWithBook(PAGER_FONT_SIZE_PIXELS),
+  pageTurnHintFontSize: scaledWithBook(PAGE_TURN_HINT_FONT_SIZE_PIXELS),
   controlRadius: "6px",
 
-  // the "Simple mode" link above the front cover (notebook.css)
-  simpleModeLinkFontSize: "15px",
+  // the "Simple mode" link above the book (notebook.css)
+  simpleModeLinkFontSize: scaledWithBook(SIMPLE_MODE_LINK_FONT_SIZE_PIXELS),
   simpleModeLinkUnderlineOffset: "0.2em",
-  simpleModeLinkFadeDuration: "200ms", // fading out as the cover opens, back in as it closes
+
+  // the hamburger menu above the book (shared/SectionMenu.jsx, notebook.css); narrow
+  // screens swap in the mobileMenu* sizes below
+  menuButtonSize: scaledWithBook(MENU_BUTTON_SIZE_PIXELS),
+  menuIconSize: scaledWithBook(20),
+  menuListWidth: scaledWithBook(160),
+  menuListOffset: scaledWithBook(6), // gap between the button and the dropdown
+  menuItemPadding: `${scaledWithBook(10)} ${scaledWithBook(14)}`,
+  menuFontSize: scaledWithBook(15),
+  menuZIndex: "20", // above the book and everything on its pages, enlarged photos included
 
   // narrow screens: one page at a time
   // Every mobile distance is a multiple of this unit: 1px on a normal phone, shrinking
@@ -73,7 +113,6 @@ export const LAYOUT = {
   mobileMenuListOffset: "calc(6 * var(--layout-mobile-chrome-unit))", // gap between the button and the dropdown
   mobileMenuItemPadding: "calc(12 * var(--layout-mobile-chrome-unit)) calc(16 * var(--layout-mobile-chrome-unit))",
   mobileMenuFontSize: "calc(16 * var(--layout-mobile-chrome-unit))",
-  mobileMenuZIndex: "20", // above everything on the page, enlarged photos included
   contactLetterZIndex: "1000", // above every sheet, even one mid-turn (MOVING_SHEET_Z_INDEX_BASE and up)
   contactLetterOpenDuration: "350ms",
   contactLetterShadow: "0 10px 28px", // offset and blur; the colour is the shared shadow brown
@@ -119,7 +158,7 @@ export const PAGE_LAYOUT_UNITS = {
   todoHeadingFontSize: 28, // the Experience page's "To do" heading, matching About me
   textBoxHeadingMarginBottom: 6,
   textBoxBodyFontSize: 20,
-  // Corethan has no semi bold: a thin outline in the text's own colour thickens the regular
+  // The text font has no semi bold: a thin outline in the text's own colour thickens the regular
   // weight a little (regular-weight text in text boxes and on card backs; page.css). 0 is plain regular; about 1 nears bold.
   regularTextStrokeWidth: 0.2,
   textBoxShadowOffsetY: 3,
@@ -155,7 +194,7 @@ export const PAGE_LAYOUT_UNITS = {
   textBoxTabRotation: -2, // degrees
   textBoxMoreFontSize: 17, // "and more!" under a shortened list
   textBoxMoreArrowWidth: 34,
-  textBoxMoreMarginTop: 10, // space between the list's last line and "and more!"
+  textBoxMoreMarginTop: 18, // space between the list's last line and "and more!"
   // back of a flip photo (laid out at the grown size)
   flipBackPadding: 24,
   flipBackGap: 12, // between the card's sections
@@ -198,12 +237,28 @@ export const TEXT_HOVER_GLOW = {
   fadeDurationMs: 150,
 };
 
+// ---------------------------------------------------------------- ruled lines
+// A lined page's ruled lines as one SVG image, drawn in page units and stretched over the lined
+// area (.page-lined::before). Each line ends at a multiple of ruledLineGap below ruledLinesTop, so
+// text one ruled line tall sits on them. An image rather than a repeating gradient: Chrome drops
+// some of a gradient's sub-pixel-thin stripes, while vector lines always draw.
+function ruledLinesImage() {
+  const { ruledLinesWidth, ruledLinesHeight, ruledLineGap, ruledLineThickness } = PAGE_LAYOUT_UNITS;
+  const lineCount = Math.floor(ruledLinesHeight / ruledLineGap);
+  const lines = Array.from({ length: lineCount }, (_, index) =>
+    `<rect x="0" y="${(index + 1) * ruledLineGap - ruledLineThickness}" width="${ruledLinesWidth}" height="${ruledLineThickness}"/>`
+  ).join("");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${ruledLinesWidth} ${ruledLinesHeight}" preserveAspectRatio="none" fill="${COLORS.ruledLine}">${lines}</svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
 // ---------------------------------------------------------------- CSS custom properties
 const kebabCase = (name) =>
   name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 
 export const NOTEBOOK_CSS_VARIABLES = {
   "--notebook-shadow-rgb": SHADOW_RGB,
+  "--ruled-lines-image": ruledLinesImage(),
   "--page-width-units": PAGE_WIDTH_UNITS,
   "--page-height-units": PAGE_HEIGHT_UNITS,
   "--cover-overhang-units": COVER_OVERHANG_UNITS,

@@ -3,10 +3,12 @@
    match FONT_FAMILIES in constants/pageGeometry.js, which reaches CSS as --font-title,
    --font-text and --font-school.
    - Rustyne: titles (banners, headings, names)
-   - Corethan: all other text, in regular, bold and extra bold
+   - Fishes Friends: all other text, in regular and bold (personal-use licence; see its READ ME
+     in scripts/scrapbook-assets/fonts/fishes-friends)
    - School Serif: "Northeastern University" on the Education banners, traced from the
      school's wordmark by scripts/school-font/build.mjs (only those letters exist)
-   Inter (the tabs' --font-sans) is loaded from Google Fonts in index.css. */
+   Inter (the simple page and the tabs' --font-sans) is declared in index.css, which every
+   page loads. */
 
 @font-face {
   font-family: "Rustyne";
@@ -16,30 +18,27 @@
   font-display: block; /* hidden for a moment rather than flashing a fallback cursive (preloaded in index.html) */
 }
 
+/* Fishes Friends draws much larger than its font size (its lowercase is ~0.56 of it), so
+   size-adjust brings it down to the size the page layouts were made for. Hidden until it
+   arrives rather than drawn in the fallback at the wrong size; both weights are preloaded in index.html. */
 @font-face {
-  font-family: "Corethan";
-  src: url("/fonts/corethan-regular.woff2") format("woff2");
+  font-family: "Fishes Friends";
+  src: url("/fonts/fishes-friends-regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
+  size-adjust: 70%;
 }
 
+/* The only bold: bold (700) and extra bold (800) text both use it. */
 @font-face {
-  font-family: "Corethan";
-  src: url("/fonts/corethan-bold.woff2") format("woff2");
-  font-weight: 700;
+  font-family: "Fishes Friends";
+  src: url("/fonts/fishes-friends-bold.woff2") format("woff2");
+  font-weight: 700 900;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
+  size-adjust: 70%;
 }
-
-@font-face {
-  font-family: "Corethan";
-  src: url("/fonts/corethan-extra-bold.woff2") format("woff2");
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-
 
 @font-face {
   font-family: "School Serif";
